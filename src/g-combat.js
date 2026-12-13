@@ -7,7 +7,7 @@ const ZTH=[0,45,120,230];
 const HAIRC={m:['#2a2a2a','#3b2a20','#5c5c5c'],f:['#3a2418','#5a3320','#2a1a14']};
 function rankOf(){return RANKS.find(r=>r.id===cfg.rank)||RANKS.find(r=>r.id==='b')}
 function traitsOf(){const l=cfg.traits.map(id=>TRAITS.find(x=>x.id===id)).filter(Boolean);return l.length?l:[TRAITS[0]]}
-function displayName(share){if(share)return '그분';return (cfg.name||'').slice(0,3)||rankOf().n}
+function displayName(share){if(share)return '그분';return (cfg.name||'').slice(0,4)||rankOf().n}
 /* put a name in place of '빌런' with the right particle: 데비가 / 김부장이 / 데비를 / 김부장을 … */
 function hasBat(w){const c=w.charCodeAt(w.length-1);if(c<0xac00||c>0xd7a3)return /[13678lmnr]$/i.test(w);return (c-0xac00)%28}
 function josaP(w,p){const b=hasBat(w),rieul=(()=>{const c=w.charCodeAt(w.length-1);return c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28===8})();
@@ -16,7 +16,7 @@ function josaP(w,p){const b=hasBat(w),rieul=(()=>{const c=w.charCodeAt(w.length-
 function withName(txt,name){name=name||displayName();return txt.replace(/빌런(이에요|예요|이랑|으로|이야|이|가|은|는|을|를|과|와|랑|로|야)?/g,(m,p)=>p?josaP(name,p):name)}
 function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(),o=Object.assign({},cfg.g==='f'?rk.f:rk.m);
  const hc=cfg.hair==='perm'&&cfg.g==='m'?'#3b2a20':['e','b','ceo','bj','sj'].includes(rk.id)&&cfg.g==='m'?'#5c5c5c':HAIRC[cfg.g][0];
- const nm=(cfg.name||'').slice(0,3);B=buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,o,card:rk.card&&!nm,label:rk.n,hc,mu:(rk.id==='e'||rk.id==='ceo')&&cfg.g==='m',tag:nm||rk.n,tagRank:nm?rk.n:''});
+ const nm=(cfg.name||'').slice(0,4);B=buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,o,card:rk.card&&!nm,label:rk.n,hc,mu:(rk.id==='e'||rk.id==='ceo')&&cfg.g==='m',tag:nm||rk.n,tagRank:nm?rk.n:''});
  B.rk=rk;B.tr=traitsOf();B.ch.hc=hc;S.add(B.g);B.gl0=B.glasses;
  B.pool=[...rk.l,...B.tr.flatMap(x=>x.l)];
  HPM=Math.round(2400*rk.hp);hp=HPM}

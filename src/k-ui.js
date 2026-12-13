@@ -34,8 +34,8 @@ $('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.rando
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
-$('#nm').oninput=e=>{const v=e.target.value.trim();if(!e.isComposing&&[...v].length>3)e.target.value=[...v].slice(0,3).join('');cfg.name=[...e.target.value.trim()].slice(0,3).join('')};
-$('#nm').onchange=()=>{cfg.name=[...$('#nm').value.trim()].slice(0,3).join('');$('#nm').value=cfg.name;preview()};
+$('#nm').oninput=e=>{const v=e.target.value.trim();if(!e.isComposing&&[...v].length>4)e.target.value=[...v].slice(0,4).join('');cfg.name=[...e.target.value.trim()].slice(0,4).join('')};
+$('#nm').onchange=()=>{cfg.name=[...$('#nm').value.trim()].slice(0,4).join('');$('#nm').value=cfg.name;preview()};
 $('#cl').oninput=e=>{cfg.catch=e.target.value.trim();updQuote()};
 $('#cl').onchange=()=>preview();
 $('#cl2').oninput=e=>{cfg.catch2=e.target.value.trim();updQuote()};
@@ -88,7 +88,7 @@ function showRes(){
  $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
- invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
+ invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
  $('#kakao').querySelector('span').textContent='카톡으로 동료 소환하기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'',url:'',img:''};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
@@ -149,7 +149,8 @@ const INVB=[
  ()=>`📢 [직장 빌런 퇴치소 오픈]\n쌓인 스트레스, 그분께 돌려드립니다.\n무료 · 설치 없이 바로 참교육 가능`,
  ()=>`📢 [직장인 스트레스 해소 안내]\n라떼·월급루팡·회의중독 그분들 참교육 중\n같이 하실 분 입장해 주세요 🙋`];
 function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
- const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base'};
+ const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base',
+  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
  $$('#invTab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===invMode));
  $('#invT').innerHTML=(u?`<img src="${u}" alt="공유 이미지">`:'')+esc(t)+'<i>▶ 나도 참교육하러 가기</i>'}
 $('#invR').onclick=()=>{sfx('pop');renderInv(true)};
@@ -159,7 +160,7 @@ function kakaoReady(){return new Promise(res=>{if(!SHARE_CFG.kakaoKey)return res
  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';sc.onload=()=>{try{Kakao.init(SHARE_CFG.kakaoKey);res(true)}catch(e){res(false)}};sc.onerror=()=>res(false);document.head.appendChild(sc)})}
 async function doShare(){const d=shareData;if(!d)return;sfx('pop');const btn=$('#kakao').querySelector('span');
  const blob=d.base?baseBlob:cardBlob,file=blob?new File([blob],'chamgyoyuk.jpg',{type:'image/jpeg'}):null;
- if(await kakaoReady()){try{let img=SHARE_CFG.img||'';if(file){try{const up=await Kakao.Share.uploadImage({file:[file]});img=up.infos.original.url}catch(_){}}Kakao.Share.sendDefault({objectType:'feed',content:{title:d.base?'직장 빌런 퇴치소 🔥':'같이 직장 빌런 참교육 할래? 🔥',description:d.text,imageUrl:img,imageWidth:800,imageHeight:800,link:{mobileWebUrl:d.url,webUrl:d.url}},buttons:[{title:'나도 참교육하러 가기',link:{mobileWebUrl:d.url,webUrl:d.url}}]});return}catch(e){}}
+ if(await kakaoReady()){try{let img=SHARE_CFG.img||'';if(file){try{const up=await Kakao.Share.uploadImage({file:[file]});img=up.infos.original.url}catch(_){}}Kakao.Share.sendDefault({objectType:'feed',content:{title:d.kt,description:d.kd,imageUrl:img,imageWidth:800,imageHeight:800,link:{mobileWebUrl:d.url,webUrl:d.url}},buttons:[{title:'나도 참교육하러 가기',link:{mobileWebUrl:d.url,webUrl:d.url}}]});return}catch(e){}}
  if(navigator.share){try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:d.title,text:d.text+'\n'+d.url});return}await navigator.share(d);return}catch(e){if(e&&e.name==='AbortError')return}}
  const all=d.text+'\n'+d.url;try{await navigator.clipboard.writeText(all);btn.textContent='복사 완료! 카톡에 붙여넣기';toast('복사됐어요! 카톡에 붙여넣어 보세요')}catch(e){const ta=$('#shareTxt');ta.value=all;ta.style.display='block';ta.select();btn.textContent='아래 글 복사해서 카톡에!'}}
 $('#kakao').onclick=doShare;
