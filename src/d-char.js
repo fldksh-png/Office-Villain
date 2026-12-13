@@ -190,8 +190,12 @@ function buildChar(ch){
  const cap=(r,y,z,sx=1,sy=1)=>{const m=part(SP(R0*r,48,32),HC,{ol:.018});m.scale.set(sx,sy,1);at(m,0,R0*y,R0*z,hairG);return m};
  const tufts=()=>{for(const s of [-1,1]){const t=part(SP(R0*.36,20,14),HC,{ol:.014});t.scale.set(.55,.8,1.15);at(t,s*R0*.88,R0*.12,-R0*.28,hairG)}const bk=part(SP(R0*.62,24,16),HC,{ol:.014});bk.scale.set(1.45,.62,.7);at(bk,0,R0*.02,-R0*.6,hairG)};
  const hs=ch.hair;
- if(hs==='comb'){tufts();for(let k=0;k<4;k++){const z0=(-.12+k*.13)*R0,ps=[];for(let i=0;i<=12;i++){const a=-.92+i/12*1.75;const xx=a*R0*.95,yy=Math.sqrt(Math.max(0,R0*R0-xx*xx-z0*z0));ps.push(new V3(xx,yy*1.015+R0*.012,z0))}
-   const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ps),40,R0*.028,8,false),toon(new THREE.Color(HC).getHex()));tb.castShadow=true;hairG.add(tb)}}
+ if(hs==='comb'){// 2:8 side part: full cap, swept volume to one side, visible part line
+  cap(1.06,.1,-.12);const sw=part(SP(R0*.6,32,20),HC,{ol:.014});sw.scale.set(1.3,.42,1.05);sw.rotation.set(-.25,0,-.2);at(sw,R0*.16,R0*.84,R0*.16,hairG);
+  const fr=part(SP(R0*.34,24,16),HC,{ol:.012});fr.scale.set(1.5,.55,.75);fr.rotation.z=-.35;at(fr,R0*.3,R0*.7,R0*.62,hairG);
+  const C0=new V3(0,R0*.1,-R0*.12),rr=R0*1.07,px=-R0*.4,ps=[];for(let i=0;i<=12;i++){const z=R0*(.9-i*.1);const dz=z-C0.z,yy=rr*rr-px*px-dz*dz;if(yy<=0)continue;ps.push(new V3(px,C0.y+Math.sqrt(yy),z))}
+  const pl=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ps),30,R0*.03,6,false),toon(new THREE.Color(SKIN).getHex()));hairG.add(pl);
+  for(const s_ of [-1,1]){const sb=part(SP(R0*.2,14,10),HC,{ol:.01});sb.scale.set(.45,1,.7);at(sb,s_*R0*.9,-R0*.12,R0*.1,hairG)}}
  else if(hs==='bald'){tufts()}
  else if(hs==='slick'){cap(1.05,.1,-.15);const pp=part(SP(R0*.42,24,16),HC,{ol:.014});pp.scale.set(1.5,.55,1);at(pp,0,R0*.82,R0*.22,hairG);pp.rotation.x=-.4}
  else if(hs==='short'){cap(1.06,.1,-.1);for(let i=0;i<5;i++){const c=part(new THREE.ConeGeometry(R0*.12,R0*.3,8),HC,{ol:.01});const a=-.5+i*.25;at(c,Math.sin(a)*R0*.5,R0*1.02,R0*.25,hairG).rotation.set(.5,0,-a)}}
@@ -202,7 +206,7 @@ function buildChar(ch){
  else if(hs==='pony'||hs==='bun'){cap(1.07,.1,-.12);const sw=part(SP(R0*.3,20,14),HC,{ol:.012});sw.scale.set(1.6,.5,.8);at(sw,R0*.25,R0*.82,R0*.5,hairG);sw.rotation.z=-.4;
   if(hs==='pony'){const tie=part(new THREE.TorusGeometry(R0*.12,R0*.04,8,16),'#ff6fa8',{ol:.006});at(tie,0,R0*.45,-R0*1.0,hairG);const pt=part(SP(R0*.3,20,14),HC,{ol:.014});pt.scale.set(.75,1.9,.75);at(pt,0,-R0*.05,-R0*1.18,hairG);pt.rotation.x=.35}
   else{const bn=part(SP(R0*.34,20,16),HC,{ol:.016});at(bn,0,R0*1.05,-R0*.45,hairG);const pin=part(CY(R0*.02,R0*.02,R0*.7,6),'#d9a21b',{ol:.004});at(pin,0,R0*1.1,-R0*.45,hairG).rotation.z=1.2}}
- if(hs==='bald'||hs==='comb'){const shn=new THREE.Mesh(SP(R0*.12,12,8),basic(0xffffff));shn.position.copy(uvPt(200,64,R0*1.0));shn.scale.set(1.6,.4,1);shn.lookAt(shn.position.clone().multiplyScalar(2));head.add(shn);rig.shine=shn}
+ if(hs==='bald'){const shn=new THREE.Mesh(new THREE.CircleGeometry(R0*.13,20),basic(0xffffff,{transparent:true,opacity:.5,depthWrite:false}));const sp_=uvPt(205,118,R0*1.006);shn.position.copy(sp_);shn.scale.set(1.5,.55,1);shn.raycast=()=>{};head.add(shn);shn.quaternion.setFromUnitVectors(new V3(0,0,1),sp_.clone().normalize());shn.rotateZ(.5);rig.shine=shn}
  // glasses
  rig.glasses=null;
  if(ch.gl&&ch.gl!=='none'){const gg=new THREE.Group();head.add(gg);const gold=ch.gl==='gold',sun=ch.gl==='sun',gc=gold?0xd4a017:sun?0x111111:(f?0x9b1c31:0x1b1b1b),tr=R0*(gold?.022:sun?.05:.042),rr=R0*(sun?.23:.19);

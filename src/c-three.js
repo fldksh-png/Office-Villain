@@ -214,7 +214,10 @@ SETS.big=(v,R_)=>{
  at(part(BX(.12,.05,.05),0x7fb2e6,{ol:.006}),.45,-.53,.07,wbg);
  // ---- clock, frame, calendar ----
  if(cfg.vibe==='pub'){const n=R_(part(BX(.9,.36,.06),0x1b1b1b,{ol:.012,sh:false}),-.95,2.86,-3.16);at(plane(.84,.3,textTex(['딩동 047번'],256,90,'#111','#ff4b3b','800 44px '+FONT)),0,0,.035,n)}
- else{const fr=R_(part(BX(.86,.42,.05),cfg.vibe==='big'?0xd9a21b:0x6b3f2a,{ol:.014,sh:false}),-.95,2.86,-3.16);at(plane(.76,.32,textTex([v.frame],256,108,'#fffaf0','#1b1b1b','800 40px '+FONT)),0,0,.03,fr)}
+ else{const fr=R_(part(BX(.32,.9,.05),cfg.vibe==='big'?0xd9a21b:0x6b3f2a,{ol:.014,sh:false}),1.18,2.18,-3.16);
+  const fc_=cvs(96,288),fx=fc_.getContext('2d');fx.fillStyle='#fffaf0';fx.fillRect(0,0,96,288);fx.textAlign='center';fx.textBaseline='middle';
+  const ch=[...(v.frame||'')].filter(c=>c!==' ');let y=36;ch.forEach(c=>{const big=c==='족';fx.font='800 '+(big?46:36)+'px '+FONT;fx.fillStyle=big?'#e8251a':'#1b1b1b';if(big)y+=4;fx.fillText(c,48,y);y+=big?48:38;if(c==='족'||c==='은')y+=6});
+  at(plane(.26,.8,ctex(fc_)),0,0,.03,fr)}
  const calC=cvs(160,200),cx_=calC.getContext('2d');cx_.fillStyle='#fff';cx_.fillRect(0,0,160,200);cx_.fillStyle='#e8251a';cx_.fillRect(0,0,160,42);cx_.fillStyle='#fff';cx_.font='800 26px '+FONT;cx_.textAlign='center';cx_.fillText((new Date().getMonth()+1)+'월',80,31);
  cx_.strokeStyle='#ccc';for(let r=0;r<5;r++)for(let c=0;c<7;c++){cx_.strokeRect(6+c*21,50+r*29,21,29);const dd=r*7+c;if(dd<new Date().getDate()){cx_.strokeStyle='#e8251a';cx_.lineWidth=2;cx_.beginPath();cx_.moveTo(9+c*21,53+r*29);cx_.lineTo(24+c*21,76+r*29);cx_.moveTo(24+c*21,53+r*29);cx_.lineTo(9+c*21,76+r*29);cx_.stroke();cx_.strokeStyle='#ccc';cx_.lineWidth=1}}
  const cal=R_(plane(.36,.45,ctex(calC)),-.98,1.95,-3.14);
