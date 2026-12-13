@@ -2490,7 +2490,7 @@ function showRes(){
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
  $('#kakao').querySelector('span').textContent='카톡으로 동료 소환하기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
-const SHARE_CFG={kakaoKey:'',url:'https://office-villain.cocoranggames.com/',img:'https://office-villain.cocoranggames.com/og.png'};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
+const SHARE_CFG={kakaoKey:'fa7a3e5d8167277ad99e1dfc56f7dd65',url:'https://office-villain.cocoranggames.com/',img:'https://office-villain.cocoranggames.com/og.png'};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
 let shareData=null,invI=-1,invV=null;
 const INV=[
  v=>`🚨 [참교육 속보]\n${v.A}의 ${v.R} 그분, 방금 참교육 완료 ✅\n같이 참교육할 사람 손! 🙋`,
