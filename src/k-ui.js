@@ -289,7 +289,7 @@ function upd(dt){
   if(d.m.position.y<=d.h){d.m.position.y=d.h;if(!d.fl&&Math.abs(d.v.y)>1.6){d.v.y*=-.35;d.v.x*=.6;d.v.z*=.6;d.av.multiplyScalar(.5)}
    else{d.rest=true;if(d.lay==='flat')d.m.rotation.set(-Math.PI/2,0,rnd(6));else if(d.lay==='side'){d.m.rotation.set(0,rnd(6),Math.PI/2)}}}}}
 function fit(){const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
- camBase.z=4.75+Math.max(0,1.2-C.aspect)*3.3;camBase.y=1.74+Math.max(0,1.2-C.aspect)*.3;C.updateProjectionMatrix()}
+ const pk=Math.max(0,1.2-C.aspect);camBase.z=4.75+pk*2.55;camBase.y=1.74+pk*.62;look.y=1.64+pk*.42;C.updateProjectionMatrix()}
 new ResizeObserver(fit).observe(stage);
 
 function start(d){if(d&&d.cfg)Object.assign(cfg,d.cfg);
