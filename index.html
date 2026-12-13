@@ -1899,7 +1899,7 @@ function hudInit(){$('#vn').textContent=displayName();$('#vr').textContent=B.rk.
 let fevG=0,fevT=0,fevB=-1;const FEV0=4,FEVMAX=6,FEVX=1.2;
 function fevHud(){const g=$('#fvg');if(g)g.style.width=Math.max(0,Math.min(100,fevG))+'%';const l=$('#fvl');if(l)l.textContent=fever?`🔥 FEVER 데미지 ×${FEVX} · ${Math.ceil(fevT)}초`:fevG>75?'조금만 더!! 계속 연타!':'피버 게이지 · 쉬지 말고 연타!'}
 function setFever(on){if(fever===on)return;fever=on;stage.classList.toggle('fever',on);
- if(on){snapCand(1,350);fevT=FEV0;fevG=100;sameN=0;const r=stage.getBoundingClientRect();pop('FEVER TIME!!',r.width*.5,r.height*.34,'pow huge fev');toast(`데미지 ×${FEVX} · 적응 무시 · 연타하면 조금 연장`,true);sfx('fever');buzz([40,30,40,30,120]);flash(.7,'#ffe3fb');ts=.35;slowT=.3;fovK=8;shake=.5;
+ if(on){snapCand(1,350);fevT=FEV0;fevG=100;const r=stage.getBoundingClientRect();pop('FEVER TIME!!',r.width*.5,r.height*.34,'pow huge fev');toast(`데미지 ×${FEVX} · 적응 무시 · 연타하면 조금 연장`,true);sfx('fever');buzz([40,30,40,30,120]);flash(.7,'#ffe3fb');ts=.35;slowT=.3;fovK=8;shake=.5;
   npcs.forEach(n=>n.cheer=FEV0);if(mTimer&&!counter)setMus(6);if(tapedT<=0)shout(pick(['뭐, 뭐야 이 음악은?!','으아아 정신없어!!','살려줘~ 디스코다!!']),1.8)}
  else{fevT=0;fevG=0;if(mTimer&&state==='play')setMus(counter?4:phase);if(state==='play'){sfx('fevEnd');toast('피버 끝! 다시 연타로 채워봐')}hemi.color.setHex(0xffffff)}
  fevHud()}
@@ -1928,10 +1928,10 @@ function doHit(w,tg,lvl=0){
  const pt=tg.obj.localToWorld(tg.lp.clone()),big=lvl>0,z=tg.zone;
  if(B.ice&&w.id!=='aircon')shatterIce(pt);
  combo=(t-lastHit<.9)?combo+1:1;lastHit=t;maxCombo=Math.max(maxCombo,combo);hits++;use[w.id]=(use[w.id]||0)+1;regenSaid=false;if(regen){regen=false;faceDirty=true}
- if(fever)fevT=Math.min(FEVMAX,fevT+.05);else{fevG=Math.min(100,fevG+(big?10:3.2));if(fevG>=100)setFever(true)}
+ if(fever)fevT=Math.min(FEVMAX,fevT+.05);else{fevG=Math.min(100,fevG+(big?10:3.2)*(sameN>=20&&sameW===w.id?.3:1));if(fevG>=100)setFever(true)}
  if(sameW===w.id){if(!fever)sameN++}else{sameW=w.id;sameN=1}
- const tired=fever?1:sameN>14?Math.max(.45,1-(sameN-14)*.03):1;
- if(sameN===15){toast(`빌런이 ${w.n}에 적응했다! 다른 무기로 바꿔봐`,true);say(pick(['이제 하나도 안 아파~','그거 또 해? 지겹다~','적응 완료~']),1.6)}
+ const ADP=20,tired=fever?1:sameN>=ADP?Math.max(.55,.82-(sameN-ADP)*.02):1;
+ if(sameN===ADP||(!fever&&sameN>ADP&&(sameN-ADP)%18===0)){toast(`빌런이 ${w.n}에 적응했다! 다른 무기로 바꿔봐`,true);say(pick(['이제 하나도 안 아파~','그거 또 해? 지겹다~','적응 완료~']),1.6)}
  const weak=isWeak(w),crit=!big&&Math.random()<.07,stun=stunT>0;
  const mult=(big?[0,2,3.5,6][lvl]:1)*(crit?2.5:1)*(fever?FEVX:1)*(weak?2:1)*(stun?2:1)*(awake?1.5:1)*(1+Math.min(combo,80)*.008)*tired*(w.id!==lastW&&combo>2?1.25:1);
  const dmg=w.d*mult;finisher=w.id;faceDirty=true;if(lvl>=2)snapCand(lvl===3?3:2);
@@ -1952,7 +1952,7 @@ function doHit(w,tg,lvl=0){
   if(crit){flash(.5);sfx('crit');buzz(35);ts=.35;slowT=.15}else buzz(12);
   if(Math.random()<.3&&tapedT<=0&&!['corp','box'].includes(w.id))say(cq(.3)||(hp<HPM*.3&&Math.random()<.5?pick(LOW):Math.random()<.55?pick(w.re):pick(HITS)),1.3)}
  if(weak)pop('약점! ×2',sx+rnd(-40,40),sy-60,'pow wk');
- if(tired<.75&&Math.random()<.25)pop('적응함… 무기 바꿔!',sx+rnd(-50,50),sy+40,'rw bad');
+ if(tired<.75&&Math.random()<.08)pop('적응함… 무기 바꿔!',sx+rnd(-50,50),sy+40,'rw bad');
  if(stun&&Math.random()<.5)pop('무방비 ×2',sx+rnd(-40,40),sy+50,'pow wk');
  if(Math.random()<(big?1:.16))pop(pick(REW),sx+rnd(-60,60),sy+rnd(30,70),'rw');
  sfx(w.id);
