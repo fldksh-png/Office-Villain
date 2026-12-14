@@ -6,7 +6,9 @@ const ZT={face:['','볼 빨개짐','판다 눈 등극!','볼에 반창고 철썩
 const ZTH=[0,45,120,230];
 const HAIRC={m:['#2a2a2a','#3b2a20','#5c5c5c'],f:['#3a2418','#5a3320','#2a1a14']};
 function rankOf(){return RANKS.find(r=>r.id===cfg.rank)||RANKS.find(r=>r.id==='b')}
-function traitsOf(){const l=cfg.traits.map(id=>TRAITS.find(x=>x.id===id)).filter(Boolean);return l.length?l:[TRAITS[0]]}
+const isDn=()=>cfg.rel==='dn',trList=()=>isDn()?TRAITS_DN:TRAITS;
+function resTr(x){if(!x.qs)return x;const q=x.qs[tierOf(cfg.rank)];return {...x,q,l:[q,...x.l]}}
+function traitsOf(){const T=trList(),l=cfg.traits.map(id=>T.find(x=>x.id===id)).filter(Boolean);return (l.length?l:[T[0]]).map(resTr)}
 function displayName(share){if(share)return '그분';return (cfg.name||'').slice(0,4)||rankOf().n}
 /* put a name in place of '빌런' with the right particle: 데비가 / 김부장이 / 데비를 / 김부장을 … */
 function hasBat(w){const c=w.charCodeAt(w.length-1);if(c<0xac00||c>0xd7a3)return /[13678lmnr]$/i.test(w);return (c-0xac00)%28}
@@ -18,7 +20,7 @@ function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(
  const hc=cfg.hair==='perm'&&cfg.g==='m'?'#3b2a20':['e','b','ceo','bj','sj'].includes(rk.id)&&cfg.g==='m'?'#5c5c5c':HAIRC[cfg.g][0];
  const nm=(cfg.name||'').slice(0,4);B=buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,o,card:rk.card&&!nm,label:rk.n,hc,mu:(rk.id==='e'||rk.id==='ceo')&&cfg.g==='m',tag:nm||rk.n,tagRank:nm?rk.n:''});
  B.rk=rk;B.tr=traitsOf();B.ch.hc=hc;S.add(B.g);B.gl0=B.glasses;
- B.pool=[...rk.l,...B.tr.flatMap(x=>x.l)];
+ B.pool=[...(isDn()?DN_RL[tierOf(rk.id)]:rk.l),...B.tr.flatMap(x=>x.l)];
  HPM=Math.round(2400*rk.hp);hp=HPM}
 const catches=()=>[cfg.catch,cfg.catch2].map(x=>(x||'').trim()).filter(Boolean);
 const cq=(p=1)=>{const c=catches();return c.length&&Math.random()<p?pick(c):null};
@@ -29,7 +31,8 @@ function morphQ(q,lv){const r=hp/HPM;if(lv==null)lv=state!=='play'?0:r>.66?0:r>.
 function cqv(p=1,lv){const q=cq(p);if(!q)return null;catchN++;
  if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,`저 말 또 하셨어…`]),1.8)},1200)}
  return morphQ(q,lv)}
-const boss=()=>displayName()+'님';
+const boss=()=>displayName()+(isDn()?'':'님');
+function koLine(){const lo=B.tr.flatMap(x=>x.lo||[]);return lo.length&&Math.random()<.6?pick(lo):pick(LOW)}
 const vLine=()=>recOn?pick(['(존댓말) 네네 알겠습니다~','하하 제가 언제 그랬나요?','저는 늘 직원분들 편이에요^^','오해가 있으셨나 봐요~']):(cqv(.4)||pick(B.pool));
 const isWeak=w=>B.tr.some(x=>x.wk.includes(w.id));
 
@@ -40,7 +43,7 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
 function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase)return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
- shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${boss()}, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
+ shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
  if(n===2&&B.tie){B.tie.rotation.z=.6}}
 let stg=0;
 function setStage(n){while(stg<n){stg++;
@@ -139,7 +142,7 @@ function doHit(w,tg,lvl=0){
  if(first){first=false;$('#hint').style.opacity=0}
  hurt(dmg);hud()}
 function ko(){endCharge(true);shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
- state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||pick(LOW),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
+ state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||koLine(),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
  B.cup.visible=false;$('#combo').style.display='none';setFever(false);$('#dopB').classList.remove('on');setDark(0);stage.classList.add('hidehud');
  B.expr.mode='ko';B.expr.ko=true;faceDirty=true;npcs.forEach(n=>n.cheer=4);sfx('cheer');
  for(let i=0;i<3;i++)setTimeout(()=>burst(new V3(rnd(-1.5,1.5),3.4,rnd(-.5,1)),'conf',36,0,{v:new V3(0,-.4,0),g:1.2,l:3,spread:1.5}),i*250)}

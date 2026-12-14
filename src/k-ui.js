@@ -11,15 +11,28 @@ function updFace(){if(!B)return;const e=B.expr;
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
  $('#ranks').innerHTML=RANKS.map(r=>chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
- $('#traits').innerHTML=TRAITS.map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
+ $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
+ $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');
  $('#glasses').innerHTML=GLS.map(([k,n])=>chip(k,n,k===cfg.gl)).join('');
  $('#hairs').innerHTML=HAIR[cfg.g].map(([k,n])=>chip(k,n,k===cfg.hair)).join('');
  $$('#gen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cfg.g));
  $('#vibes').innerHTML=Object.entries(VIB).map(([k,v])=>`<button class="vb" data-v="${k}" aria-pressed="${k===cfg.vibe}">${v.n}<small>${v.s}</small></button>`).join('');
  $('#sido').innerHTML=Object.keys(REG).map(s=>`<option>${s}</option>`).join('');$('#sido').value=cfg.sido;fillArea();
+ $('#cl').placeholder=isDn()?'예: 그거 제 일이에요?':'예: 그건 니 생각이고';$('#cl2').placeholder=isDn()?'예: 저 먼저 가볼게요~':'예: 내가 해봐서 아는데';
  $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote()}
-function renderQC(){const on=catches();$('#qchips').innerHTML=QPRE.map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
+/* ---- 윗사람/아랫사람 ---- */
+let UPL=null;
+function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS};const P=isDn()?DN:UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS}=P)}
+const qpre=()=>isDn()?DN_QPRE[tierOf(cfg.rank)]:QPRE;
+const allPre=()=>[QPRE,...DN_QPRE].flat();
+$('#rel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r===(cfg.rel||'up'))return;au();sfx('pop');
+ cfg.trSave=cfg.trSave||{};cfg.trSave[cfg.rel||'up']=cfg.traits.slice();cfg.rel=r;applyRel();
+ const T=trList();cfg.traits=(cfg.trSave[r]||[]).filter(id=>T.some(x=>x.id===id));if(!cfg.traits.length)cfg.traits=[T[0].id];
+ if(r==='dn'&&tierOf(cfg.rank)===2){cfg.rkSave=cfg.rank;cfg.rank='s'}else if(r==='up'&&cfg.rkSave&&cfg.rank==='s'){cfg.rank=cfg.rkSave}cfg.rkSave=r==='dn'?cfg.rkSave:null;
+ const pre=allPre();if(pre.includes(cfg.catch))cfg.catch='';if(pre.includes(cfg.catch2||''))cfg.catch2='';if(!cfg.catch&&cfg.catch2){cfg.catch=cfg.catch2;cfg.catch2=''}
+ renderSetup();preview();toast(r==='dn'?'⬇️ 아랫사람 모드! 성향·말버릇이 바뀌었어요':'⬆️ 윗사람 모드로 돌아왔어요')};
+function renderQC(){const on=catches();$('#qchips').innerHTML=qpre().map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
 $('#qchips').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;au();sfx('pop');const q=b.textContent;
  if(cfg.catch===q)cfg.catch='';else if((cfg.catch2||'')===q)cfg.catch2='';else if(!cfg.catch)cfg.catch=q;else if(!cfg.catch2)cfg.catch2=q;else cfg.catch2=q;
  $('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote();preview()};
@@ -28,13 +41,13 @@ function updQuote(){const tr=traitsOf(),rk=rankOf(),wk=[...new Set(tr.flatMap(x=
  $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`}
 let pvT=0;function preview(){clearTimeout(pvT);pvT=setTimeout(()=>{buildVillain();updFace();updQuote();say(cq()||traitsOf()[0].q,2.6);tick()},60)}
 function chipGroup(sel,fn){$(sel).onclick=e=>{const b=e.target.closest('.cb');if(!b)return;au();sfx('tap');fn(b.dataset.id);preview()}}
-chipGroup('#ranks',id=>{cfg.rank=id;$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
+chipGroup('#ranks',id=>{const t0=tierOf(cfg.rank);cfg.rank=id;if(isDn()&&tierOf(id)!==t0)renderQC();$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#traits',id=>{const i=cfg.traits.indexOf(id);if(i>=0){if(cfg.traits.length>1)cfg.traits.splice(i,1)}else{cfg.traits.push(id);if(cfg.traits.length>2)cfg.traits.shift()}$$('#traits .cb').forEach(b=>b.setAttribute('aria-pressed',cfg.traits.includes(b.dataset.id)))});
 chipGroup('#bodies',id=>{cfg.body=id;$$('#bodies .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#glasses',id=>{cfg.gl=id;$$('#glasses .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#hairs',id=>{cfg.hair=id;$$('#hairs .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.g=b.dataset.g;if(!HAIR[cfg.g].find(h=>h[0]===cfg.hair))cfg.hair=HAIR[cfg.g][0][0];renderSetup();preview()};
-$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const a=pick(TRAITS).id;cfg.traits=Math.random()<.5?[a]:[a,pick(TRAITS.filter(x=>x.id!==a)).id];renderSetup();preview()};
+$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
@@ -132,7 +145,7 @@ function faceOK(){try{if(!B||!B.g.visible||B.g.scale.z<.6||Math.abs(B.g.rotation
  return true}catch(e){return false}}
 function snapCand(score,delay=130){if(state!=='play'&&state!=='skill'&&state!=='ko')return;if(bestSnap&&score<bestSnap.score)return;if(t-snapT<2.5&&bestSnap&&score<=bestSnap.score)return;
  setTimeout(()=>{if(!B||!faceOK())return;const g=grabSnap();if(g){g.score=score;bestSnap=g;snapT=t}},delay)}
-const FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…','칼퇴 시켜줄게…','연차 쓰고 싶을 때 써…','주말엔 연락 안 할게…','회식 취소할게…','결재 바로 해줄게…','라떼는… 이제 그만…','나도 퇴사하고 싶어…'];
+let FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…','칼퇴 시켜줄게…','연차 쓰고 싶을 때 써…','주말엔 연락 안 할게…','회식 취소할게…','결재 바로 해줄게…','라떼는… 이제 그만…','나도 퇴사하고 싶어…'];
 function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
 function drawSnap(x,im,sn,X,Y,W_,H_,zoom){const sw=im.width,sh=im.height;let cw=sw/zoom,chh=cw*H_/W_;if(chh>sh){chh=sh;cw=chh*W_/H_}
  let sx=(sn&&sn.hx!=null?sn.hx*sw:sw/2)-cw/2,sy=(sn&&sn.hy!=null?sn.hy*sh:sh*.4)-chh*.5;sx=Math.max(0,Math.min(sw-cw,sx));sy=Math.max(0,Math.min(sh-chh,sy));
@@ -307,7 +320,7 @@ function fit(){trayFit();const r=stage.getBoundingClientRect();if(!r.width||!r.h
 new ResizeObserver(fit).observe(stage);
 
 function start(d){if(d&&d.cfg)Object.assign(cfg,d.cfg);
- if(!RANKS.find(r=>r.id===cfg.rank))cfg.rank='b';if(!Array.isArray(cfg.traits)||!cfg.traits.length)cfg.traits=['latte'];if(!VIB[cfg.vibe])cfg.vibe='big';if(!REG[cfg.sido])cfg.sido='경기';if(!HAIR[cfg.g])cfg.g='m';
+ if(!RANKS.find(r=>r.id===cfg.rank))cfg.rank='b';if(cfg.rel!=='dn')cfg.rel='up';applyRel();if(!Array.isArray(cfg.traits)||!cfg.traits.filter(id=>trList().some(x=>x.id===id)).length)cfg.traits=[trList()[0].id];if(!VIB[cfg.vibe])cfg.vibe='big';if(!REG[cfg.sido])cfg.sido='경기';if(!HAIR[cfg.g])cfg.g='m';
  drawClock();setBtns();state='setup';resetGame();renderSetup();fit();camCur.copy(camBase);say(cq()||B.tr[0].q,3);requestAnimationFrame(loop);adsInit();
  if(document.fonts)document.fonts.ready.then(()=>{drawWB();drawClock();faceDirty=true;buildRoom();mood()})}
 if(/[?&]debug/.test(location.search))window.__vp={ev(s){return eval(s)},slow(v){ts=v;slowT=v<1?999:0},unlockAll(){adU.ids.push(...W.map(w=>w.id))},get s(){return {state,hp:Math.round(hp),HPM,phase,cNext,cWon,counter:counter&&counter.type+':'+counter.phase,dop:Math.round(dop),stg}},setW(id){pickW(W.findIndex(w=>w.id===id))},hp(v){hp=v*HPM;hud()},dop(){dop=99.9;addDop(1)},skill(id){dop=100;useDop(id)},end(id){forceEnd=id;hp=1;doHit(W[0],forced('face',0))},counter(){queueCounter()},cfg(c){Object.assign(cfg,c)},begin(){begin()},head(){const [x,y]=scr(B.headG.localToWorld(new V3(0,0,.3)));const r=cv.getBoundingClientRect();return [r.left+x,r.top+y]},body(){const [x,y]=scr(B.body.localToWorld(new V3(0,.4,.3)));const r=cv.getBoundingClientRect();return [r.left+x,r.top+y]},win(){if(counter){counter.phase='play';endCounter(true)}},t(){return t}};

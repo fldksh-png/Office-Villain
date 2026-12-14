@@ -249,6 +249,7 @@ h3{font:400 18px var(--d);margin:12px 0 6px}
 .seg button{border:0;background:#fff;padding:8px;min-height:44px;font-size:15px;font-weight:700}
 .seg button+button{border-left:3px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.seg.rel{margin-bottom:4px}.seg.rel button{font-size:16px;font-weight:800;min-height:46px}.seg.rel button[data-r=dn][aria-pressed=true]{background:#2f6fd6;color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(--ink);border-radius:12px;padding:8px 36px 8px 12px;font-size:15px;font-weight:700;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%231b1b1b' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 12px center/16px;min-height:44px}
 .inp{width:100%;font-size:15px;font-weight:600;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;min-height:44px}
@@ -419,8 +420,9 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <div class="scroll">
 <div class="sh"><h2>오늘의 참교육 대상은?</h2><button class="ghost" id="rand">랜덤</button></div>
 <p class="quote" id="vq"></p>
+<span class="lbl">이 빌런은 나의…</span><div class="seg rel" id="rel"><button data-r="up">⬆️ 윗사람</button><button data-r="dn">⬇️ 아랫사람</button></div>
 <span class="lbl">직급</span><div class="chips" id="ranks"></div>
-<span class="lbl">성향 <small id="trN">최대 2개</small></span><div class="chips" id="traits"></div>
+<span class="lbl"><span id="trL">성향</span> <small id="trN">최대 2개</small></span><div class="chips" id="traits"></div>
 <div class="two"><div><span class="lbl">성별</span><div class="seg" id="gen"><button data-g="m">남자</button><button data-g="f">여자</button></div></div>
 <div><span class="lbl">체형</span><div class="chips" id="bodies"></div></div></div>
 <span class="lbl">안경</span><div class="chips" id="glasses"></div>
@@ -522,8 +524,6 @@ const RANKS=[
   l:['저도 시켜서 하는 거예요~','그건 제 담당 아닌데요?','저 오늘 반차인데요','선배가 알아서 해주세요~']},
  {id:'j',n:'주임',hp:.85,cs:.85,m:{out:'shirt',top:'#ffffff',pa:'#333845',tie:'#2f9e5b'},f:{out:'cardi',top:'#9fe0c8',pa:'#333845'},card:1,
   l:['이거 원래 신입이 하는 거야~','나도 그 일은 모르는데?','그건 대리님한테 물어봐','아 나 그거 안 해봤는데']},
- {id:'m',n:'담당',hp:.85,cs:.85,m:{out:'shirt',top:'#e8f0ff',pa:'#2f3648',tie:'#3a7bd5'},f:{out:'cardi',top:'#ffd9a8',pa:'#2f3648'},card:1,
-  l:['그건 제 담당 업무가 아닌데요?','담당자가 누군지 저도 몰라요','메일로 주시면 검토해볼게요~','그거 담당자 바뀌었어요']},
  {id:'d',n:'대리',hp:.9,cs:.9,m:{out:'suit',top:'#7b8494',pa:'#3d4350',tie:'#e53b2f'},f:{out:'cardi',top:'#f4c36a',pa:'#2f3550'},card:1,
   l:['이거 내가 한 걸로 해도 되지?','왜 나한테 미리 말 안 했어?','아 그거 내가 하려던 건데','과장님이 찾으시던데~?']},
  {id:'mg',n:'매니저',hp:.95,cs:.95,m:{out:'shirt',top:'#f2f2f2',pa:'#2a2f3a',tie:'#8a3fd6'},f:{out:'blazer',top:'#e9d6c2',pa:'#2a2f3a'},card:1,
@@ -540,6 +540,8 @@ const RANKS=[
   l:['책임은 내가 질게. 근데 네가 해','이거 누구 책임이야?','일단 진행시켜','문제 생기면 네 탓이야~']},
  {id:'c',n:'차장',hp:1.05,cs:1.05,m:{out:'suit',top:'#6b5544',pa:'#3a2f28',tie:'#d9a21b'},f:{out:'blazer',top:'#7a2e3a',pa:'#2b2b2b'},
   l:['우리 땐 이런 거 다 했어','일단 해보고 얘기해','부장님 기분 안 좋으시니까 조심해','이건 원래 이렇게 하는 거야']},
+ {id:'m',n:'담당',hp:1.05,cs:1.05,m:{out:'suit',top:'#323c50',pa:'#232a38',tie:'#c0392b'},f:{out:'blazer',top:'#323c50',pa:'#232a38'},
+  l:['그건 우리 조직 방향이랑 안 맞아요','실무에서 다시 정리해 오세요','숫자 근거가 약하네요','경영회의 전까지 됩니까?']},
  {id:'sj',n:'실장',hp:1.1,cs:1.1,m:{out:'suit',top:'#2b3a4a',pa:'#1e2733',tie:'#c0392b'},f:{out:'blazer',top:'#5a2a3a',pa:'#1e1e22'},
   l:['실장실로 잠깐 와봐','내가 이 바닥 20년이야','이거 대표님 보고 들어가야 돼','다시. 처음부터 다시.']},
  {id:'jj',n:'점장',hp:1.1,cs:1.1,m:{out:'shirt',top:'#ffffff',pa:'#2f2f33',tie:'#e67e22'},f:{out:'cardi',top:'#ffe0b2',pa:'#2f2f33'},
@@ -603,20 +605,75 @@ const TRAITS=[
 
 /* ================= lines ================= */
 const HITS=['억!','끄악!','아야야!','으앙!','잠깐만요!','아이고 내 허리','산재야 이거!','인사팀!!','왜 나만!','살살 좀!','엄마…','이건 아니지!','쿨럭','헉!','멈춰!','신고할 거야!','내 연봉…!','퇴사할 거야!','이거 인사팀에 말한다?','내가 뭘 그렇게 잘못했다고!','잠깐! 연봉 협상 아직 안 끝났어!','아니 대화로 하자 대화로!'];
-const QPRE=['라떼는 말이야~','이거 오늘까지 되지?','내가 해봐서 아는데','잠깐 회의 좀 할까?','그건 니 생각이고','요즘 애들은 말이야','알아서 잘 해봐','이게 최선이야?'];
-const LOW=['아… 나도 위에서 깨지거든…','커피 한 잔 사줄게… 그만…','내가 그렇게 별로였어…?','오늘은… 칼퇴 시켜줄게…','다음 주 회식… 취소할게…','미안해… 진짜로…',
+let QPRE=['라떼는 말이야~','이거 오늘까지 되지?','내가 해봐서 아는데','잠깐 회의 좀 할까?','그건 니 생각이고','요즘 애들은 말이야','알아서 잘 해봐','이게 최선이야?'];
+let LOW=['아… 나도 위에서 깨지거든…','커피 한 잔 사줄게… 그만…','내가 그렇게 별로였어…?','오늘은… 칼퇴 시켜줄게…','다음 주 회식… 취소할게…','미안해… 진짜로…',
  '연차… 쓰고 싶을 때 써…','보고서… 그냥 초안으로 올려…','단톡방 공지… 낮에만 할게…','주말엔… 연락 안 할게…','회의는… 30분 안에 끝낼게…',
  '오늘 점심… 메뉴 니가 골라…','라떼는… 이제 안 마실게…','결재… 지금 바로 해줄게…','내가 한 말… 녹음했어…?','법인카드… 오늘 니가 써…',
  '금요일 오후엔… 일 안 줄게…','수정은… 딱 한 번만 할게…','“알아서 잘”… 이제 안 할게…','다음 평가… 잘 줄게… 진짜야…','공은… 니 이름으로 올릴게…',
  '6시 땡하면… 나도 갈게…','회식 2차는… 없던 걸로…','퇴근 후 카톡… 읽씹해도 돼…','엄마… 회사 가기 싫어…','나도… 사실 퇴사하고 싶어…'];
-const REGEN=['후우~ 살 것 같다','(커피 홀짝) 이제 좀 낫네','쉬는 시간이야?','점심 먹었더니 힘이 나네~','역시 회사는 내가 지킨다','회복 완료~ 다시 일하자'];
-const CHG=['잠, 잠깐만…!','그거 내려놔…','대화로 해결하자!','미안해 미안해!','어어어…?','살려줘…!'];
-const INTRO=['잠깐 나 좀 봐','이거 5분이면 되지?','내가 다 너 잘되라고 하는 말이야','자리에 있었네? 잘됐다'];
-const PH2=['이제 진짜 화났어!','넥타이 풀었다…','오늘 아무도 집에 못 가!'];
-const PH3=['끝까지 버틴다…!','나 아직 안 죽었어!','인사팀 불러!'];
-const CWIN=['아… 그럼 내가 할게…','그, 그건 없던 걸로…','반려라니… 반려라니!','내 업무가 나한테 돌아왔어…'];
-const CLOSE=['역시 우리 직원~ 믿어요^^','하하 야근 확정~','오늘 집에 못 가~','내일 아침까지 부탁해~'];
+let REGEN=['후우~ 살 것 같다','(커피 홀짝) 이제 좀 낫네','쉬는 시간이야?','점심 먹었더니 힘이 나네~','역시 회사는 내가 지킨다','회복 완료~ 다시 일하자'];
+let CHG=['잠, 잠깐만…!','그거 내려놔…','대화로 해결하자!','미안해 미안해!','어어어…?','살려줘…!'];
+let INTRO=['잠깐 나 좀 봐','이거 5분이면 되지?','내가 다 너 잘되라고 하는 말이야','자리에 있었네? 잘됐다'];
+let PH2=['이제 진짜 화났어!','넥타이 풀었다…','오늘 아무도 집에 못 가!'];
+let PH3=['끝까지 버틴다…!','나 아직 안 죽었어!','인사팀 불러!'];
+let CWIN=['아… 그럼 내가 할게…','그, 그건 없던 걸로…','반려라니… 반려라니!','내 업무가 나한테 돌아왔어…'];
+let CLOSE=['역시 우리 직원~ 믿어요^^','하하 야근 확정~','오늘 집에 못 가~','내일 아침까지 부탁해~'];
 const REW=['연차 +1','야근수당 +15,000원','칼퇴권 획득','회식 취소!','주말 출근 면제','보고서 1장 면제','월요병 -10','멘탈 +5','휴가 결재 승인','단톡 알림 OFF','점심 1시간 연장','재택 1일 획득'];
+
+/* ================= 아랫사람 모드 (rel:'dn') ================= */
+// tier 0 막내급 / 1 중간급 / 2 간부급 : 대표 말버릇(qs)만 직급군별로 다름, 나머지는 공통 존댓말
+const TIER={s:0,j:0,d:1,mg:1,pro:1,a:1,g:1,o:1,x:1};
+const tierOf=id=>TIER[id]??2;
+const TRAITS_DN=[
+ {id:'d_read',lo:['읽씹… 안 할게요…','알림… 켜둘게요…'],n:'읽씹형',qs:['아 죄송해요ㅠ 카톡 못 봤어요!','아 그 메일… 확인을 못 했네요~','그 건은 보고받은 적이 없는데요?'],ct:'alerts',ttl:'핑계 메시지 폭탄',wk:['keyboard'],
+  al:['아 이제 봤어요ㅠ','알림이 꺼져 있었어요','스팸함에 있었어요~','(읽음) …','확인했습니다! (3일 뒤)','메일함이 꽉 찼나 봐요','방금 봤어요!','(이모티콘만 보냄)'],
+  l:['(읽음 표시만 뜸)','아 이제 봤어요ㅠ','알림이 꺼져 있었나 봐요','확인했습니다! (3일 뒤)','스팸함에 있었어요~']},
+ {id:'d_me',lo:['제 일… 맞아요… 할게요…','“제가요?”… 이제 안 할게요…'],n:'제가요?형',qs:['그거 제 일이에요…?','그건 제 R&R이 아닌데요?','그건 실무에서 알아서 하셔야죠'],ct:'push',ttl:'업무 떠넘기기',push:'그거 제 일 아닌데요',wk:['poke'],
+  l:['제가요…?','그건 처음 듣는데요?','저 말고 다른 분은요?','그거 제 담당 아닌데요','저 지금 바빠서요~']},
+ {id:'d_out',lo:['퇴근 전에… 정리할게요…','5분만… 더 있다 갈게요…'],n:'칼퇴 선언형',qs:['(17:59) 저 먼저 가보겠습니다~','(17:59) 오늘 약속이 있어서요~','(17:30) 나머지는 내일 보시죠'],ct:'barrage',it:'folder',ttl:'퇴근 전 일 던지기',wk:['box'],
+  l:['(17:59) 저 먼저 가볼게요~','6시 땡! 퇴근입니다~','오늘 운동이 있어서요','나머지는 내일 할게요~','(가방 이미 메고 있음)']},
+ {id:'d_copy',lo:['복붙… 다시는 안 할게요…','출처… 꼭 달게요…'],n:'복붙형',qs:['인터넷에 있던 거 그대로 넣었어요!','작년 자료에서 날짜만 바꿨어요~','예전에 하던 대로 하면 되잖아요'],ct:'barrage',it:'paper',ttl:'복붙 보고서 폭격',wk:['paper'],
+  l:['그대로 복붙했는데요?','AI가 써준 건데요?','출처요…? 블로그요','숫자는 대충 넣었어요','이거 원래 이렇던데요?']},
+ {id:'d_ask',lo:['질문은… 모아서 할게요…','메모… 이제 진짜 할게요…'],n:'질문 무한형',qs:['이거 어떻게 해요? 저것도요?','아까 그거 한 번만 다시요~','그래서 결론이 뭐예요?'],ct:'alerts',ttl:'질문 폭탄',wk:['postit'],
+  al:['이거 어떻게 해요?','파일 어디 있어요?','아까 그거 다시요~','혹시 지금 바쁘세요?','이것도 제가 해요?','엑셀 이거 왜 이래요?','저장은 어떻게 해요?','한 번만 더요ㅠ'],
+  l:['이거 어떻게 해요?','파일 어디 있어요?','아까 그거 다시요~','혹시 지금 바쁘세요?','저장은 어떻게 해요?']},
+ {id:'d_exc',lo:['핑계… 안 댈게요…','컴퓨터 탓… 안 할게요…'],n:'핑계왕',qs:['하려고 했는데 컴퓨터가 갑자기…','다른 팀이 자료를 안 줘서요~','위에서 방향이 바뀌어서요'],ct:'push',ttl:'핑계 밀어붙이기',push:'어쩔 수 없었어요',wk:['tape'],
+  l:['컴퓨터가 갑자기 꺼져서요…','지하철이 늦게 와서요','몸이 좀 안 좋아서요…','아무도 안 알려줬어요','원래 하려고 했어요']},
+ {id:'d_steal',lo:['공은… 나눠 가질게요…','이름… 같이 올릴게요…'],n:'공 가로채기형',qs:['이거 제가 다 한 거예요!','그거 원래 제 아이디어였죠?','그 성과는 우리 쪽 덕분이죠'],ct:'push',ttl:'내 성과 뺏기',push:'그거 제가 한 거예요',wk:['stapler'],
+  l:['이거 제가 다 했어요!','제 아이디어였던 거 아시죠?','보고는 제가 할게요~','그냥 도와주신 거죠?','이번 건 제 이름으로…']},
+ {id:'d_quit',lo:['퇴사 얘기… 안 할게요…','면담은… 다음에 할게요…'],n:'퇴사 협박형',qs:['저… 이러면 그만둘 수도 있어요','요즘 이직 제안이 좀 와서요~','저 없으면 여기 안 돌아가죠?'],ct:'alerts',ttl:'면담 요청 폭탄',wk:['cup'],
+  al:['잠깐 면담 가능하세요?','이직 제안 왔어요…','연봉 얘기 좀 해요','요즘 번아웃이에요','저 없으면 안 돌아가죠?','그만둘까 봐요…','진지하게 드릴 말씀이…','(사직서 사진)'],
+  l:['저 그만둘까 봐요…','이직 제안 왔는데…','요즘 번아웃이에요','연봉 얘기 좀 해요','저 없으면 큰일 나죠?']},
+ {id:'d_ear',lo:['이어폰… 뺄게요…','이제… 잘 들을게요…'],n:'못 들은 척형',qs:['(이어폰 낀 채) 네? 뭐라고요?','아 회의 중이라 못 들었어요~','그런 얘기 하셨었나요?'],ct:'barrage',it:'cloud',ttl:'못 들은 척 폭탄',wk:['slipper'],
+  l:['네? 뭐라고요?','(이어폰 한쪽 뺌) 네?','못 들었는데요?','지금 저한테 하신 말이에요?','(못 들은 척)']},
+ {id:'d_slack',lo:['쇼핑몰… 닫을게요…','딴짓… 안 할게요…'],n:'딴짓형',qs:['(쇼핑몰 보다가) 일하는 중이에요!','(자리 비움) 잠깐 커피 좀~','(골프 영상 보며) 검토 중이에요'],ct:'barrage',it:'folder',ttl:'일 미루기 폭탄',wk:['pot'],
+  l:['일하는 중이에요!','잠깐 커피 좀~','(화면 급히 전환)','이따 할게요 이따','오늘 금요일이잖아요~']}
+];
+const DN_RL=[
+ ['저 신입이라 잘 몰라요~','그거 안 배웠는데요?','아무도 안 알려주셨잖아요','점심 뭐 먹어요?','저 오늘 반차예요~','이거 꼭 오늘 해야 돼요?'],
+ ['아 그거 깜빡했네요~','그건 제 업무가 아니라서요','일단 해보고 말씀드릴게요','그거 아직 진행 중이에요~','이번 주는 좀 바빠서요','후배한테 시켜놨어요~'],
+ ['그건 실무에서 챙기셔야죠','보고는 다음 주에 드릴게요','그건 제 소관이 아닌데요','위에서 방향이 바뀌어서요','회의 한 번 더 하시죠','제가 결정할 사안은 아니라서요']];
+const DN_QPRE=[
+ ['그거 제 일이에요?','저 먼저 가볼게요~','이거 어떻게 해요?','카톡 못 봤어요ㅠ','안 배웠는데요?','네? 뭐라고요?','인터넷에 있던 건데요?','저 오늘 반차예요~'],
+ ['그건 제 R&R이 아닌데요?','아 깜빡했네요~','작년 자료 그대로예요','다른 팀이 안 줘서요','이번 주는 바빠서요','그거 제 아이디어죠?','오늘 약속이 있어서요~','아까 그거 다시요~'],
+ ['보고받은 적 없는데요?','실무에서 알아서 하셔야죠','위에서 방향이 바뀌어서요','예전에 하던 대로 하죠','저 없으면 안 돌아가요','회의 한 번 더 하시죠','그건 제 소관이 아닌데요','나머지는 내일 보시죠']];
+const DN={
+ LOW:['내일부터… 10분 일찍 올게요…','메모… 이제 진짜 할게요…','읽씹… 안 할게요…','복붙… 다시는 안 할게요…','제 일… 맞아요… 할게요…','커피… 제가 살게요…',
+  '질문은… 모아서 할게요…','보고… 제때 드릴게요…','핑계… 안 댈게요…','이어폰… 뺄게요…','쇼핑몰… 닫을게요…','퇴근 전에… 정리할게요…',
+  '엑셀… 주말에 공부할게요…','출처… 꼭 달게요…','공은… 나눠 가질게요…','퇴사 얘기… 안 할게요…','마감… 지킬게요…','회의 때… 안 졸게요…',
+  '처음부터… 다시 해올게요…','죄송합니다… 진짜로…','저도… 잘하고 싶었어요…','조직 핑계… 안 댈게요…'],
+ REGEN:['(탕비실 간식 냠) 충전 완료~','(웹툰 정주행) 힐링 완료~','점심 길게 먹었더니 개운~','(장바구니 보며) 살 것 같다','커피 수혈 완료~'],
+ CHG:['자, 잠깐만요…!','그거 내려놓으세요…','말로 해요 말로!','죄송해요 죄송해요!','어어어…?','살려주세요…!'],
+ INTRO:['저 잠깐 질문 하나만요~','아 그거요? 아직 안 했는데요?','근데 이거 꼭 오늘 해야 돼요?','저 드릴 말씀 있는데요…'],
+ PH2:['저도 이제 못 참아요!','이거 다 녹음하고 있어요!','오늘 일 절대 안 해요!'],
+ PH3:['끝까지 안 할 거예요…!','저 아직 안 끝났어요!','인사팀에 말할 거예요!'],
+ CWIN:['아… 제가 할게요…','넵… 제 일 맞아요…','반려라니요…!','다시 해올게요…'],
+ CLOSE:['그럼 부탁드릴게요^^','오늘 야근 화이팅이에요~','저 먼저 퇴근할게요~','역시 믿고 있었어요^^'],
+ FUNNY:['살려주세요…','반려라니요…','메모할게요…','제 일 맞아요…','읽씹 안 할게요…','복붙 안 할게요…','커피 제가 살게요…','내일 일찍 올게요…','핑계 안 댈게요…','인사팀 불러주세요…!','저 퇴사할까요…?','다신 안 그럴게요…'],
+ CALLS:['그 파일 어디 있어요?','주말인데 질문 하나만요~','월요일 보고 대신 좀…','비번을 까먹었어요ㅠ','아 그거 제가 안 했나요?','지금 통화 가능하세요?'],
+ THROW:['이것도요!','부탁해요~','이거 모르겠어요!','하나만 더요!'],
+ CT:{barrage:{ttl:'일 역투척',it:'folder'},alerts:{ttl:'질문 폭탄',al:['후배: 이거 어떻게 해요?','후배: 파일 어디 있어요?','후배: 지금 바쁘세요?','후배: 저 이거 모르겠어요','후배: (이모티콘)','후배: 아까 그거 다시요~']},push:{ttl:'일 떠넘기기',push:'이것 좀 해주세요'},call:{ttl:'퇴근 후 질문 전화'},quote:{ttl:'말버릇 폭격'}},
+ ROLL:['일 역투척','질문 폭탄','일 떠넘기기','퇴근 후 질문 전화','말버릇 폭격','핑계 폭탄','복붙 보고서']};
 
 /* ================= weapons ================= */
 // cat: b basic, p office items, a ad. z: forced zone
@@ -1810,7 +1867,7 @@ function addLump(tg,big){const n=B.lumps.length;
  if(n===5)toast('혹이 혹을 낳았다!');if(n===11)toast('머리가 포도송이가 됐다!',true)}
 function stickCard(tg,pt){if((B.cards=B.cards||[]).length>=10)return;const m=MK.namecard();m.scale.setScalar(.75);const obj=tg.obj,lp=tg.lp.clone();const n=obj===B.head?lp.clone().normalize():new V3(0,0,1);m.position.copy(lp).add(n.clone().multiplyScalar(.04));m.lookAt(obj.localToWorld(lp.clone().add(n)));m.rotateZ(rnd(-.8,.8));m.rotateX(rnd(-.3,.3));m.raycast=noRay;obj.add(m);B.cards.push(m)}
 function growSprout(n){if(!B.sprout){const g=new THREE.Group();const st=part(CY(.012,.016,.16,6),0x2f9e5b,{ol:.005});st.position.y=.08;g.add(st);for(const s_ of [-1,1]){const l=leaf(0x45c06a,.06,.03);l.position.set(s_*.045,.16,0);l.rotation.set(0,Math.PI/2,s_*.5);g.add(l)}
-  g.position.copy(uvPt(256,26,B.R0*.97));g.lookAt(g.position.clone().multiplyScalar(2));g.rotateX(Math.PI/2);g.scale.setScalar(.01);g.traverse(o=>{if(o.isMesh)o.raycast=noRay});B.head.add(g);B.sprout=g;B.sproutN=0;toast('머리에 새싹이 났다!',true);npcSay(0,'새싹 부장님ㅋㅋ',1.4)}
+  g.position.copy(uvPt(256,26,B.R0*.97));g.lookAt(g.position.clone().multiplyScalar(2));g.rotateX(Math.PI/2);g.scale.setScalar(.01);g.traverse(o=>{if(o.isMesh)o.raycast=noRay});B.head.add(g);B.sprout=g;B.sproutN=0;toast('머리에 새싹이 났다!',true);npcSay(0,`새싹 ${B.rk.n}님ㅋㅋ`,1.4)}
  B.sproutN+=n;const sc=Math.min(1.9,.8+B.sproutN*.2);B.sprout.userData.tg=sc;let a=0;const g=B.sprout,s0=g.scale.x;addFx(null,dt=>{a+=dt;g.scale.setScalar(lerp(s0,sc,Math.min(1,a*5))*(1+Math.sin(a*30)*.08*(1-Math.min(1,a*2))));return a<.5});
  if(B.sproutN>=5&&!B.flower){const f=new THREE.Group();for(let i=0;i<5;i++){const p_=part(SP(.035,8,6),0xff6fa8,{ol:.005});const an=i/5*Math.PI*2;p_.position.set(Math.cos(an)*.04,.2,Math.sin(an)*.04);p_.scale.set(1,.5,1);f.add(p_)}f.add(at(part(SP(.025,8,6),0xffd23f,{ol:.004}),0,.21,0,f));B.sprout.add(f);B.flower=f;toast('꽃까지 피었다!',true);sfx('bell')}}
 /* water: hold & release = ceiling waterfall */
@@ -1870,7 +1927,7 @@ const WFX={
  jug(tg,pt,big){addLump(tg,big);wetT=Math.max(wetT,big?7:4);const [px,py]=headUV(tg);faceDecal(B.F,'water',px,py);torsoDecal('water',tg);sp.hvz+=(Math.random()<.5?-1:1)*(big?14:8);sp.svq+=big?9:5;spinT+=Math.PI*2*(big?2:Math.random()<.3?1:0);burst(pt,'star',big?14:6,2.2);
   if(big){for(let i=0;i<40;i++)burst(pt,'drop',1,3.2,{mat:'water',sc:1.6});puddle()}},
  pot(tg,pt,big){const [px,py]=headUV(tg);if(tg.obj===B.head||tg.zone==='face')faceDecal(B.F,'dirt',px,py);else torsoDecal('dirt',tg);growSprout(big?3:1)},
- box(tg,pt,big){boxT=Math.max(boxT,big?5.5:2.6);if(!B.boxHat){const m=MK.box();m.scale.set(1.88,2.6,2.65);m.position.set(0,.04,-.02);m.traverse(o=>{if(o.isMesh)o.raycast=noRay});B.headG.add(m);B.boxHat=m;toast(big?'박스 감옥! 한참 못 나온다':'박스 씌우기 성공!',big);npcs.forEach(n=>n.cheer=1.6);npcSay(pick([0,1,2]),pick(['ㅋㅋㅋㅋ','박스 부장님ㅋㅋ','사진 찍어!']),1.5)}
+ box(tg,pt,big){boxT=Math.max(boxT,big?5.5:2.6);if(!B.boxHat){const m=MK.box();m.scale.set(1.88,2.6,2.65);m.position.set(0,.04,-.02);m.traverse(o=>{if(o.isMesh)o.raycast=noRay});B.headG.add(m);B.boxHat=m;toast(big?'박스 감옥! 한참 못 나온다':'박스 씌우기 성공!',big);npcs.forEach(n=>n.cheer=1.6);npcSay(pick([0,1,2]),pick(['ㅋㅋㅋㅋ',`박스 ${B.rk.n}님ㅋㅋ`,'사진 찍어!']),1.5)}
   B.boxHat.userData.sq=.35;for(let i=0;i<(big?14:4);i++){const m=MK.paper();m.position.copy(B.headG.localToWorld(new V3(rnd(-.3,.3),.1,.4)));m.rotation.set(rnd(6),rnd(6),rnd(6));S.add(m);toDebris(m,new V3(rnd(-1.4,1.4),rnd(.6,1.8),rnd(.3,1.2)),.004,{fl:1,lay:'flat'})}say('(박스 안에서) 웅웅웅!!',1.2)},
  stamp(tg,pt,big){faceDecal(B.F,'stamp',256,250);torsoDecal('stamp',tg);sp.vfl+=big?12:8;sp.svq+=10;burst(pt,'star',20,3);ringWave(B.g.position.clone().setY(.05),0xe8251a,10,.5)},
  copier(tg,pt,big){if(Math.random()<.5||big){const [px,py]=headUV(tg);faceDecal(B.F,'soot',px,py)}if(Math.random()<.4)torsoDecal('paper',tg);if(big)for(let i=0;i<30;i++){const m=MK.paper();m.position.copy(pt).add(new V3(rnd(-.8,.8),rnd(.2,1.6),rnd(-.2,.6)));m.rotation.set(rnd(6),rnd(6),rnd(6));S.add(m);toDebris(m,new V3(rnd(-1,1),rnd(0,1),rnd(.2,1)),.004,{fl:1,lay:'flat'})}},
@@ -1889,7 +1946,9 @@ const ZT={face:['','볼 빨개짐','판다 눈 등극!','볼에 반창고 철썩
 const ZTH=[0,45,120,230];
 const HAIRC={m:['#2a2a2a','#3b2a20','#5c5c5c'],f:['#3a2418','#5a3320','#2a1a14']};
 function rankOf(){return RANKS.find(r=>r.id===cfg.rank)||RANKS.find(r=>r.id==='b')}
-function traitsOf(){const l=cfg.traits.map(id=>TRAITS.find(x=>x.id===id)).filter(Boolean);return l.length?l:[TRAITS[0]]}
+const isDn=()=>cfg.rel==='dn',trList=()=>isDn()?TRAITS_DN:TRAITS;
+function resTr(x){if(!x.qs)return x;const q=x.qs[tierOf(cfg.rank)];return {...x,q,l:[q,...x.l]}}
+function traitsOf(){const T=trList(),l=cfg.traits.map(id=>T.find(x=>x.id===id)).filter(Boolean);return (l.length?l:[T[0]]).map(resTr)}
 function displayName(share){if(share)return '그분';return (cfg.name||'').slice(0,4)||rankOf().n}
 /* put a name in place of '빌런' with the right particle: 데비가 / 김부장이 / 데비를 / 김부장을 … */
 function hasBat(w){const c=w.charCodeAt(w.length-1);if(c<0xac00||c>0xd7a3)return /[13678lmnr]$/i.test(w);return (c-0xac00)%28}
@@ -1901,7 +1960,7 @@ function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(
  const hc=cfg.hair==='perm'&&cfg.g==='m'?'#3b2a20':['e','b','ceo','bj','sj'].includes(rk.id)&&cfg.g==='m'?'#5c5c5c':HAIRC[cfg.g][0];
  const nm=(cfg.name||'').slice(0,4);B=buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,o,card:rk.card&&!nm,label:rk.n,hc,mu:(rk.id==='e'||rk.id==='ceo')&&cfg.g==='m',tag:nm||rk.n,tagRank:nm?rk.n:''});
  B.rk=rk;B.tr=traitsOf();B.ch.hc=hc;S.add(B.g);B.gl0=B.glasses;
- B.pool=[...rk.l,...B.tr.flatMap(x=>x.l)];
+ B.pool=[...(isDn()?DN_RL[tierOf(rk.id)]:rk.l),...B.tr.flatMap(x=>x.l)];
  HPM=Math.round(2400*rk.hp);hp=HPM}
 const catches=()=>[cfg.catch,cfg.catch2].map(x=>(x||'').trim()).filter(Boolean);
 const cq=(p=1)=>{const c=catches();return c.length&&Math.random()<p?pick(c):null};
@@ -1912,7 +1971,8 @@ function morphQ(q,lv){const r=hp/HPM;if(lv==null)lv=state!=='play'?0:r>.66?0:r>.
 function cqv(p=1,lv){const q=cq(p);if(!q)return null;catchN++;
  if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,`저 말 또 하셨어…`]),1.8)},1200)}
  return morphQ(q,lv)}
-const boss=()=>displayName()+'님';
+const boss=()=>displayName()+(isDn()?'':'님');
+function koLine(){const lo=B.tr.flatMap(x=>x.lo||[]);return lo.length&&Math.random()<.6?pick(lo):pick(LOW)}
 const vLine=()=>recOn?pick(['(존댓말) 네네 알겠습니다~','하하 제가 언제 그랬나요?','저는 늘 직원분들 편이에요^^','오해가 있으셨나 봐요~']):(cqv(.4)||pick(B.pool));
 const isWeak=w=>B.tr.some(x=>x.wk.includes(w.id));
 
@@ -1923,7 +1983,7 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
 function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase)return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
- shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${boss()}, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
+ shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
  if(n===2&&B.tie){B.tie.rotation.z=.6}}
 let stg=0;
 function setStage(n){while(stg<n){stg++;
@@ -2022,7 +2082,7 @@ function doHit(w,tg,lvl=0){
  if(first){first=false;$('#hint').style.opacity=0}
  hurt(dmg);hud()}
 function ko(){endCharge(true);shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
- state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||pick(LOW),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
+ state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||koLine(),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
  B.cup.visible=false;$('#combo').style.display='none';setFever(false);$('#dopB').classList.remove('on');setDark(0);stage.classList.add('hidehud');
  B.expr.mode='ko';B.expr.ko=true;faceDirty=true;npcs.forEach(n=>n.cheer=4);sfx('cheer');
  for(let i=0;i<3;i++)setTimeout(()=>burst(new V3(rnd(-1.5,1.5),3.4,rnd(-.5,1)),'conf',36,0,{v:new V3(0,-.4,0),g:1.2,l:3,spread:1.5}),i*250)}
@@ -2150,8 +2210,9 @@ function gameUpd(dt){
  if(!chg.on&&!counter&&t>talkUntil+1.6&&!regen&&stunT<=0)say(hp<HPM*.3?pick(LOW):vLine(),2.6)}
 
 /* ================= counter duel (action only: tap-destroy / mash / swipe-away) ================= */
-const CT_GEN={barrage:{ttl:'업무 폭탄 투척',it:'paper'},alerts:{ttl:'단톡방 알림 폭주',al:['팀장님: 확인했어요?','팀장님: 지금 통화 가능?','팀장님: 회의 5분 전','팀장님: 이거 급해요','팀장님: (사진)','팀장님: 내일 아침 보고']},push:{ttl:'야근 밀어붙이기',push:'오늘 야근 가능?'},call:{ttl:'주말 출근 전화'},quote:{ttl:'말버릇 폭격'}};
-const CALLS=['주말에 잠깐 나올 수 있지?','토요일 오전에만 잠깐~','일요일에 자료 하나만 봐줘','이번 주말 워크숍 알지?','쉬는 날 미안한데~ 급한 건이라','지금 통화 가능?'];
+const CT_UP={barrage:{ttl:'업무 폭탄 투척',it:'paper'},alerts:{ttl:'단톡방 알림 폭주',al:['팀장님: 확인했어요?','팀장님: 지금 통화 가능?','팀장님: 회의 5분 전','팀장님: 이거 급해요','팀장님: (사진)','팀장님: 내일 아침 보고']},push:{ttl:'야근 밀어붙이기',push:'오늘 야근 가능?'},call:{ttl:'주말 출근 전화'},quote:{ttl:'말버릇 폭격'}};
+const ctGen=()=>isDn()?DN.CT:CT_UP;
+let CALLS=['주말에 잠깐 나올 수 있지?','토요일 오전에만 잠깐~','일요일에 자료 하나만 봐줘','이번 주말 워크숍 알지?','쉬는 날 미안한데~ 급한 건이라','지금 통화 가능?'];
 function counterPlan(){if(B.plan)return B.plan;const base=['barrage','alerts','push'],nw=['call','quote'],t1=B.tr[0]?B.tr[0].ct:pick(base);
  const a=Math.random()<.55?t1:pick(nw);let pool=[...base,...nw,...nw].filter(x=>x!==a);if(catches().length)pool.push('quote');pool=pool.filter(x=>x!==a);
  B.plan=[a,pick(pool)];return B.plan}
@@ -2169,16 +2230,16 @@ function mkItem(kind){const g=new THREE.Group();
  g.traverse(o=>{if(o.isMesh)o.raycast=noRay});return g}
 
 function queueCounter(){if(counter||state!=='play')return;endCharge(true);
- const type=counterPlan()[cNext]||'barrage',tr=counterTrait(type),gen=CT_GEN[type];
+ const type=counterPlan()[cNext]||'barrage',tr=counterTrait(type),gen=ctGen()[type];
  counter={type,tr,i:cNext,phase:'warn',wind:2.1,throwT:0,T:0,dur:type==='push'?6:type==='quote'?6.5:type==='call'?30:5.5,lives:3,items:[],cards:[],p:0,spawn:0,done:0,cs:B.rk.cs*(1+cNext*.12)};
  cNext++;rollWarn(tr?tr.ttl:gen.ttl);$('#warnB').classList.add('on');stage.classList.add('warn');sfx('warn');buzz([80,60,80]);
  shout(cqv(.6)||(tr?tr.q:pick(PH2)),1.6);fv='smug';B.expr.mode='smug';faceDirty=true;npcs.forEach(n=>n.gasp=2);npcSay(pick([0,1,2]),pick(['헉 온다!','막아!!','반격이다!']),1.4);
  setFever(false);if(mTimer){setMus(4)}regen=false}
 function counterStart(){const c=counter;c.phase='play';c.T=0;$('#warnB').classList.remove('on');stage.classList.remove('warn');
- const tr=c.tr,gen=CT_GEN[c.type];$('#mg').classList.add('on');$('#mgT').textContent=(tr?tr.ttl:gen.ttl);
- $('#mgS').textContent={barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:'연타하면 ‘야근 불가’ 쪽으로! 손 놓으면 ‘야근 확정’',call:'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
- $('#mgLife').innerHTML=c.type==='barrage'||c.type==='quote'?'<i></i><i></i><i></i>':'';if(c.type==='call'){c.need=3;c.spawn=.4;c.ph0=B.phone.visible;B.phone.visible=true;c.loseTxt='주말 출근<br>확정'}
- $('#tug').classList.toggle('on',c.type==='push');if(c.type==='push')shout(tr?tr.push+'! 오늘 야근 가능?':'오늘 야근 가능?',2.2);
+ const tr=c.tr,gen=ctGen()[c.type];$('#mg').classList.add('on');$('#mgT').textContent=(tr?tr.ttl:gen.ttl);
+ $('#mgS').textContent={barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:'연타하면 ‘야근 불가’ 쪽으로! 손 놓으면 ‘야근 확정’',call:isDn()?'전화 오면 밀어서 거절! 하나라도 놓치면 주말 반납':'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
+ $('#mgLife').innerHTML=c.type==='barrage'||c.type==='quote'?'<i></i><i></i><i></i>':'';if(c.type==='call'){c.need=3;c.spawn=.4;c.ph0=B.phone.visible;B.phone.visible=true;c.loseTxt=isDn()?'주말<br>반납':'주말 출근<br>확정'}
+ $('#tug').classList.toggle('on',c.type==='push');if(c.type==='push')shout(isDn()?(tr?tr.push+'! 부탁해요~':'이거 대신 해주실 거죠?'):(tr?tr.push+'! 오늘 야근 가능?':'오늘 야근 가능?'),2.2);
  B.expr.mode=null;fv=c.type==='push'?'smug':'tongue';faceDirty=true;
  if(c.type==='push'){c.p=0;$('#mash').textContent='연타!!'}}
 function counterTap(x,y){const c=counter;if(!c||c.phase!=='play')return false;const r=stage.getBoundingClientRect(),px=x-r.left,py=y-r.top;
@@ -2188,15 +2249,15 @@ function counterTap(x,y){const c=counter;if(!c||c.phase!=='play')return false;co
  if(c.type==='push'){c.p=Math.min(1.05,c.p+.07/Math.max(.8,c.cs*.9));sfx('mash');buzz(8);const k=$('#mash');k.style.animation='none';void k.offsetWidth;k.style.animation='';
   if(Math.random()<.35)pop(pick(['야근 불가!','안 해요!','칼퇴!','거절!']),px+rnd(-30,30),py-20,'pow w');return true}
  return true}
-function spawnAlert(){const c=counter,el=document.createElement('div'),tr=c.tr,txts=tr&&tr.al?tr.al:CT_GEN.alerts.al;el.className='al';
+function spawnAlert(){const c=counter,el=document.createElement('div'),tr=c.tr,txts=tr&&tr.al?tr.al:ctGen().alerts.al;el.className='al';
  const r=stage.getBoundingClientRect(),w=Math.min(250,r.width*.64);el.style.left=rnd(8,Math.max(10,r.width-w-8))+'px';el.style.top=rnd(150,Math.max(160,r.height-120))+'px';
  const tx=pick(txts),nm=tx.includes(':')?boss():'알림';el.innerHTML=`<small>${esc(nm==='알림'?'메신저':'단톡방 · '+nm)} · 방금</small>${esc(tx.includes(':')?tx.split(':').slice(1).join(':').trim():tx)}`;
  el.style.setProperty('--r',rnd(-5,5)+'deg');el.style.transform=`rotate(${rnd(-4,4)}deg)`;
  const kill=e=>{if(e){e.preventDefault();e.stopPropagation()}if(el.classList.contains('gone'))return;el.classList.add('gone');c.done++;sfx('pop');buzz(10);const rr=el.getBoundingClientRect();pop(pick(['읽씹!','삭제!','알림 끔!','무시!']),rr.left-r.left+rr.width/2,rr.top-r.top+20,'pow');c.cards=c.cards.filter(q=>q!==el);setTimeout(()=>el.remove(),220)};
  el.addEventListener('pointerdown',kill);$('#alerts').appendChild(el);c.cards.push(el);sfx('notif');buzz(20)}
-function throwItem(){const c=counter,kind=c.tr&&c.tr.it?c.tr.it:CT_GEN.barrage.it,m=mkItem(kind);const hand=B.hd[pick([0,1])].getWorldPosition(new V3());
+function throwItem(){const c=counter,kind=c.tr&&c.tr.it?c.tr.it:ctGen().barrage.it,m=mkItem(kind);const hand=B.hd[pick([0,1])].getWorldPosition(new V3());
  const to=camPt(rnd(-.5,.5),rnd(-.3,.12),1.7);m.position.copy(hand);S.add(m);c.items.push({m,from:hand,to,k:0,dur:rnd(1.15,1.5)/Math.max(.85,c.cs),spin:new V3(rnd(-4,4),rnd(-4,4),rnd(-4,4)),dead:false});
- c.throwT=.25;sfx('whoosh');if(Math.random()<.3&&tapedT<=0)say(pick(['이것도!','받아!','오늘까지!','하나 더!']),.9)}
+ c.throwT=.25;sfx('whoosh');if(Math.random()<.3&&tapedT<=0)say(pick(isDn()?DN.THROW:['이것도!','받아!','오늘까지!','하나 더!']),.9)}
 function counterUpd(dt){const c=counter;if(!c)return;
  if(c.phase==='warn'){c.wind-=dt;shake=Math.max(shake,.03);if(c.wind<=0)counterStart();return}
  if(c.phase!=='play')return;
@@ -2216,7 +2277,7 @@ function counterUpd(dt){const c=counter;if(!c)return;
  else if(c.type==='call'){if(!c.cards.length&&c.done<c.need){c.spawn-=dt;if(c.spawn<=0)spawnCall()}c.throwT=.05;
   $('#mgLife').innerHTML=`<b style="font:400 15px var(--d);color:#fff">거절 ${c.done} / ${c.need}</b>`;$('#mgBi').style.width=((1-c.done/c.need)*100)+'%';
   if(c.done>=c.need&&!c.cards.length)endCounter(true)}}
-function rollWarn(fin){const all=['업무 폭탄 투척','단톡방 알림 폭주','야근 밀어붙이기','주말 출근 전화','말버릇 폭격','회의 초대 폭탄','빨간펜 첨삭'],el=$('#warnT');let k=0;clearInterval(rollWarn.iv);
+function rollWarn(fin){const all=isDn()?DN.ROLL:['업무 폭탄 투척','단톡방 알림 폭주','야근 밀어붙이기','주말 출근 전화','말버릇 폭격','회의 초대 폭탄','빨간펜 첨삭'],el=$('#warnT');let k=0;clearInterval(rollWarn.iv);
  rollWarn.iv=setInterval(()=>{k++;if(k>=12){clearInterval(rollWarn.iv);el.textContent=fin;el.classList.remove('roll');sfx('pop');buzz(30);return}el.textContent=all[k%all.length];el.classList.add('roll');sfx('tap')},85);el.textContent=all[0]}
 function qLife(){const c=counter;$('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives))}
 function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb';
@@ -2512,15 +2573,28 @@ function updFace(){if(!B)return;const e=B.expr;
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
  $('#ranks').innerHTML=RANKS.map(r=>chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
- $('#traits').innerHTML=TRAITS.map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
+ $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
+ $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');
  $('#glasses').innerHTML=GLS.map(([k,n])=>chip(k,n,k===cfg.gl)).join('');
  $('#hairs').innerHTML=HAIR[cfg.g].map(([k,n])=>chip(k,n,k===cfg.hair)).join('');
  $$('#gen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cfg.g));
  $('#vibes').innerHTML=Object.entries(VIB).map(([k,v])=>`<button class="vb" data-v="${k}" aria-pressed="${k===cfg.vibe}">${v.n}<small>${v.s}</small></button>`).join('');
  $('#sido').innerHTML=Object.keys(REG).map(s=>`<option>${s}</option>`).join('');$('#sido').value=cfg.sido;fillArea();
+ $('#cl').placeholder=isDn()?'예: 그거 제 일이에요?':'예: 그건 니 생각이고';$('#cl2').placeholder=isDn()?'예: 저 먼저 가볼게요~':'예: 내가 해봐서 아는데';
  $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote()}
-function renderQC(){const on=catches();$('#qchips').innerHTML=QPRE.map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
+/* ---- 윗사람/아랫사람 ---- */
+let UPL=null;
+function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS};const P=isDn()?DN:UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS}=P)}
+const qpre=()=>isDn()?DN_QPRE[tierOf(cfg.rank)]:QPRE;
+const allPre=()=>[QPRE,...DN_QPRE].flat();
+$('#rel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r===(cfg.rel||'up'))return;au();sfx('pop');
+ cfg.trSave=cfg.trSave||{};cfg.trSave[cfg.rel||'up']=cfg.traits.slice();cfg.rel=r;applyRel();
+ const T=trList();cfg.traits=(cfg.trSave[r]||[]).filter(id=>T.some(x=>x.id===id));if(!cfg.traits.length)cfg.traits=[T[0].id];
+ if(r==='dn'&&tierOf(cfg.rank)===2){cfg.rkSave=cfg.rank;cfg.rank='s'}else if(r==='up'&&cfg.rkSave&&cfg.rank==='s'){cfg.rank=cfg.rkSave}cfg.rkSave=r==='dn'?cfg.rkSave:null;
+ const pre=allPre();if(pre.includes(cfg.catch))cfg.catch='';if(pre.includes(cfg.catch2||''))cfg.catch2='';if(!cfg.catch&&cfg.catch2){cfg.catch=cfg.catch2;cfg.catch2=''}
+ renderSetup();preview();toast(r==='dn'?'⬇️ 아랫사람 모드! 성향·말버릇이 바뀌었어요':'⬆️ 윗사람 모드로 돌아왔어요')};
+function renderQC(){const on=catches();$('#qchips').innerHTML=qpre().map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
 $('#qchips').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;au();sfx('pop');const q=b.textContent;
  if(cfg.catch===q)cfg.catch='';else if((cfg.catch2||'')===q)cfg.catch2='';else if(!cfg.catch)cfg.catch=q;else if(!cfg.catch2)cfg.catch2=q;else cfg.catch2=q;
  $('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote();preview()};
@@ -2529,13 +2603,13 @@ function updQuote(){const tr=traitsOf(),rk=rankOf(),wk=[...new Set(tr.flatMap(x=
  $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`}
 let pvT=0;function preview(){clearTimeout(pvT);pvT=setTimeout(()=>{buildVillain();updFace();updQuote();say(cq()||traitsOf()[0].q,2.6);tick()},60)}
 function chipGroup(sel,fn){$(sel).onclick=e=>{const b=e.target.closest('.cb');if(!b)return;au();sfx('tap');fn(b.dataset.id);preview()}}
-chipGroup('#ranks',id=>{cfg.rank=id;$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
+chipGroup('#ranks',id=>{const t0=tierOf(cfg.rank);cfg.rank=id;if(isDn()&&tierOf(id)!==t0)renderQC();$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#traits',id=>{const i=cfg.traits.indexOf(id);if(i>=0){if(cfg.traits.length>1)cfg.traits.splice(i,1)}else{cfg.traits.push(id);if(cfg.traits.length>2)cfg.traits.shift()}$$('#traits .cb').forEach(b=>b.setAttribute('aria-pressed',cfg.traits.includes(b.dataset.id)))});
 chipGroup('#bodies',id=>{cfg.body=id;$$('#bodies .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#glasses',id=>{cfg.gl=id;$$('#glasses .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#hairs',id=>{cfg.hair=id;$$('#hairs .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.g=b.dataset.g;if(!HAIR[cfg.g].find(h=>h[0]===cfg.hair))cfg.hair=HAIR[cfg.g][0][0];renderSetup();preview()};
-$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const a=pick(TRAITS).id;cfg.traits=Math.random()<.5?[a]:[a,pick(TRAITS.filter(x=>x.id!==a)).id];renderSetup();preview()};
+$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
@@ -2633,7 +2707,7 @@ function faceOK(){try{if(!B||!B.g.visible||B.g.scale.z<.6||Math.abs(B.g.rotation
  return true}catch(e){return false}}
 function snapCand(score,delay=130){if(state!=='play'&&state!=='skill'&&state!=='ko')return;if(bestSnap&&score<bestSnap.score)return;if(t-snapT<2.5&&bestSnap&&score<=bestSnap.score)return;
  setTimeout(()=>{if(!B||!faceOK())return;const g=grabSnap();if(g){g.score=score;bestSnap=g;snapT=t}},delay)}
-const FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…','칼퇴 시켜줄게…','연차 쓰고 싶을 때 써…','주말엔 연락 안 할게…','회식 취소할게…','결재 바로 해줄게…','라떼는… 이제 그만…','나도 퇴사하고 싶어…'];
+let FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…','칼퇴 시켜줄게…','연차 쓰고 싶을 때 써…','주말엔 연락 안 할게…','회식 취소할게…','결재 바로 해줄게…','라떼는… 이제 그만…','나도 퇴사하고 싶어…'];
 function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
 function drawSnap(x,im,sn,X,Y,W_,H_,zoom){const sw=im.width,sh=im.height;let cw=sw/zoom,chh=cw*H_/W_;if(chh>sh){chh=sh;cw=chh*W_/H_}
  let sx=(sn&&sn.hx!=null?sn.hx*sw:sw/2)-cw/2,sy=(sn&&sn.hy!=null?sn.hy*sh:sh*.4)-chh*.5;sx=Math.max(0,Math.min(sw-cw,sx));sy=Math.max(0,Math.min(sh-chh,sy));
@@ -2808,7 +2882,7 @@ function fit(){trayFit();const r=stage.getBoundingClientRect();if(!r.width||!r.h
 new ResizeObserver(fit).observe(stage);
 
 function start(d){if(d&&d.cfg)Object.assign(cfg,d.cfg);
- if(!RANKS.find(r=>r.id===cfg.rank))cfg.rank='b';if(!Array.isArray(cfg.traits)||!cfg.traits.length)cfg.traits=['latte'];if(!VIB[cfg.vibe])cfg.vibe='big';if(!REG[cfg.sido])cfg.sido='경기';if(!HAIR[cfg.g])cfg.g='m';
+ if(!RANKS.find(r=>r.id===cfg.rank))cfg.rank='b';if(cfg.rel!=='dn')cfg.rel='up';applyRel();if(!Array.isArray(cfg.traits)||!cfg.traits.filter(id=>trList().some(x=>x.id===id)).length)cfg.traits=[trList()[0].id];if(!VIB[cfg.vibe])cfg.vibe='big';if(!REG[cfg.sido])cfg.sido='경기';if(!HAIR[cfg.g])cfg.g='m';
  drawClock();setBtns();state='setup';resetGame();renderSetup();fit();camCur.copy(camBase);say(cq()||B.tr[0].q,3);requestAnimationFrame(loop);adsInit();
  if(document.fonts)document.fonts.ready.then(()=>{drawWB();drawClock();faceDirty=true;buildRoom();mood()})}
 const HOT=window.claude&&window.claude.hot;

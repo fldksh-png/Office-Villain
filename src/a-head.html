@@ -242,6 +242,7 @@ h3{font:400 18px var(--d);margin:12px 0 6px}
 .seg button{border:0;background:#fff;padding:8px;min-height:44px;font-size:15px;font-weight:700}
 .seg button+button{border-left:3px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.seg.rel{margin-bottom:4px}.seg.rel button{font-size:16px;font-weight:800;min-height:46px}.seg.rel button[data-r=dn][aria-pressed=true]{background:#2f6fd6;color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(--ink);border-radius:12px;padding:8px 36px 8px 12px;font-size:15px;font-weight:700;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%231b1b1b' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 12px center/16px;min-height:44px}
 .inp{width:100%;font-size:15px;font-weight:600;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff;min-height:44px}
@@ -412,8 +413,9 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <div class="scroll">
 <div class="sh"><h2>오늘의 참교육 대상은?</h2><button class="ghost" id="rand">랜덤</button></div>
 <p class="quote" id="vq"></p>
+<span class="lbl">이 빌런은 나의…</span><div class="seg rel" id="rel"><button data-r="up">⬆️ 윗사람</button><button data-r="dn">⬇️ 아랫사람</button></div>
 <span class="lbl">직급</span><div class="chips" id="ranks"></div>
-<span class="lbl">성향 <small id="trN">최대 2개</small></span><div class="chips" id="traits"></div>
+<span class="lbl"><span id="trL">성향</span> <small id="trN">최대 2개</small></span><div class="chips" id="traits"></div>
 <div class="two"><div><span class="lbl">성별</span><div class="seg" id="gen"><button data-g="m">남자</button><button data-g="f">여자</button></div></div>
 <div><span class="lbl">체형</span><div class="chips" id="bodies"></div></div></div>
 <span class="lbl">안경</span><div class="chips" id="glasses"></div>
