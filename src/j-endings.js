@@ -6,13 +6,14 @@ function eAdd(o){S.add(o);return keep(o)}
 function eActor(kind){const a=actor(kind);keep(a.g);return a}
 function chooseEnding(){if(forceEnd)return forceEnd;const d=new Date(),day=d.getDay(),h=d.getHours(),R=Math.random;
  /* hidden endings: likely when their condition is met, never guaranteed, so the pool stays varied */
- if(finisher==='resign'&&R()<.8)return 'boss';
- if(cLost>=cMarks.length&&R()<.75)return 'victim';
- if(cWon>=cMarks.length&&R()<.65)return 'kaltoe';
- if(usedMom&&R()<.5)return 'mom';
- if(((day===0&&h>=18)||(day===1&&h<4))&&R()<.25)return 'dream';
+ const rec=LS.get('vp-rec',[]),ok=id=>!rec.includes(id);
+ if(finisher==='resign'&&ok('boss')&&R()<.45)return 'boss';
+ if(cLost>=cMarks.length&&ok('victim')&&R()<.3)return 'victim';
+ if(cWon>=cMarks.length&&ok('kaltoe')&&R()<.3)return 'kaltoe';
+ if(usedMom&&ok('mom')&&R()<.4)return 'mom';
+ if(((day===0&&h>=18)||(day===1&&h<4))&&ok('dream')&&R()<.25)return 'dream';
  const pool=EN.filter(e=>e.r!=='히든'&&e.id!=='mom');const rare=R()<.42;let l=pool.filter(e=>e.r===(rare?'희귀':'일반'));
- if(lastEnd)l=l.filter(e=>e.id!==lastEnd);
+ {const l2=l.filter(e=>ok(e.id));if(l2.length)l=l2}
  const fresh=l.filter(e=>!dexE.includes(e.id));if(fresh.length&&R()<.7)l=fresh;return pick(l).id}
 let lastEnd=LS.get('vp-last','');
 function cap(e){const c=$('#cap');$('#capR').textContent=e.r+' 엔딩';$('#capR').className=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';$('#capN').textContent=e.n;$('#capD').textContent=withName(e.d);c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}
@@ -96,7 +97,7 @@ const EF={
   return [[[0,()=>{sfx('notif');toast('▶ 직원들이 모은 녹음 파일 재생 중…',true)}],[1.6,()=>{toast('임원: “자네 이게 무슨 소리야!!”',true);sfx('stamp')}],[2.4,()=>{shout('흑… 저도 위에서 시켜서…',2.2);B.expr.mode='cry';faceDirty=true}],[3.8,()=>npcSay(2,'빌런도 사람이었구나…',1.8)]],5.6]},
  dream(){const d=$('#dream');return [[[.2,()=>{d.innerHTML='따르르릉!!';d.classList.add('on');sfx('alarm');setTimeout(()=>sfx('alarm'),600)}],[1.6,()=>{d.innerHTML='…꿈이었다.'}],[3,()=>{d.innerHTML='<span>내일… 월요일이네.<br><small style="font:600 15px var(--f);opacity:.75">(일요일 밤의 꿈은 원래 이렇다)</small></span>';jingle('dream')}]],5]}
 };
-function startEnding(){state='end';const id=chooseEnding(),e=EN.find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
+function startEnding(){state='end';const id=chooseEnding(),e=EN.find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);LS.set('vp-rec',[id,...LS.get('vp-rec',[]).filter(x=>x!==id)].slice(0,3));const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
  vStand();stage.classList.add('ending');$('#letter').classList.add('on');$('#skipB').classList.add('on');$('#bub').classList.remove('on');
  const [ev,dur]=EF[id]();ev.push([.25,()=>cap(e)]);endT=0;endTL=timeline(ev,dur,()=>{endTL=null;finishEnding()})}
 function finishEnding(){if(state!=='end')return;state='done';$('#skipB').classList.remove('on');afterGame(showRes)}
