@@ -242,7 +242,7 @@ function pose(dt){if(!B)return;
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
- B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
+ if(skPose&&state==='skill')skPose(dt); B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
 
 /* ================= per-frame game logic ================= */
 let thunderT=0,dripT=0;

@@ -226,7 +226,7 @@ function tick(){$('#tick').innerHTML='지금 <em></em>에서 <em></em>명이 <sp
 setInterval(()=>{crowd=Math.max(300,crowd+Math.round(rnd(-15,40)));tick()},1500);
 
 /* ================= flow ================= */
-function resetGame(){endCharge(true);if(counter)endCounter(null);cleanEnding();clearDebris();covers.forEach(c=>c.remove());covers=[];$('#alerts').innerHTML='';
+function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').forEach(e=>e.remove());endCharge(true);if(counter)endCounter(null);cleanEnding();clearDebris();covers.forEach(c=>c.remove());covers=[];$('#alerts').innerHTML='';
  koSnap=null;bestSnap=null;startSnap=null;midSnap=null;midT=-9;snapT=-9;hp=HPM;phase=1;combo=0;maxCombo=0;hits=0;specials=0;skills=0;weakHits=0;use={};lastHit=-9;dop=0;regen=false;regenSaid=false;pendKO=false;first=true;
  stunT=0;flinch=0;fv=null;recOn=false;finisher=null;awake=false;usedMom=false;cWon=0;cLost=0;cNext=0;koT=0;resShown=false;endPick=null;hairPull=0;stg=0;
  zd={};zl={};kickT=0;pokeT=0;earT=0;frozen=0;wetT=0;tapedT=0;lureT=0;lure=null;Object.keys(sp).forEach(k=>sp[k]=0);spinT=spinC=twT=twC=hopY=hopV=0;ts=1;slowT=0;
@@ -284,7 +284,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function camTarget(){const r=stage.getBoundingClientRect(),asp=r.width/Math.max(1,r.height);camT.copy(camBase);lookT.copy(look);
  if(state==='setup'&&$('#setup').classList.contains('on')){if(r.width>760){const pan=Math.min(.42,(482/r.width))*Math.tan(20*Math.PI/180)*camBase.z*asp;camT.x-=pan;lookT.x-=pan}
   else{camT.set(0,1.62,4.5);lookT.set(0,1.2,0)}}
- if(state==='end'||state==='done'){camT.z+=1.3;camT.y-=.05;lookT.y-=.3}}
+ if(state==='end'||state==='done'){camT.z+=1.3;camT.y-=.05;lookT.y-=.3}if(skCam&&state==='skill'){const o=skCam();camT.add(o.p);lookT.add(o.l)}}
 function koPose(dt){koT+=dt;const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),e=Math.min(1,koT/.6);
  B.hips.position.y=L(B.hips.position.y,.42,6);B.legG.forEach(g=>{g.rotation.x=L(g.rotation.x,-1.45,6);g.rotation.z=0});B.body.rotation.x=L(B.body.rotation.x,-.2,5);B.body.rotation.z=L(B.body.rotation.z,0,5);
  B.headG.rotation.x=L(B.headG.rotation.x,.35,5);B.headG.rotation.y=L(B.headG.rotation.y,0,5);B.headG.rotation.z=L(B.headG.rotation.z,.15,5);B.head.scale.set(1,1,1);
