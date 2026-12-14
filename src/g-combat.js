@@ -49,10 +49,10 @@ function zoneDmg(z,d){zd[z]=(zd[z]||0)+d;const l=zLvl(zd[z]);if(l<=(zl[z]||0))re
  if(z==='body'&&l===2){burst(B.torso.localToWorld(new V3(0,.6,.4)),'drop',6,2.2,{mat:'btn'});sfx('pop')}
  if(z==='body'&&l>=3)B.bodyBand.visible=true;
  if(z==='armL'||z==='armR'){const i=z==='armL'?0:1;if(l>=3)B.armC[i].visible=true}
- if(z==='legL'||z==='legR'){const i=z==='legL'?0:1;if(l>=3)B.legC[i].visible=true}
+ if(z==='legL'||z==='legR'){const i=z==='legL'?0:1;if(l>=3){B.legC[i].visible=true;B.legS[i].visible=false}}
  const red=new THREE.Color(0xff4a4a),pur=new THREE.Color(0x9a5ad1);
- if(z.startsWith('arm')){const i=z==='armL'?0:1;B.handM[i].material.color.setHex(SKIN).lerp(l>=2?pur:red,l*.3)}
- if(z.startsWith('leg')){const i=z==='legL'?0:1;B.legM[i].material.color.copy(B.legM[i].userData.base).lerp(red,l*.22)}
+ if(z.startsWith('arm')){const i=z==='armL'?0:1;B.handM[i].material.color.setHex(SKIN).lerp(l>=2?pur:red,l>=3?.12:l*.3)}
+ if(z.startsWith('leg')){const i=z==='legL'?0:1;B.legM[i].material.color.copy(B.legM[i].userData.base).lerp(red,l>=3?0:l*.22)}
  if(z==='butt')B.pelvis.material.color.lerp(red,.22)}
 
 /* ================= HUD ================= */
@@ -193,7 +193,7 @@ let pv=0;
 function pose(dt){if(!B)return;
  const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),s=sp;
  const sw=z=>Math.min(1,(zd[z]||0)/ZTH[3]);
- for(let i=0;i<2;i++){const a=sw(i?'armR':'armL'),l=sw(i?'legR':'legL');B.armM[i*2].scale.set(1+a*.6,1,1+a*.6);B.armM[i*2+1].scale.set(1+a*.6,1,1+a*.6);B.handM[i].scale.set((1+a*.8),(1+a*.8)*1.1,(1+a*.8)*.85);B.legM[i].scale.set(1+l*.6,1,1+l*.6)}
+ for(let i=0;i<2;i++){const a=(zl[i?'armR':'armL']||0)>=3?0:sw(i?'armR':'armL'),l=(zl[i?'legR':'legL']||0)>=3?0:sw(i?'legR':'legL');B.armM[i*2].scale.set(1+a*.6,1,1+a*.6);B.armM[i*2+1].scale.set(1+a*.6,1,1+a*.6);B.handM[i].scale.set((1+a*.8),(1+a*.8)*1.1,(1+a*.8)*.85);B.legM[i].scale.set(1+l*.6,1,1+l*.6)}
  B.pelvis.scale.x=1+sw('butt')*.35;
  for(const m of B.lumps){const g=m.userData.grow||1;if(m.scale.x<g)m.scale.setScalar(Math.min(g,m.scale.x+dt*8));else if(m.scale.x>g)m.scale.setScalar(Math.max(g,m.scale.x-dt*3))}
  B.stars.forEach((st,i)=>{st.visible=stunT>0||stg>=2&&state==='play';const a=t*4+i*2.09;st.position.set(Math.cos(a)*.42,B.R0*1.25+Math.sin(t*6+i)*.03,Math.sin(a)*.42);st.rotation.y=t*5});
@@ -226,7 +226,7 @@ function pose(dt){if(!B)return;
   if(lu){x=-1.0;z=sd*.15;el=-.2}
   if(wind){x=-2.8;z=sd*.4;el=-1}
   if(thr){x=-1.4+Math.sin(t*22+i*3)*.8;z=sd*.3;el=-.4}
-  if(cast[i]){x=-.9;el=-.05}
+  if(cast[i]){x=-.5;z=sd*.08;y=-sd*1.05;el=-1.5}
   if(boxT>0){x=-2.3+Math.sin(t*13+i*2.4)*.45;z=sd*.55;el=-1.1+Math.sin(t*11+i)*.4}
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}

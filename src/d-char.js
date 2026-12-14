@@ -131,14 +131,24 @@ function buildChar(ch){
  const hips=new THREE.Group();hips.position.y=hipY;g.add(hips);rig.hips=hips;
  const sleeve=o.out==='shirt'?o.top:o.top;
  // legs
- rig.legG=[];rig.legM=[];rig.legC=[];
+ const castT=(()=>{const c=cvs(256,256),x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,256,256);x.strokeStyle='rgba(170,170,165,.45)';x.lineWidth=2;
+  for(let i=-256;i<256;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+256,256);x.stroke()}for(let y=10;y<256;y+=32){x.strokeStyle='rgba(150,150,145,.5)';x.beginPath();x.moveTo(0,y);x.lineTo(256,y+6);x.stroke()}
+  x.font='900 44px '+FONT;x.fillStyle='#e8251a';x.textAlign='center';x.save();x.translate(96,120);x.rotate(-.25);x.fillText('쾌유',0,0);x.restore();
+  x.fillStyle='#ff5fa2';x.beginPath();const hx=190,hy=70;x.moveTo(hx,hy+10);x.bezierCurveTo(hx-22,hy-8,hx-10,hy-26,hx,hy-12);x.bezierCurveTo(hx+10,hy-26,hx+22,hy-8,hx,hy+10);x.fill();
+  x.strokeStyle='#2f6fd6';x.lineWidth=4;x.beginPath();x.moveTo(150,190);x.bezierCurveTo(170,170,180,215,200,190);x.bezierCurveTo(215,175,225,205,240,192);x.stroke();
+  x.strokeStyle='#1b1b1b';x.lineWidth=3;x.beginPath();x.arc(60,210,16,0,Math.PI*2);x.stroke();x.beginPath();x.arc(54,206,2.5,0,7);x.arc(66,206,2.5,0,7);x.fill();x.beginPath();x.arc(60,212,8,.2,Math.PI-.2);x.stroke();
+  return ctex(c)})();rig.castT=castT;
+ rig.legG=[];rig.legM=[];rig.legC=[];rig.legS=[];
  for(const s of [-1,1]){const lg=new THREE.Group();at(lg,s*(f?.11:.15)*bw,-.04,0,hips);
   const lr=f?.075:.115,len=hipY-.14;
   const m=part(capsule(lr,len-lr),f?(o.stock||'#3a3a3a'):o.pa,{ol:.02});m.position.y=-len/2;lg.add(m);m.userData={zone:s<0?'legL':'legR',r:lr,base:new THREE.Color(f?(o.stock||'#3a3a3a'):o.pa)};
   const sh=part(SP(f?.078:.12,20,14),f?(o.shoe||'#c0392b'):(o.shoe||'#1e1e1e'),{ol:.018});sh.scale.set(1,.55,f?1.5:1.6);at(sh,0,-len-.01,.05,lg);
   if(f){const hl=part(BX(.03,.08,.03),o.shoe||'#c0392b',{ol:.01});at(hl,0,-len-.03,-.06,lg)}
-  const c=part(capsule(lr+.05,.3),0xffffff,{ol:.018});c.position.y=-len*.62;c.visible=false;lg.add(c);
-  rig.legG.push(lg);rig.legM.push(m);rig.legC.push(c)}
+  const c=new THREE.Group();c.visible=false;lg.add(c);const cl=len*.5;const cb=part(capsule(lr*1.4,cl),0xffffff,{ol:.02,map:castT});cb.position.y=-len*.72;c.add(cb);
+  const cr=part(new THREE.TorusGeometry(lr*1.4,lr*.22,8,24),0xe9e6dc,{ol:.01});cr.rotation.x=Math.PI/2;cr.position.y=-len*.72+cl/2+lr*.6;c.add(cr);
+  const bt=part(SP(.13,18,12),0xffffff,{ol:.018,map:castT});bt.scale.set(1.0,.7,1.6);at(bt,0,-len+.02,.05,c);
+  for(let k=0;k<4;k++){const to=part(SP(.026,8,6),SKIN,{ol:.006});at(to,(k-1.5)*.042,-len+.03,.25,c)}
+  rig.legG.push(lg);rig.legM.push(m);rig.legC.push(c);rig.legS.push(sh)}
  // pelvis / skirt
  if(f){const sk=[[0,.07],[.29,.07],[.31,0],[.34,-.22],[.34,-.4],[.32,-.46],[.001,-.46]].map(([a,b])=>new V2(Math.max(.001,a*bw),b));
   const m=part(new THREE.LatheGeometry(sk,40),o.pa,{ol:.02});m.scale.z=.85;hips.add(m);rig.pelvis=m}
@@ -174,7 +184,10 @@ function buildChar(ch){
   const hg=new THREE.Group();hg.position.y=-fa-hr*.6;eg.add(hg);
   const hm=part(SP(hr,18,14),SKIN,{ol:.016});hm.scale.set(1,1.1,.85);hg.add(hm);hm.userData={zone:s<0?'armL':'armR'};
   const tb=part(capsule(hr*.32,hr*.6),SKIN,{ol:.012});tb.position.set(-s*hr*.7,hr*.3,hr*.4);tb.rotation.z=s*.8;hg.add(tb);
-  const cst=part(capsule(ar*1.6,fa*.8),0xffffff,{ol:.016});cst.position.y=-fa*.5;cst.visible=false;eg.add(cst);
+  const cst=new THREE.Group();cst.visible=false;eg.add(cst);const ca=part(capsule(ar*1.75,fa*.85),0xffffff,{ol:.018,map:castT});ca.position.y=-fa*.52;cst.add(ca);
+  const ce=part(new THREE.TorusGeometry(ar*1.75,ar*.3,8,24),0xe9e6dc,{ol:.01});ce.rotation.x=Math.PI/2;ce.position.y=-fa*.05;cst.add(ce);
+  const sl=part(new THREE.CylinderGeometry(ar*2.3,ar*2.3,fa*.95,20,1,true,Math.PI*.5,Math.PI),0x4a90e2,{ol:.012});sl.material.side=THREE.DoubleSide;sl.position.y=-fa*.5;cst.add(sl);
+  rig.sling=rig.sling||[];rig.sling.push(sl)
   sg.rotation.z=s*.12;eg.rotation.x=-.25;
   rig.sh.push(sg);rig.el.push(eg);rig.hd.push(hg);rig.armM.push(um,fm);rig.handM.push(hm);rig.armC.push(cst)}
  // neck & head
