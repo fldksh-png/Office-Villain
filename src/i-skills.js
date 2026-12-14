@@ -310,7 +310,7 @@ function skEnd(sk){twT=Math.round(twT/(Math.PI*2))*Math.PI*2;spinT=Math.round(sp
  for(let i=0;i<4;i++)setTimeout(()=>burst(new V3(rnd(-1.8,1.8),3.6,rnd(-.5,1)),'conf',40,0,{v:new V3(0,-.4,0),g:1.2,l:2.6,spread:1.6}),i*160)}
 function useDop(fid,prev){if(state!=='play'||(!prev&&dop<100)||counter)return;skPrev=!!prev;if(!prev){dop=0;$('#dopB').classList.remove('on')}endCharge(true);
  const r=Math.random(),pool=SK.filter(s=>s.id!==lastSk),rare=pool.filter(s=>s.r==='희귀'),com=pool.filter(s=>s.r==='일반'),leg=pool.filter(s=>s.r==='전설');
- const sk=fid?SK.find(x=>x.id===fid):r<.06&&leg.length?pick(leg):r<.33&&rare.length?pick(rare):pick(com);if(!prev)lastSk=sk.id;
+ const pk=arr=>{const un=arr.filter(x=>!dexS.includes(x.id));return pick(un.length?un:arr)};const sk=fid?SK.find(x=>x.id===fid):r<.06&&leg.length?pk(leg):r<.33&&rare.length?pk(rare):pk(com);if(!prev)lastSk=sk.id;
  state='skill';if(!prev)skills++;regen=false;const isNew=!prev&&!dexS.includes(sk.id);if(isNew){dexS.push(sk.id);LS.set('vp-dex',dexS)}
  const c=$('#cut');c.className='on '+(sk.r==='희귀'?'rare':sk.r==='전설'?'legend':'');$('#cutR').textContent=sk.r+(prev?' · 미리보기 (데미지 없음)':isNew?' · NEW 도감 등록':'');$('#cutN').textContent=sk.n;$('#cutI').innerHTML=sk.ic;
  const band=c.querySelector('.band');band.style.animation='none';void band.offsetWidth;band.style.animation='';
