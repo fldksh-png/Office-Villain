@@ -40,8 +40,8 @@ function setStage(n){while(stg<n){stg++;
  if(stg===2){if(B.glasses){toDebris(B.glasses,new V3(rnd(-1,1),2.5,1.6),.02);B.glasses=null;toast('안경 실종!')}}
  if(stg===3){if(B.tie){B.tie.rotation.z=1.15;B.tie.position.x=.05}B.band.visible=true}}
  B.expr.st=stg;faceDirty=true}
-const zLvl=v=>v>=ZTH[3]?3:v>=ZTH[2]?2:v>=ZTH[1]?1:0;
-function zoneDmg(z,d){zd[z]=(zd[z]||0)+d;const l=zLvl(zd[z]);if(l<=(zl[z]||0))return;zl[z]=l;
+const LIMB=z=>/^(arm|leg)/.test(z),zLvl=(v,z)=>v>=(z&&LIMB(z)?175:ZTH[3])?3:v>=(z&&LIMB(z)?100:ZTH[2])?2:v>=ZTH[1]?1:0;
+function zoneDmg(z,d){zd[z]=(zd[z]||0)+d;const l=zLvl(zd[z],z);if(l<=(zl[z]||0))return;zl[z]=l;
  toast(ZT[z][l]);
  if(z==='face'&&l>=2){faceDecal(B.F,'bruise',EX[0],EY+4);if(l>=3)faceDecal(B.F,'bruise',EX[1],EY+4);faceDirty=true}
  if(z==='face'&&l>=3){const bd=part(BX(.12,.05,.01),0xf7e3c4,{ol:.004});bd.position.copy(uvPt(150,330,B.R0*1.01));bd.lookAt(bd.position.clone().multiplyScalar(2));bd.rotateZ(.5);B.head.add(bd)}
@@ -51,7 +51,7 @@ function zoneDmg(z,d){zd[z]=(zd[z]||0)+d;const l=zLvl(zd[z]);if(l<=(zl[z]||0))re
  if(z==='armL'||z==='armR'){const i=z==='armL'?0:1;if(l>=3)B.armC[i].visible=true}
  if(z==='legL'||z==='legR'){const i=z==='legL'?0:1;if(l>=3){B.legC[i].visible=true;B.legS[i].visible=false}}
  const red=new THREE.Color(0xff4a4a),pur=new THREE.Color(0x9a5ad1);
- if(z.startsWith('arm')){const i=z==='armL'?0:1;B.handM[i].material.color.setHex(SKIN).lerp(l>=2?pur:red,l>=3?.12:l*.3)}
+ if(z.startsWith('arm')){const i=z==='armL'?0:1;B.handM[i].material.color.setHex(SKIN).lerp(l>=2?pur:red,l>=3?.12:l*.22)}
  if(z.startsWith('leg')){const i=z==='legL'?0:1;B.legM[i].material.color.copy(B.legM[i].userData.base).lerp(red,l>=3?0:l*.22)}
  if(z==='butt')B.pelvis.material.color.lerp(red,.22)}
 
@@ -192,7 +192,7 @@ function phys(dt){const s=sp,SPR=(a,v,k,c,lim)=>{s[v]+=(-k*s[a]-c*s[v])*dt;s[a]+
 let pv=0;
 function pose(dt){if(!B)return;
  const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),s=sp;
- const sw=z=>Math.min(1,(zd[z]||0)/ZTH[3]);
+ const sw=z=>Math.min(1,(zd[z]||0)/(LIMB(z)?175:ZTH[3]));
  for(let i=0;i<2;i++){const a=(zl[i?'armR':'armL']||0)>=3?0:sw(i?'armR':'armL'),l=(zl[i?'legR':'legL']||0)>=3?0:sw(i?'legR':'legL');B.armM[i*2].scale.set(1+a*.6,1,1+a*.6);B.armM[i*2+1].scale.set(1+a*.6,1,1+a*.6);B.handM[i].scale.set((1+a*.8),(1+a*.8)*1.1,(1+a*.8)*.85);B.legM[i].scale.set(1+l*.6,1,1+l*.6)}
  B.pelvis.scale.x=1+sw('butt')*.35;
  for(const m of B.lumps){const g=m.userData.grow||1;if(m.scale.x<g)m.scale.setScalar(Math.min(g,m.scale.x+dt*8));else if(m.scale.x>g)m.scale.setScalar(Math.max(g,m.scale.x-dt*3))}
