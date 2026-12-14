@@ -1737,7 +1737,7 @@ const bub=$('#bub'),bub2=$('#bub2'),fxl=$('#fxl');
 let bub2T=0,bub2P=null;
 function say(s,d){if(tapedT>0&&state==='play')s=pick(['음음음!!','으읍! 읍!','(웅얼웅얼)','음음 음음음!!']);else if(boxT>0&&state==='play'&&!/박스/.test(s))s=pick(['(박스 안에서) 웅웅!!','(박스) 누구야!!','(박스) 여기 어디야?!']);bub.textContent=s;bub.className='on';talkUntil=t+d}
 function shout(s,d){say(s,d);bub.classList.add('shout')}
-let quipT=0,quipLast='';const QUIPS=['쌤통','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
+let quipT=0,quipLast='';const QUIPS=['쌤통','빌런 야호','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
 function npcQuip(big){if(counter||t<quipT||Math.random()>(big?.85:.4)||!npcs.length)return;quipT=t+rnd(.6,1.1);
  const r=stage.getBoundingClientRect(),hb=$('#hud').getBoundingClientRect().bottom-r.top,[hx,hy]=scr(B.headG.getWorldPosition(new V3())),[ex]=scr(B.headG.localToWorld(new V3(B.R0*1.12,0,0))),rp=Math.abs(ex-hx)*1.25;
  const c=npcs.map(n=>{const[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.3,0)));return {n,x,y}}).filter(o=>!(bub2.classList.contains('on')&&bub2P===o.n)&&o.x>34&&o.x<r.width-34&&o.y>hb+24&&o.y<r.height*.8&&Math.hypot(o.x-hx,o.y-hy)>rp+40&&!(o.x>hx-rp&&o.x<hx+rp));
