@@ -237,7 +237,7 @@ function pose(dt){if(!B)return;
   if(lu){x=-1.0;z=sd*.15;el=-.2}
   if(wind){x=-2.8;z=sd*.4;el=-1}
   if(thr){x=-1.4+Math.sin(t*22+i*3)*.8;z=sd*.3;el=-.4}
-  if(cast[i]){x=-.1;z=sd*.5;el=-.08}
+  if(cast[i]){const bl=cfg.body==='belly';x=-.1;z=sd*(bl?.42:.22);y=-sd*(bl?.6:.95);el=-1.4}
   if(boxT>0){x=-2.3+Math.sin(t*13+i*2.4)*.45;z=sd*.55;el=-1.1+Math.sin(t*11+i)*.4}
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
