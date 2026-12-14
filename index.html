@@ -117,6 +117,9 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 #bub::after{content:'';position:absolute;left:26px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
 #bub.shout{background:var(--y)}#bub.shout::after{background:var(--y)}
 #bub.npc{background:#e9f6ff}#bub.npc::after{background:#e9f6ff}
+.nq{position:absolute;z-index:6;pointer-events:none;background:#fff;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:10px;padding:2px 8px;font:800 clamp(12px,1.1vw,15px)/1.2 var(--f);white-space:nowrap;box-shadow:2px 2px 0 #1b1b1b;animation:nqp .85s ease-out forwards}
+@keyframes nqp{0%{opacity:0;transform:translate(-50%,-70%) scale(.5)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.1)}28%{transform:translate(-50%,-100%) scale(1)}78%{opacity:1;transform:translate(-50%,-110%)}100%{opacity:0;transform:translate(-50%,-130%)}}
+.hidehud .nq{display:none}
 #bub2{position:absolute;left:0;top:0;z-index:7;background:#1b1b1b;color:#fff;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:700;max-width:min(240px,58vw);pointer-events:none;opacity:0;transition:opacity .15s}
 #bub2.on{opacity:1}
 #toast{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;text-align:center;text-wrap:balance;top:66%;z-index:12;background:var(--ink);color:var(--y);font:400 clamp(19px,3.2vw,27px)/1.2 var(--d);padding:7px 18px;border-radius:12px;opacity:0;pointer-events:none;white-space:normal;word-break:keep-all;transition:opacity .2s;max-width:92%}
@@ -1734,6 +1737,12 @@ const bub=$('#bub'),bub2=$('#bub2'),fxl=$('#fxl');
 let bub2T=0,bub2P=null;
 function say(s,d){if(tapedT>0&&state==='play')s=pick(['음음음!!','으읍! 읍!','(웅얼웅얼)','음음 음음음!!']);else if(boxT>0&&state==='play'&&!/박스/.test(s))s=pick(['(박스 안에서) 웅웅!!','(박스) 누구야!!','(박스) 여기 어디야?!']);bub.textContent=s;bub.className='on';talkUntil=t+d}
 function shout(s,d){say(s,d);bub.classList.add('shout')}
+let quipT=0,quipLast='';const QUIPS=['쌤통','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
+function npcQuip(big){if(counter||t<quipT||Math.random()>(big?.85:.4)||!npcs.length)return;quipT=t+rnd(.6,1.1);
+ const r=stage.getBoundingClientRect(),hb=$('#hud').getBoundingClientRect().bottom-r.top,[hx,hy]=scr(B.headG.getWorldPosition(new V3())),[ex]=scr(B.headG.localToWorld(new V3(B.R0*1.12,0,0))),rp=Math.abs(ex-hx)*1.25;
+ const c=npcs.map(n=>{const[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.3,0)));return {n,x,y}}).filter(o=>!(bub2.classList.contains('on')&&bub2P===o.n)&&o.x>34&&o.x<r.width-34&&o.y>hb+24&&o.y<r.height*.8&&Math.hypot(o.x-hx,o.y-hy)>rp+40&&!(o.x>hx-rp&&o.x<hx+rp));
+ if(!c.length)return;const o=pick(c);let q=pick(QUIPS);if(q===quipLast)q=pick(QUIPS);quipLast=q;
+ const e=document.createElement('div');e.className='nq';e.textContent=q;e.style.left=o.x+'px';e.style.top=o.y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),850)}
 function npcSay(i,s,d=1.6){const n=npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
 function scr(v){const p=v.clone().project(C),r=stage.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height]}
 function pop(txt,x,y,cls){const d=document.createElement('div');d.className=cls;d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--r',rnd(-16,16)+'deg');fxl.appendChild(d);setTimeout(()=>d.remove(),1100)}
@@ -2136,7 +2145,7 @@ function doHit(w,tg,lvl=0){
  if(state!=='play'||hp<=0)return;
  const pt=tg.obj.localToWorld(tg.lp.clone()),big=lvl>0,z=tg.zone;
  if(B.ice&&w.id!=='aircon')shatterIce(pt);
- combo=(t-lastHit<.9)?combo+1:1;lastHit=t;maxCombo=Math.max(maxCombo,combo);hits++;use[w.id]=(use[w.id]||0)+1;regenSaid=false;if(regen){regen=false;faceDirty=true}
+ combo=(t-lastHit<.9)?combo+1:1;lastHit=t;maxCombo=Math.max(maxCombo,combo);hits++;npcQuip(big);use[w.id]=(use[w.id]||0)+1;regenSaid=false;if(regen){regen=false;faceDirty=true}
  if(fever)fevT=Math.min(FEVMAX,fevT+.05);else{fevG=Math.min(100,fevG+(big?10:3.2)*(sameN>=20&&sameW===w.id?.16:1));if(fevG>=100)setFever(true)}
  if(sameW===w.id){if(!fever)sameN++}else{sameW=w.id;sameN=1}
  const ADP=20,tired=fever?1:sameN>=ADP?Math.max(.36,.66-(sameN-ADP)*.025):1;

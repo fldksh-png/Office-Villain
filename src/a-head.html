@@ -110,6 +110,9 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 #bub::after{content:'';position:absolute;left:26px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
 #bub.shout{background:var(--y)}#bub.shout::after{background:var(--y)}
 #bub.npc{background:#e9f6ff}#bub.npc::after{background:#e9f6ff}
+.nq{position:absolute;z-index:6;pointer-events:none;background:#fff;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:10px;padding:2px 8px;font:800 clamp(12px,1.1vw,15px)/1.2 var(--f);white-space:nowrap;box-shadow:2px 2px 0 #1b1b1b;animation:nqp .85s ease-out forwards}
+@keyframes nqp{0%{opacity:0;transform:translate(-50%,-70%) scale(.5)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.1)}28%{transform:translate(-50%,-100%) scale(1)}78%{opacity:1;transform:translate(-50%,-110%)}100%{opacity:0;transform:translate(-50%,-130%)}}
+.hidehud .nq{display:none}
 #bub2{position:absolute;left:0;top:0;z-index:7;background:#1b1b1b;color:#fff;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:700;max-width:min(240px,58vw);pointer-events:none;opacity:0;transition:opacity .15s}
 #bub2.on{opacity:1}
 #toast{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;text-align:center;text-wrap:balance;top:66%;z-index:12;background:var(--ink);color:var(--y);font:400 clamp(19px,3.2vw,27px)/1.2 var(--d);padding:7px 18px;border-radius:12px;opacity:0;pointer-events:none;white-space:normal;word-break:keep-all;transition:opacity .2s;max-width:92%}

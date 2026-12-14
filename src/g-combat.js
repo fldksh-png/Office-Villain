@@ -108,7 +108,7 @@ function doHit(w,tg,lvl=0){
  if(state!=='play'||hp<=0)return;
  const pt=tg.obj.localToWorld(tg.lp.clone()),big=lvl>0,z=tg.zone;
  if(B.ice&&w.id!=='aircon')shatterIce(pt);
- combo=(t-lastHit<.9)?combo+1:1;lastHit=t;maxCombo=Math.max(maxCombo,combo);hits++;use[w.id]=(use[w.id]||0)+1;regenSaid=false;if(regen){regen=false;faceDirty=true}
+ combo=(t-lastHit<.9)?combo+1:1;lastHit=t;maxCombo=Math.max(maxCombo,combo);hits++;npcQuip(big);use[w.id]=(use[w.id]||0)+1;regenSaid=false;if(regen){regen=false;faceDirty=true}
  if(fever)fevT=Math.min(FEVMAX,fevT+.05);else{fevG=Math.min(100,fevG+(big?10:3.2)*(sameN>=20&&sameW===w.id?.16:1));if(fevG>=100)setFever(true)}
  if(sameW===w.id){if(!fever)sameN++}else{sameW=w.id;sameN=1}
  const ADP=20,tired=fever?1:sameN>=ADP?Math.max(.36,.66-(sameN-ADP)*.025):1;
