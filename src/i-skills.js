@@ -416,16 +416,16 @@ const SKF={
    [.75,()=>{fv='scared';B.expr.mode='scared';faceDirty=true;shout(L_('뭐, 뭐야 이 손들은?!','이, 이 손들은 뭐예요?!'),1.1);sfx('hell')}],
    [1.05,()=>{flail=1;sinkV=-.25;skHit(d*.15,'덥석!',0,1);say('그렇게 살면 벌받아~',new V3(-.75,1.3,.4),1300)}],
    [1.75,()=>{sinkV=-.6;skHit(d*.15,'질질~',0,1);say('반성 안 하지? 같이 가자…',new V3(.75,1.15,.4),1300)}],
-   [2.35,()=>{const c=cq();shout(c?c+'!!':L_('놔!! 나 결재 남았어!!','놔주세요!! 결재 남았어요!!'),1)}],
+   [2.35,()=>{const c=cq();shout(c?c+'!!':L_('놔!! 나 결재 남았어!!','놔주세요!! 저 6시에 퇴근해야 돼요!!'),1)}],
    [2.75,()=>{sinkV=-3.6;skHit(d*.2,'쭈욱~!!',1,1);sfx('whoosh')}],
    [3.15,()=>{sfx('boom');shake=.7;flash(.5,'#ff3b30');burst(new V3(0,.1,.1),'fire',24,2.6,{g:-.8,l:1.1});const r=stage.getBoundingClientRect();pop('꿀꺽…',r.width*.5,r.height*.55,'pow w')}],
-   [3.6,()=>{shake=.35;sfx('rumble');say('(지옥 안에서 회의 소집 중…)',new V3(0,.7,.3),1100,'sm')}],
+   [3.6,()=>{shake=.35;sfx('rumble');say(L_('(지옥 안에서 회의 소집 중…)','(지옥 안에서 읽씹 중…)'),new V3(0,.7,.3),1100,'sm')}],
    [4.15,()=>{up=a;addHorns();sfx('whoosh');sfx('pop');flash(.5,'#ffb03a')}],
    [4.45,()=>{faceDecal(B.F,'soot',256,256);torsoDecal('soot',{});fv='x';flinch=2;faceDirty=true;burst(headPt(),'smoke',14,1,{g:-1.2,l:1.2,grow:2})}],
    [4.6,()=>{flail=0;skHit(d*.2,'쓩~ 쿵!!',1,1);ringWave(new V3(0,.05,0),0xff3b30,12,.5)}],
-   [4.85,()=>{dv=a;sfx('boo');say('제발 도로 데려가세요…<br>지옥에 주간보고를 도입했어요…',new V3(-.62,1.2,.6),1700,'devil')}],
+   [4.85,()=>{dv=a;sfx('boo');say(L_('제발 도로 데려가세요…<br>지옥에 주간보고를 도입했어요…','제발 도로 데려가세요…<br>일 시키니까 “제가요?” 해요…'),new V3(-.62,1.2,.6),1700,'devil')}],
    [5.75,()=>{cl=a;sfx('stamp');tint(0,0);skHit(d*.3,'지옥에서도 반려!!',1,1);toast('지옥에서도 반려됐습니다 😈',true)}],
-   [6.1,()=>{fv='smug';flinch=1.6;B.expr.mode=null;faceDirty=true;shout(L_('…거기 분위기 좋던데?','…거기 분위기 좋던데요?'),1.4)}]],6.8]},
+   [6.1,()=>{fv='smug';flinch=1.6;B.expr.mode=null;faceDirty=true;shout(L_('…거기 분위기 좋던데?','…거기 칼퇴는 되던데요?'),1.4)}]],6.8]},
  elev(d){const u=mkElev();const Z=-1.05,EX=-.3;u.position.set(EX,-3.4,Z);S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,vz=0,vzT=0,vx=0,vxT=0,sinkA=-1,slump=0,cloud=null;
   const slots=[[-.5,-.45],[.5,-.5],[-.15,-.55]];skCam=()=>{const k=clamp((1.3-C.aspect)/.8,0,1);return {p:new V3(.3*k,.25*k,1.5*k),l:new V3(.3*k,.1*k,0)}};
   const ppl=[0,3,1].map((ci,i)=>{const pv=mob(ci,1.0,i%2);const s=i%2?1:-1;pv.position.set(EX+s*2.6,0,-.25);pv.rotation.y=-s*Math.PI/2;S.add(pv);pv.userData.go=-1;pv.userData.s=s;pv.userData.slot=slots[i];return pv});
