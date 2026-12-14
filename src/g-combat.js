@@ -218,7 +218,7 @@ function pose(dt){if(!B)return;
   const sip=regen&&!scared&&i===0&&!cast[0];
   if(i===1){x=-1.35*pv+Math.sin(t*9)*.15*pv;z=sd*(.25-.1*pv);el=-.3-.25*pv}
   x+=s[i?'aR':'aL']*.6;z+=sd*Math.abs(s[i?'aR':'aL'])*.3;
-  if(sip){x=-1.0;z=sd*-.42;el=-1.7+Math.sin(t*3)*.06}
+  if(sip){x=-.3;z=sd*.18;el=-1.75+Math.sin(t*3)*.06}
   if(scared){x=-2.1;z=sd*-.25;el=-1.2}
   if(pokeT>0){x=.55;z=sd*.6;el=-.9}
   if(earT>0){x=-2.4;z=sd*.55;el=-2.3}
@@ -231,7 +231,7 @@ function pose(dt){if(!B)return;
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
- B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.03;_cv.z+=.14;_cv.x+=.06;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
+ B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
 
 /* ================= per-frame game logic ================= */
 let thunderT=0,dripT=0;
