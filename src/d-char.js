@@ -248,7 +248,7 @@ function buildChar(ch){
  rig.stars=[];for(let i=0;i<3;i++){const st=part(new THREE.OctahedronGeometry(R0*.12),'#ffd23f',{ol:.01});st.scale.set(1,1.3,.5);at(st,0,R0*1.3,0,headG);st.visible=false;rig.stars.push(st)}
  rig.lumps=[];
  // props in hands
- const cup=new THREE.Group();at(part(CY(.07,.055,.18,20),'#ffffff',{ol:.012}),0,0,0,cup);at(part(CY(.072,.064,.07,20),'#a8743f',{ol:0}),0,-.005,0,cup);at(part(CY(.076,.076,.025,20),'#3b2a20',{ol:.006}),0,.1,0,cup);at(cup,0,.07,.1,rig.hd[0]);cup.scale.setScalar(1.35);cup.visible=false;rig.cup=cup;
+ const cup=new THREE.Group();at(part(CY(.07,.055,.18,20),'#ffffff',{ol:.012}),0,0,0,cup);at(part(CY(.072,.064,.07,20),'#a8743f',{ol:0}),0,-.005,0,cup);at(part(CY(.076,.076,.025,20),'#3b2a20',{ol:.006}),0,.1,0,cup);at(cup,0,.02,.12,rig.hd[0]);cup.scale.setScalar(1.3);cup.visible=false;rig.cup=cup;
  const phone=part(BX(.09,.17,.014),'#2b2b2b',{ol:.008});phone.rotation.x=.4;at(phone,0,-.04,.08,rig.hd[1]);phone.visible=ch.prop==='phone';rig.phone=phone;
  const flag=new THREE.Group();at(flag,0,0,0,rig.hd[1]);flag.visible=false;at(part(CY(.015,.015,.9,6),0x7a5232,{ol:0}),0,.35,0,flag);
  at(new THREE.Mesh(new THREE.PlaneGeometry(.4,.28),toon(0xffffff,null,{side:THREE.DoubleSide})),.2,.66,0,flag);rig.flag=flag;
