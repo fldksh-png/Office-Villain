@@ -311,8 +311,8 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  const r=stage.getBoundingClientRect();
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
-  bub.style.transform=`translate(${clamp(bx,8,r.width-w-8)}px,${clamp(by,8,r.height-80)}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth;bub2.style.transform=`translate(${clamp(bx-w/2,8,r.width-w-8)}px,${Math.max(8,by-bub2.offsetHeight)}px)`}
+  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bub.style.transform=`translate(${clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8)}px,${clamp(by,8,r.height-80)}px)`}
+ if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;bub2.style.transform=`translate(${clamp(bx-w/2,Math.min(lx2,r.width-w-8),r.width-w-8)}px,${Math.max(8,by-bub2.offsetHeight)}px)`}
  R.render(S,C)}
 function upd(dt){
  for(let i=fx.length-1;i>=0;i--){let keep=false;try{keep=fx[i](dt)}catch(e){console.error(e)}if(!keep)fx.splice(i,1)}

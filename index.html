@@ -74,7 +74,8 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 #fev{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,210,63,.28) 0 4deg,transparent 4deg 13deg)}
 .fever #fev{animation:fev .5s infinite alternate}
 @keyframes fev{from{opacity:.3}to{opacity:.75}}
-#fvw{position:absolute;left:0;top:calc(100% + 12px);width:40px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#fvw{position:absolute;left:0;top:calc(100% + 12px);width:40px;display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .3s}
+.skilling #fvw{opacity:.25}
 #fvw .fvi{font-size:17px;line-height:1;margin-bottom:3px;filter:grayscale(.85) opacity(.7);transition:filter .2s}
 #fvw .tube{position:relative;z-index:1;width:16px;height:min(24vh,180px);border:2.5px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:#fff;overflow:hidden;box-shadow:inset -3px 0 0 rgba(0,0,0,.06)}
 #fvg{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#ff6a2b,#ff8a3d 45%,#ffd23f);transition:height .08s linear}
@@ -3198,8 +3199,8 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  const r=stage.getBoundingClientRect();
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
-  bub.style.transform=`translate(${clamp(bx,8,r.width-w-8)}px,${clamp(by,8,r.height-80)}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth;bub2.style.transform=`translate(${clamp(bx-w/2,8,r.width-w-8)}px,${Math.max(8,by-bub2.offsetHeight)}px)`}
+  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bub.style.transform=`translate(${clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8)}px,${clamp(by,8,r.height-80)}px)`}
+ if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;bub2.style.transform=`translate(${clamp(bx-w/2,Math.min(lx2,r.width-w-8),r.width-w-8)}px,${Math.max(8,by-bub2.offsetHeight)}px)`}
  R.render(S,C)}
 function upd(dt){
  for(let i=fx.length-1;i>=0;i--){let keep=false;try{keep=fx[i](dt)}catch(e){console.error(e)}if(!keep)fx.splice(i,1)}
