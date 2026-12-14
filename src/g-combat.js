@@ -192,7 +192,7 @@ function phys(dt){const s=sp,SPR=(a,v,k,c,lim)=>{s[v]+=(-k*s[a]-c*s[v])*dt;s[a]+
 let pv=0;
 function pose(dt){if(!B)return;
  const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),s=sp;
- const _cq=new THREE.Quaternion();const sw=z=>Math.min(1,(zd[z]||0)/(LIMB(z)?175:ZTH[3]));
+ const _cq=new THREE.Quaternion(),_cv=new V3();const sw=z=>Math.min(1,(zd[z]||0)/(LIMB(z)?175:ZTH[3]));
  for(let i=0;i<2;i++){const a=(zl[i?'armR':'armL']||0)>=3?0:sw(i?'armR':'armL'),l=(zl[i?'legR':'legL']||0)>=3?0:sw(i?'legR':'legL');B.armM[i*2].scale.set(1+a*.6,1,1+a*.6);B.armM[i*2+1].scale.set(1+a*.6,1,1+a*.6);B.handM[i].scale.set((1+a*.8),(1+a*.8)*1.1,(1+a*.8)*.85);B.legM[i].scale.set(1+l*.6,1,1+l*.6)}
  if(B.fem){B.pelvis.scale.x=1+sw('butt')*.06;B.pelvis.scale.z=.85+sw('butt')*.08}else B.pelvis.scale.x=1+sw('butt')*.16;
  for(const m of B.lumps){const g=m.userData.grow||1;if(m.scale.x<g)m.scale.setScalar(Math.min(g,m.scale.x+dt*8));else if(m.scale.x>g)m.scale.setScalar(Math.max(g,m.scale.x-dt*3))}
@@ -231,7 +231,7 @@ function pose(dt){if(!B)return;
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
- B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}}
+ B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.03;_cv.z+=.14;_cv.x+=.06;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
 
 /* ================= per-frame game logic ================= */
 let thunderT=0,dripT=0;

@@ -186,7 +186,7 @@ function buildChar(ch){
   const um=part(capsule(ar,ua),sleeve,{ol:.02});um.position.y=-ua/2;sg.add(um);um.userData={zone:s<0?'armL':'armR'};
   const eg=new THREE.Group();eg.position.y=-ua;sg.add(eg);
   const fm=part(capsule(ar*.92,fa),sleeve,{ol:.02});fm.position.y=-fa/2;eg.add(fm);fm.userData={zone:s<0?'armL':'armR'};
-  const cuff=part(new THREE.TorusGeometry(ar*.88,ar*.26,8,20),o.out==='shirt'?'#ffffff':(o.shirt||'#ffffff'),{ol:0});cuff.rotation.x=Math.PI/2;cuff.position.y=-fa*.92;eg.add(cuff);
+  const cuff=part(new THREE.TorusGeometry(ar*.86,ar*.15,8,20),o.out==='shirt'?'#f4f4f4':(o.shirt||'#f4f4f4'),{ol:0});cuff.rotation.x=Math.PI/2;cuff.position.y=-fa*.8;eg.add(cuff);(rig.cuff=rig.cuff||[]).push(cuff);
   const hg=new THREE.Group();hg.position.y=-fa-hr*.6;eg.add(hg);
   const hm=part(SP(hr,18,14),SKIN,{ol:.016});hm.scale.set(1,1.1,.85);hg.add(hm);hm.userData={zone:s<0?'armL':'armR'};
   const tb=part(capsule(hr*.32,hr*.6),SKIN,{ol:.012});tb.position.set(-s*hr*.7,hr*.3,hr*.4);tb.rotation.z=s*.8;hg.add(tb);
@@ -248,7 +248,7 @@ function buildChar(ch){
  rig.stars=[];for(let i=0;i<3;i++){const st=part(new THREE.OctahedronGeometry(R0*.12),'#ffd23f',{ol:.01});st.scale.set(1,1.3,.5);at(st,0,R0*1.3,0,headG);st.visible=false;rig.stars.push(st)}
  rig.lumps=[];
  // props in hands
- const cup=new THREE.Group();at(part(CY(.07,.055,.18,20),'#ffffff',{ol:.012}),0,0,0,cup);at(part(CY(.072,.064,.07,20),'#a8743f',{ol:0}),0,-.005,0,cup);at(part(CY(.076,.076,.025,20),'#3b2a20',{ol:.006}),0,.1,0,cup);at(cup,0,.02,.12,rig.hd[0]);cup.scale.setScalar(1.3);cup.visible=false;rig.cup=cup;
+ const cup=new THREE.Group();at(part(CY(.07,.055,.18,20),'#ffffff',{ol:.012}),0,0,0,cup);at(part(CY(.072,.064,.07,20),'#a8743f',{ol:0}),0,-.005,0,cup);at(part(CY(.076,.076,.025,20),'#3b2a20',{ol:.006}),0,.1,0,cup);for(let k=0;k<3;k++){const fg=part(capsule(.016,.035),SKIN,{ol:.006});fg.rotation.z=Math.PI/2;at(fg,-.045,.035-k*.034,.06,cup)}at(cup,0,.02,.12,rig.hd[0]);cup.scale.setScalar(1.3);cup.visible=false;rig.cup=cup;
  const phone=part(BX(.09,.17,.014),'#2b2b2b',{ol:.008});phone.rotation.x=.4;at(phone,0,-.04,.08,rig.hd[1]);phone.visible=ch.prop==='phone';rig.phone=phone;
  const flag=new THREE.Group();at(flag,0,0,0,rig.hd[1]);flag.visible=false;at(part(CY(.015,.015,.9,6),0x7a5232,{ol:0}),0,.35,0,flag);
  at(new THREE.Mesh(new THREE.PlaneGeometry(.4,.28),toon(0xffffff,null,{side:THREE.DoubleSide})),.2,.66,0,flag);rig.flag=flag;
