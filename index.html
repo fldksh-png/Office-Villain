@@ -267,6 +267,7 @@ h3{font:400 18px var(--d);margin:12px 0 6px}
 .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:800;color:#333;margin:12px 0 6px}
 .lbl small{font-weight:600;color:#888;font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rsep{flex-basis:100%;font:700 12px var(--f);color:#8a8a8a;margin:4px 0 -2px 2px}
 .cb{border:2.5px solid var(--ink);border-radius:99px;background:#fff;padding:6px 12px;min-height:38px;font-size:14px;font-weight:700;line-height:1.15;white-space:nowrap}
 .cb small{font-size:11px;font-weight:600;color:#888;margin-left:4px}
 .cb[aria-pressed=true]{background:var(--ink);color:var(--y)}
@@ -563,46 +564,44 @@ const RANKS=[
   l:['이거 원래 신입이 하는 거야~','나도 그 일은 모르는데?','그건 대리님한테 물어봐','아 나 그거 안 해봤는데']},
  {id:'d',n:'대리',hp:.9,cs:.9,m:{out:'suit',top:'#7b8494',pa:'#3d4350',tie:'#e53b2f'},f:{out:'cardi',top:'#f4c36a',pa:'#2f3550'},card:1,
   l:['이거 내가 한 걸로 해도 되지?','왜 나한테 미리 말 안 했어?','아 그거 내가 하려던 건데','과장님이 찾으시던데~?']},
- {id:'mg',n:'매니저',hp:.95,cs:.95,m:{out:'shirt',top:'#f2f2f2',pa:'#2a2f3a',tie:'#8a3fd6'},f:{out:'blazer',top:'#e9d6c2',pa:'#2a2f3a'},card:1,
-  l:['그건 제가 매니징할게요. 실무는 님이','싱크 한번 맞춰볼까요?','이거 ASAP으로 부탁해요~','제가 위에 잘 말해둘게요^^']},
- {id:'pro',n:'프로',hp:.95,cs:.95,m:{out:'shirt',top:'#eef3f8',pa:'#2c3344',tie:'#ff7a45'},f:{out:'cardi',top:'#c9e7ff',pa:'#2c3344'},card:1,
-  l:['우리 다 같은 프로니까 수평적으로 해요~','그건 프로답게 알아서 해주세요','제 캘린더 보고 잡아주세요','메신저로 남겨주시면 볼게요~']},
  {id:'a',n:'선임',hp:.95,cs:.95,m:{out:'suit',top:'#56657c',pa:'#2f3646',tie:'#1fa37a'},f:{out:'cardi',top:'#b8d4ff',pa:'#2f3646'},card:1,
   l:['나 때는 선임이 하라면 했어','이 정도는 알아서 해야지~','내가 한 번 말했지?','후임이 이것도 몰라?']},
  {id:'g',n:'과장',hp:1,cs:1,m:{out:'suit',top:'#3d4a66',pa:'#2e3446',tie:'#e53b2f'},f:{out:'blazer',top:'#3d4a66',pa:'#2e3446'},
   l:['이거 오늘 안에 되지?','내가 다 너 잘되라고 하는 말이야','보고서 폰트가 좀 그렇다','왜 이렇게 했는지 설명해 봐']},
- {id:'pt',n:'파트장',hp:1.05,cs:1.05,m:{out:'suit',top:'#465a6e',pa:'#2b3442',tie:'#27ae60'},f:{out:'blazer',top:'#465a6e',pa:'#2b3442'},
-  l:['파트 안에서 정리해서 올려','이번 분기 파트 목표 알지?','팀장님께는 내가 잘 말해둘게','그건 파트 회의에서 다시 보자']},
  {id:'k',n:'책임',hp:1.05,cs:1.05,m:{out:'suit',top:'#35415a',pa:'#272d3b',tie:'#f08a24'},f:{out:'blazer',top:'#35415a',pa:'#272d3b'},
   l:['책임은 내가 질게. 근데 네가 해','이거 누구 책임이야?','일단 진행시켜','문제 생기면 네 탓이야~']},
  {id:'c',n:'차장',hp:1.05,cs:1.05,m:{out:'suit',top:'#6b5544',pa:'#3a2f28',tie:'#d9a21b'},f:{out:'blazer',top:'#7a2e3a',pa:'#2b2b2b'},
   l:['우리 땐 이런 거 다 했어','일단 해보고 얘기해','부장님 기분 안 좋으시니까 조심해','이건 원래 이렇게 하는 거야']},
+ {id:'b',n:'부장',hp:1.1,cs:1.1,m:{out:'suit',top:'#2e3650',pa:'#262b3a',tie:'#e53b2f'},f:{out:'blazer',top:'#2b2b2b',pa:'#1f1f24'},
+  l:['요즘 애들은 근성이 없어','회식 빠지면 섭섭하지~','라떼는 주말에도 나왔어','내가 신입 땐 새벽 6시 출근했어']},
+ {id:'pt',n:'파트장',hp:1.05,cs:1.05,m:{out:'suit',top:'#465a6e',pa:'#2b3442',tie:'#27ae60'},f:{out:'blazer',top:'#465a6e',pa:'#2b3442'},
+  l:['파트 안에서 정리해서 올려','이번 분기 파트 목표 알지?','팀장님께는 내가 잘 말해둘게','그건 파트 회의에서 다시 보자']},
+ {id:'t',n:'팀장',hp:1.1,cs:1.15,m:{out:'suit',top:'#4a4f57',pa:'#30343c',tie:'#2f6fd6'},f:{out:'blazer',top:'#4a4f57',pa:'#30343c'},
+  l:['이번 주까지 가능하죠? 아니 오늘까지','다른 팀은 다 하는데 우리만 왜 이래','결론부터 말해요','이거 위에서 내려온 거야']},
  {id:'sj',n:'실장',hp:1.1,cs:1.1,m:{out:'suit',top:'#2b3a4a',pa:'#1e2733',tie:'#c0392b'},f:{out:'blazer',top:'#5a2a3a',pa:'#1e1e22'},
   l:['실장실로 잠깐 와봐','내가 이 바닥 20년이야','이거 대표님 보고 들어가야 돼','다시. 처음부터 다시.']},
  {id:'jj',n:'점장',hp:1.1,cs:1.1,m:{out:'shirt',top:'#ffffff',pa:'#2f2f33',tie:'#e67e22'},f:{out:'cardi',top:'#ffe0b2',pa:'#2f2f33'},
   l:['손님 없을 땐 창고 정리해','마감 10분 전에 미리 청소해놔','유니폼 단정하게 입고 와','오늘 대타 좀 가능하지?']},
- {id:'b',n:'부장',hp:1.1,cs:1.1,m:{out:'suit',top:'#2e3650',pa:'#262b3a',tie:'#e53b2f'},f:{out:'blazer',top:'#2b2b2b',pa:'#1f1f24'},
-  l:['요즘 애들은 근성이 없어','회식 빠지면 섭섭하지~','라떼는 주말에도 나왔어','내가 신입 땐 새벽 6시 출근했어']},
- {id:'t',n:'팀장',hp:1.1,cs:1.15,m:{out:'suit',top:'#4a4f57',pa:'#30343c',tie:'#2f6fd6'},f:{out:'blazer',top:'#4a4f57',pa:'#30343c'},
-  l:['이번 주까지 가능하죠? 아니 오늘까지','다른 팀은 다 하는데 우리만 왜 이래','결론부터 말해요','이거 위에서 내려온 거야']},
  {id:'gj',n:'그룹장',hp:1.15,cs:1.15,m:{out:'suit',top:'#3a3f4a',pa:'#262a33',tie:'#16a085'},f:{out:'blazer',top:'#3a3f4a',pa:'#262a33'},
   l:['그룹 차원에서 다시 봅시다','팀끼리 알아서 조율해 와요','이건 그룹 KPI랑 안 맞아','회의 한 번 더 잡죠']},
  {id:'bj',n:'본부장',hp:1.2,cs:1.2,m:{out:'suit',top:'#22262e',pa:'#181b20',tie:'#b8860b',gold:1},f:{out:'blazer',top:'#22262e',pa:'#181b20',gold:1},
   l:['본부 실적이 이게 뭐야','주말에 워크숍 갑니다','내가 다 생각이 있어서 그래','숫자로 말해, 숫자로']},
- {id:'m',n:'담당',hp:1.2,cs:1.2,m:{out:'suit',top:'#323c50',pa:'#232a38',tie:'#c0392b'},f:{out:'blazer',top:'#323c50',pa:'#232a38'},
-  l:['그건 우리 조직 방향이랑 안 맞아요','실무에서 다시 정리해 오세요','숫자 근거가 약하네요','경영회의 전까지 됩니까?']},
  {id:'e',n:'임원',hp:1.2,cs:1.2,m:{out:'suit',top:'#1f2024',pa:'#16171a',tie:'#9b1c31',gold:1},f:{out:'blazer',top:'#1f2024',pa:'#16171a',gold:1},
   l:['결론부터 말해. 아니 배경부터','그래서 매출이 얼마야?','이건 내가 생각한 그림이 아닌데','다들 주인의식을 가져요']},
- {id:'ceo',n:'대표',hp:1.3,cs:1.25,m:{out:'suit',top:'#141518',pa:'#0f1012',tie:'#c9a227',gold:1},f:{out:'blazer',top:'#3a0f18',pa:'#121212',gold:1},
-  l:['회사가 곧 가족이에요','우리 스타트업 정신 잊지 맙시다','주말에 잠깐 회의 가능하죠?','월급 받는 만큼만 일하면 안 돼요']},
  {id:'sa',n:'사장',hp:1.3,cs:1.25,m:{out:'suit',top:'#2a1f1a',pa:'#1a1411',tie:'#8e44ad',gold:1},f:{out:'blazer',top:'#4a1f2e',pa:'#1a1411',gold:1},
   l:['사장실로 잠깐 올라와','회사 어려우니 허리띠 졸라매자','내가 이 회사를 어떻게 키웠는데','보너스는 내년에 생각해보자']},
+ {id:'ceo',n:'대표',hp:1.3,cs:1.25,m:{out:'suit',top:'#141518',pa:'#0f1012',tie:'#c9a227',gold:1},f:{out:'blazer',top:'#3a0f18',pa:'#121212',gold:1},
+  l:['회사가 곧 가족이에요','우리 스타트업 정신 잊지 맙시다','주말에 잠깐 회의 가능하죠?','월급 받는 만큼만 일하면 안 돼요']},
+ {id:'mg',n:'매니저',hp:.95,cs:.95,m:{out:'shirt',top:'#f2f2f2',pa:'#2a2f3a',tie:'#8a3fd6'},f:{out:'blazer',top:'#e9d6c2',pa:'#2a2f3a'},card:1,
+  l:['그건 제가 매니징할게요. 실무는 님이','싱크 한번 맞춰볼까요?','이거 ASAP으로 부탁해요~','제가 위에 잘 말해둘게요^^']},
+ {id:'pro',n:'프로',hp:.95,cs:.95,m:{out:'shirt',top:'#eef3f8',pa:'#2c3344',tie:'#ff7a45'},f:{out:'cardi',top:'#c9e7ff',pa:'#2c3344'},card:1,
+  l:['우리 다 같은 프로니까 수평적으로 해요~','그건 프로답게 알아서 해주세요','제 캘린더 보고 잡아주세요','메신저로 남겨주시면 볼게요~']},
+ {id:'o',n:'옆팀',hp:.9,cs:.9,m:{out:'shirt',top:'#fff2d6',pa:'#4a4f57',tie:'#7a3fb0'},f:{out:'cardi',top:'#c8b8ff',pa:'#3a3f4a'},card:1,
+  l:['우리 팀 일 좀 같이 해주면 안 돼?','이거 원래 너네 팀 일이잖아','협조 좀 해줘요~','아 그거 우리 쪽 아닌데']},
  {id:'x',n:'거래처',hp:1.15,cs:1.15,m:{out:'suit',top:'#c9b48a',pa:'#5a4a32',tie:'#ff5fa2'},f:{out:'blazer',top:'#d1202f',pa:'#2b2b2b'},
   l:['저희가 갑인 거 아시죠?','이 가격에 되죠?','처음 거로 갈게요','내일 아침까지 부탁드려요~']},
  {id:'ad',n:'광고주',hp:1.15,cs:1.15,m:{out:'suit',top:'#f2f2f2',pa:'#2b2b2b',tie:'#ffd23f'},f:{out:'blazer',top:'#ffffff',pa:'#2b2b2b'},
-  l:['로고 좀 더 크게 해주세요','예산은 그대로, 효과는 2배로','이거 바이럴 되는 거 맞죠?','B안이랑 C안 섞어주세요']},
- {id:'o',n:'옆팀',hp:.9,cs:.9,m:{out:'shirt',top:'#fff2d6',pa:'#4a4f57',tie:'#7a3fb0'},f:{out:'cardi',top:'#c8b8ff',pa:'#3a3f4a'},card:1,
-  l:['우리 팀 일 좀 같이 해주면 안 돼?','이거 원래 너네 팀 일이잖아','협조 좀 해줘요~','아 그거 우리 쪽 아닌데']}
+  l:['로고 좀 더 크게 해주세요','예산은 그대로, 효과는 2배로','이거 바이럴 되는 거 맞죠?','B안이랑 C안 섞어주세요']}
 ];
 
 /* ================= traits ================= */
@@ -3004,7 +3003,7 @@ function updFace(){if(!B)return;const e=B.expr;
 /* ================= setup UI ================= */
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
- $('#ranks').innerHTML=RANKS.map(r=>chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
+ $('#ranks').innerHTML=RANKS.map(r=>(r.id==='mg'?'<span class="rsep">호칭 · 외부</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
  $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
  $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');

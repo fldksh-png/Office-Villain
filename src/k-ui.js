@@ -10,7 +10,7 @@ function updFace(){if(!B)return;const e=B.expr;
 /* ================= setup UI ================= */
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
- $('#ranks').innerHTML=RANKS.map(r=>chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
+ $('#ranks').innerHTML=RANKS.map(r=>(r.id==='mg'?'<span class="rsep">호칭 · 외부</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
  $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
  $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');
