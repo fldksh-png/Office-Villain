@@ -75,8 +75,25 @@ const EF={
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.36),basic(0xffffff,{map:textTex(['멸종위기종 · 꼰대','(서식지: 회의실)'],360,108,'#f6f0e0','#1b1b1b','800 30px '+FONT)}));pl.position.set(0,.4,.62);cs.add(pl);
   eAdd(cs);cs.position.y=6;let a=0;B.expr.mode='shock';faceDirty=true;addFx(cs,dt=>{a+=dt;cs.position.y=Math.max(0,6-a*a*14);return a<1});
   const ev=[[.7,()=>{sfx('stamp');shake=.3}],[1.2,()=>shout('여, 여기서 꺼내줘!',1.8)]];for(let i=0;i<7;i++)ev.push([1.8+i*.42,()=>{flash(.7);sfx('camera');npcs[i%3]&&(npcs[i%3].cheer=1)}]);ev.push([3.2,()=>npcSay(1,'실물 처음 봐…',1.8)]);return [ev,5.4]},
- isekai(){B.expr.mode='happy';faceDirty=true;let ro=null;
-  return [[[.3,()=>{shout('어…? 몸이 가벼워…',1.4)}],[1,()=>{for(let i=0;i<3;i++)ringWave(new V3(0,.1+i*.6,0),0xffffff,8,.8);sfx('bell')}],[1.6,()=>{flash(1);B.g.visible=false;ro=eActor('rookie');S.add(ro.g);face(ro,{mode:'happy'});jingle('dream')}],[2.6,()=>{toast('이번 생엔… 좋은 상사가 되자',true)}],[3.4,()=>{const p=ro.headG.localToWorld(new V3(0,.6,0));const [x,y]=scr(p);pop('신입 등장!',x,y-30,'pow')}]],5.4]},
+ isekai(){B.expr.mode='happy';faceDirty=true;let ro=null,up=0;const y0=B.g.position.y;
+  /* light pillar from the ceiling: the villain floats up and is "reborn" */
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.75,.95,7,24,1,true),basic(0xfff6c8,{transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));beam.position.set(0,3.5,0);beam.material.blending=THREE.AdditiveBlending;eAdd(beam);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1,32),basic(0xfff1a8,{transparent:true,opacity:0,depthWrite:false}));disc.rotation.x=-Math.PI/2;disc.position.y=.015;eAdd(disc);
+  let a=0;addFx(beam,dt=>{a+=dt;const o=Math.min(.45,a*.7)*(a>2.4?Math.max(0,1-(a-2.4)*1.5):1);beam.material.opacity=o;disc.material.opacity=o*1.2;beam.rotation.y+=dt;
+   if(up===1){B.g.position.y=Math.min(1.3,B.g.position.y+dt*.9);B.g.rotation.y+=dt*4;if(Math.random()<.5)burst(B.g.position.clone().add(new V3(rnd(-.5,.5),rnd(.5,2),0)),'star',1,.8)}
+   return a<3.4});
+  const sw=()=>{const el=document.createElement('div');el.className='stwin';
+   el.innerHTML=`<small>[ 시스템 ]</small><b>이세계 전생 완료</b><p>직급 : ${esc(B.rk.n)} → <em>신입사원</em></p><p>레벨 : 1 · 연봉 : 초기화</p><p>특성 : 겸손 +100</p>`;stage.appendChild(el);setTimeout(()=>el.classList.add('out'),2100);setTimeout(()=>el.remove(),2600)};
+  return [[[.2,()=>{shout('어…? 몸이 가벼워…',1.4);sfx('bell')}],[.6,()=>{up=1;npcs.forEach(n=>n.gasp=2);npcSay(1,`${B.rk.n}님 떠오른다…?!`,1.4)}],
+   [1.5,()=>{for(let i=0;i<3;i++)ringWave(new V3(0,.4+i*.6,0),0xffffff,8,.8);sfx('bell');shout('빛이… 보여…',1)}],
+   [2.2,()=>{flash(1);sfx('boom');B.g.visible=false;B.g.position.y=y0;up=0;ro=eActor('rookie');S.add(ro.g);face(ro,{mode:'happy'});jingle('dream');
+    const sp=new THREE.Group();at(part(CY(.012,.016,.16,6),0x2f9e5b,{ol:.004}),0,.08,0,sp);for(const sd of [-1,1]){const l=leaf(0x46c46a,.1,.06);l.position.set(sd*.06,.17,0);l.rotation.z=sd*.6;sp.add(l)}
+    sp.position.set(0,(ro.R0||.42)*1.5,0);sp.scale.setScalar(2.4);ro.headG.add(sp);
+    for(let i=0;i<14;i++)burst(new V3(rnd(-.6,.6),rnd(.5,2.2),.2),'star',1,1.4)}],
+   [2.6,()=>{sw();sfx('pop')}],
+   [4.8,()=>{shout('안녕하십니까!! 신입사원입니다!!',2);let b=0;addFx(null,dt=>{b+=dt;const k=b<.35?b/.35:b<1.3?1:Math.max(0,1-(b-1.3)/.35);ro.body.rotation.x=k*.85;return b<1.7})}],
+   [5.6,()=>{npcSay(0,'누구…?',1.2);npcSay(2,'신입이래ㅋㅋ',1.4)}],
+   [6.2,()=>{toast('이번 생엔… 좋은 상사가 되자',true)}]],7.6]},
  robot(){const r=mkRobot();eAdd(r);r.position.set(0,-2.6,0);const trap=new THREE.Mesh(new THREE.CircleGeometry(.8,32),basic(0x0d0d0d));trap.rotation.x=-Math.PI/2;trap.position.y=.012;trap.scale.setScalar(.01);eAdd(trap);let a=0;
   addFx(r,dt=>{a+=dt;if(a<.5)trap.scale.setScalar(Math.max(.01,a*2));if(a>.5&&a<1.3)B.g.position.y=-(a-.5)*4;if(a>1.3)B.g.visible=false;if(a>1.6&&a<2.6)r.position.y=lerp(-2.6,0,(a-1.6));if(a>2.6)r.position.y=0;if(a>2.8)trap.scale.setScalar(Math.max(.01,1-(a-2.8)*2));r.rotation.y=a>3?Math.sin(a*2)*.2:0;return a<6});
   return [[[.6,()=>{shout('잠깐 내 자리…!',1.4);sfx('whoosh')}],[1.8,()=>sfx('robot')],[2.8,()=>{toast('AI 부장: “모두 칼퇴하세요.”',true);sfx('robot')}],[3.4,()=>{npcs.forEach(n=>n.cheer=5);sfx('cheer');fanfare();npcSay(2,'AI 만세!!',1.8)}]],5.6]},
@@ -102,4 +119,4 @@ function startEnding(){state='end';const id=chooseEnding(),e=EN.find(x=>x.id===i
  const [ev,dur]=EF[id]();ev.push([.25,()=>cap(e)]);endT=0;endTL=timeline(ev,dur,()=>{endTL=null;finishEnding()})}
 function finishEnding(){if(state!=='end')return;state='done';$('#skipB').classList.remove('on');afterGame(showRes)}
 $('#skipB').onclick=e=>{e.stopPropagation();if(endTL){const i=fx.indexOf(endTL);if(i>=0)fx.splice(i,1);endTL=null}finishEnding()};
-function cleanEnding(){stage.classList.remove('ending');endObjs.forEach(o=>{if(o.parent)o.parent.remove(o)});endObjs=[];skyMode='';clockOverride=null;tint();setDark(0);$('#dream').classList.remove('on');$('#letter').classList.remove('on');$('#cap').classList.remove('on');$('#skipB').classList.remove('on');endTL=null}
+function cleanEnding(){document.querySelectorAll('.stwin').forEach(e=>e.remove());stage.classList.remove('ending');endObjs.forEach(o=>{if(o.parent)o.parent.remove(o)});endObjs=[];skyMode='';clockOverride=null;tint();setDark(0);$('#dream').classList.remove('on');$('#letter').classList.remove('on');$('#cap').classList.remove('on');$('#skipB').classList.remove('on');endTL=null}

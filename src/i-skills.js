@@ -24,7 +24,7 @@ function actor(kind){
  if(kind==='ceo')return buildChar({g:'m',body:'belly',gl:'gold',hair:'slick',hc:'#bdbdbd',mu:true,o:{out:'suit',top:'#2b2b2b',pa:'#1f1f1f',tie:'#d9a21b',gold:1}});
  if(kind==='exec')return buildChar({g:'m',body:'belly',gl:'horn',hair:'bald',hc:'#5c5c5c',mu:true,o:{out:'suit',top:'#1f2024',pa:'#16171a',tie:'#9b1c31',gold:1}});
  if(kind==='boss98')return buildChar({g:'m',body:'belly',gl:'horn',hair:'slick',hc:'#1b1b1b',mu:true,o:{out:'suit',top:'#6b5544',pa:'#3a2f28',tie:'#d9a21b'}});
- if(kind==='rookie')return buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,hc:B.ch.hc,card:1,label:'신입',o:cfg.g==='f'?{out:'cardi',top:'#ffe066',pa:'#3a4256'}:{out:'shirt',top:'#ffffff',pa:'#3a4256',tie:'#2f9e5b'}})}
+ if(kind==='rookie')return buildChar({g:cfg.g,body:'slim',gl:'none',hair:(HAIR[cfg.g].find(h=>h[0]!==cfg.hair&&h[0]!=='bald'&&h[0]!=='perm')||HAIR[cfg.g][0])[0],hc:'#2a2018',card:1,label:'신입',o:cfg.g==='f'?{out:'cardi',top:'#ffe066',pa:'#3a4256'}:{out:'shirt',top:'#ffffff',pa:'#3a4256',tie:'#2f9e5b'}})}
 function walkIn(rig,from,to,dur,onDone){S.add(rig.g);rig.g.position.copy(from);const d=to.clone().sub(from);rig.g.rotation.y=Math.atan2(d.x,d.z);let a=0;
  addFx(null,dt=>{a+=dt;const k=Math.min(1,a/dur);rig.g.position.lerpVectors(from,to,k);walkPose(rig,a*11,.55);if(Math.floor(a*5.5)!==Math.floor((a-dt)*5.5))sfx('step');if(k<1)return true;restPose(rig);if(onDone)onDone();return false})}
 function mkTruck(){const g=new THREE.Group(),RED=0xe8251a,RED2=0xb81c14,DK=0x2b2b2b;
