@@ -90,8 +90,8 @@ function spawnCall(){const c=counter,el=document.createElement('div');el.classNa
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el._t=setTimeout(()=>{if(counter!==c||c.phase!=='play')return;el.classList.add('gone');c.cards=c.cards.filter(x=>x!==el);setTimeout(()=>el.remove(),220);endCounter(false)},lim*1000)}
 function stampFx(txt,fail){const d=document.createElement('div');d.className='stampFx'+(fail?' fail':'');d.innerHTML=txt;stage.appendChild(d);setTimeout(()=>d.remove(),1300)}
-function coverOne(txt,small){const r=stage.getBoundingClientRect(),d=document.createElement('div');d.className='cover';d.textContent=txt;d.style.left=rnd(10,r.width-160)+'px';d.style.top=rnd(110,r.height-170)+'px';d.style.transform=`rotate(${rnd(-14,14)}deg)`;d.style.background=pick(['#ffe066','#ff9fb3','#8fe3c4','#9fd6ff']);stage.appendChild(d);covers.push(d);
- setTimeout(()=>{d.style.opacity=0;setTimeout(()=>{d.remove();covers=covers.filter(x=>x!==d)},500)},small?1600:3000)}
+function coverOne(txt,small,life){const r=stage.getBoundingClientRect(),d=document.createElement('div');d.className='cover';d.textContent=txt;d.style.left=rnd(10,r.width-160)+'px';d.style.top=rnd(110,r.height-170)+'px';d.style.transform=`rotate(${rnd(-14,14)}deg)`;d.style.background=pick(['#ffe066','#ff9fb3','#8fe3c4','#9fd6ff']);stage.appendChild(d);covers.push(d);
+ d.style.transition='opacity .3s';setTimeout(()=>{d.style.opacity=0;setTimeout(()=>{d.remove();covers=covers.filter(x=>x!==d)},300)},life||(small?1300:2200))}
 function endCounter(win){const c=counter;if(!c)return;c.phase='done';
  c.items.forEach(it=>S.remove(it.m));c.cards.forEach(e=>{clearTimeout(e._t);e.remove()});if(c.type==='call'&&B.phone)B.phone.visible=!!c.ph0;$('#alerts').innerHTML='';$('#mg').classList.remove('on');$('#tug').classList.remove('on');$('#warnB').classList.remove('on');stage.classList.remove('warn');
  counter=null;if(win===null)return;
@@ -101,5 +101,5 @@ function endCounter(win){const c=counter;if(!c)return;c.phase='done';
   npcs.forEach(n=>n.cheer=2.5);npcSay(pick([0,1,2]),pick(['나이스 반려!','사이다!!','오늘 칼퇴 각!']),1.6);toast('반격 성공! 3초간 무방비 · 데미지 ×2',true);
   if(cWon===3&&!awake){awake=true;stage.classList.add('awake');setTimeout(()=>{if(state==='play'){toast('칼퇴 각성! 이제부터 데미지 1.5배',true);sfx('up');flash(.6,'#6cc8ff')}},1400)}}
  else{cLost++;stampFx(c.loseTxt||'야근<br>확정',true);sfx('lose');buzz(120);healPend=HPM*.15;healT=1.4;B.expr.mode=null;fv='smug';flinch=1.4;faceDirty=true;shout(cqv(.5)||pick((c.type==='push'&&tgOf(c.tr).cl)||CLOSE),2);
-  regen=true;sfx('heal');setTimeout(()=>sfx('heal'),400);for(let i=0;i<3;i++)setTimeout(()=>coverOne(pick(isDn()?DN.COVER2:['야근','주말 출근','수정 7차','회의 또','보고서']),false),i*120);pop('빌런 체력 +15% 회복!',stage.clientWidth/2,stage.clientHeight*.42,'pow huge bad');toast('반격 실패… 빌런이 커피 마시고 회복 중',true);hud()}
+  regen=true;sfx('heal');setTimeout(()=>sfx('heal'),400);for(let i=0;i<3;i++)setTimeout(()=>coverOne(pick(isDn()?DN.COVER2:['야근','주말 출근','수정 7차','회의 또','보고서']),false,1100-i*120),700+i*120);pop('빌런 체력 +15% 회복!',stage.clientWidth/2,stage.clientHeight*.42,'pow huge bad');toast('반격 실패… 빌런이 커피 마시고 회복 중',true);hud()}
  lastHit=t}
