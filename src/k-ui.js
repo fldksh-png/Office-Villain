@@ -47,7 +47,7 @@ chipGroup('#bodies',id=>{cfg.body=id;$$('#bodies .cb').forEach(b=>b.setAttribute
 chipGroup('#glasses',id=>{cfg.gl=id;$$('#glasses .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#hairs',id=>{cfg.hair=id;$$('#hairs .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.g=b.dataset.g;if(!HAIR[cfg.g].find(h=>h[0]===cfg.hair))cfg.hair=HAIR[cfg.g][0][0];renderSetup();preview()};
-$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
+$('#rand').onclick=()=>{au();sfx('pop');{const dc=$('#rand .dc');if(dc&&dc.animate)dc.animate([{transform:'rotate(0) scale(1)'},{transform:'rotate(720deg) scale(1.4)'},{transform:'rotate(720deg) scale(1)'}],{duration:550,easing:'ease-out'})}cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
@@ -112,7 +112,7 @@ function afterGame(next){const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(
 function showRes(){
  const e=endPick||EN[0],fav=Object.entries(use).sort((a,b)=>b[1]-a[1])[0]||['slap',0],fw=W.find(w=>w.id===fav[0])||W[0];
  const title=`${cfg.area}의 ${ADJ[fw.id]||'참교육 장인'}`,sec=Math.max(1,Math.round(t-t0)),mm=Math.floor(sec/60),ss=sec%60;
- $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';
+ $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';{const n=dexE.length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});

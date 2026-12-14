@@ -309,6 +309,7 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 .rr{font:800 12px var(--f);border-radius:99px;padding:2px 10px;background:#fff;color:var(--ink);white-space:nowrap}
 .rr.rare{background:#6cc8ff}.rr.hidden{background:var(--pink);color:#fff}
 .endc p{margin:0;padding:10px 12px;font-size:15px;font-weight:600;background:#fffbe6}
+#enP{display:block;padding:0 12px 8px;margin-top:-4px;background:#fffbe6;font:700 12px var(--f);color:#8a8070}#enP b{color:var(--red)}
 .nw{background:var(--red);color:#fff;font:800 12px var(--f);border-radius:99px;padding:2px 8px}
 .badge{display:inline-block;background:var(--ink);color:var(--y);font:400 clamp(19px,3.2vw,25px)/1.25 var(--d);padding:5px 14px;border-radius:10px;transform:rotate(-2deg);margin:2px 0}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
@@ -362,6 +363,8 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 /* pause */
 #pause .card{width:min(380px,100%);text-align:center}
 #pause .ghost{width:100%;margin-top:10px}
+#rand{background:#ffd23f;display:inline-flex;align-items:center;gap:5px}#rand .dc{display:inline-block;animation:dcw 2.6s ease-in-out infinite}#rand:active .dc{transform:rotate(180deg)}
+@keyframes dcw{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-22deg) scale(1.15)}84%{transform:rotate(18deg) scale(1.15)}92%{transform:rotate(-8deg)}}
 /* tray */
 nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));background:var(--ink);overflow-x:auto;align-items:stretch;scrollbar-width:thin}
 .sep{flex:none;align-self:center;writing-mode:vertical-rl;color:var(--y);font:400 13px var(--d);padding:0 2px;letter-spacing:1px}
@@ -446,7 +449,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <section class="ov on" id="setup" aria-label="빌런 만들기">
 <div class="card">
 <div class="scroll">
-<div class="sh"><h2>오늘의 참교육 대상은?</h2><button class="ghost" id="rand">랜덤</button></div>
+<div class="sh"><h2>오늘의 참교육 대상은?</h2><button class="ghost" id="rand"><span class="dc">🎲</span> 랜덤</button></div>
 <p class="quote" id="vq"></p>
 <span class="lbl">이 빌런은 나의…</span><div class="seg rel" id="rel"><button data-r="up">⬆️ 윗사람</button><button data-r="dn">⬇️ 아랫사람</button></div>
 <span class="lbl">직급</span><div class="chips" id="ranks"></div>
@@ -484,7 +487,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <section class="ov" id="res" aria-label="결과">
 <div class="card">
 <h2>참교육 완료!</h2>
-<div class="endc"><div class="eh"><b id="enN"></b><span class="rr" id="enR"></span><span class="nw" id="enNew">NEW</span></div><p id="enD"></p></div>
+<div class="endc"><div class="eh"><b id="enN"></b><span class="rr" id="enR"></span><span class="nw" id="enNew">NEW</span></div><p id="enD"></p><small id="enP"></small></div>
 <div class="badge" id="ttl"></div>
 <div id="inv"><div class="invh"><div id="invTab" role="tablist"><button type="button" role="tab" data-m="res" aria-selected="true">🎉 내 결과</button><button type="button" role="tab" data-m="base" aria-selected="false">📢 기본 초대</button></div><button id="invR" type="button">🎲 다른 멘트</button></div><div class="kbub" id="invT"></div></div>
 <button class="big" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3.5 12 3.5z" fill="#191919"/></svg><span>카톡으로 동료 소환하기</span></button><p class="invs">단톡방·친구에게 바로 보내져요. 이름과 말버릇은 안 보내요.</p>
@@ -2937,7 +2940,7 @@ chipGroup('#bodies',id=>{cfg.body=id;$$('#bodies .cb').forEach(b=>b.setAttribute
 chipGroup('#glasses',id=>{cfg.gl=id;$$('#glasses .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#hairs',id=>{cfg.hair=id;$$('#hairs .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.g=b.dataset.g;if(!HAIR[cfg.g].find(h=>h[0]===cfg.hair))cfg.hair=HAIR[cfg.g][0][0];renderSetup();preview()};
-$('#rand').onclick=()=>{au();sfx('pop');cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
+$('#rand').onclick=()=>{au();sfx('pop');{const dc=$('#rand .dc');if(dc&&dc.animate)dc.animate([{transform:'rotate(0) scale(1)'},{transform:'rotate(720deg) scale(1.4)'},{transform:'rotate(720deg) scale(1)'}],{duration:550,easing:'ease-out'})}cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
@@ -3002,7 +3005,7 @@ function afterGame(next){const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(
 function showRes(){
  const e=endPick||EN[0],fav=Object.entries(use).sort((a,b)=>b[1]-a[1])[0]||['slap',0],fw=W.find(w=>w.id===fav[0])||W[0];
  const title=`${cfg.area}의 ${ADJ[fw.id]||'참교육 장인'}`,sec=Math.max(1,Math.round(t-t0)),mm=Math.floor(sec/60),ss=sec%60;
- $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';
+ $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';{const n=dexE.length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
