@@ -201,7 +201,7 @@ $('#again').onclick=()=>{$('#res').classList.remove('on');begin()};
 $('#other').onclick=()=>{$('#res').classList.remove('on');toSetup()};
 
 /* ================= dex ================= */
-let dexTab='end';
+let dexTab='sk';
 function renderDex(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dexTab));
  if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
   $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')}
@@ -212,7 +212,7 @@ function prevSk(id){const s=SK.find(x=>x.id===id);const run=()=>{$('#dexo').clas
   if(state==='pause'){resume();setTimeout(go,250)}else if(state==='play')go();else{$('#res').classList.remove('on');begin();setTimeout(go,1600)}};
  if(dexS.includes(id)||adU.ids.includes('sk:'+id))run();else{$('#dexo').classList.remove('on');openAd({id:'sk:'+id,n:dexS.includes(id)?s.n:'??? ('+s.r+')'},run)}}
 $$('.tabs button').forEach(b=>b.onclick=()=>{dexTab=b.dataset.t;renderDex()});
-$('#dexB').onclick=()=>{renderDex();$('#dexo').classList.add('on');if(state==='play')pause()};
+$('#dexB').onclick=()=>{dexTab='sk';renderDex();$('#dexo').classList.add('on');if(state==='play')pause()};
 $('#dexx').onclick=()=>$('#dexo').classList.remove('on');
 
 /* ================= header buttons / ticker ================= */
