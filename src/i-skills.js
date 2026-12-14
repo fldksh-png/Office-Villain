@@ -27,12 +27,53 @@ function actor(kind){
  if(kind==='rookie')return buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,hc:B.ch.hc,card:1,label:'신입',o:cfg.g==='f'?{out:'cardi',top:'#ffe066',pa:'#3a4256'}:{out:'shirt',top:'#ffffff',pa:'#3a4256',tie:'#2f9e5b'}})}
 function walkIn(rig,from,to,dur,onDone){S.add(rig.g);rig.g.position.copy(from);const d=to.clone().sub(from);rig.g.rotation.y=Math.atan2(d.x,d.z);let a=0;
  addFx(null,dt=>{a+=dt;const k=Math.min(1,a/dur);rig.g.position.lerpVectors(from,to,k);walkPose(rig,a*11,.55);if(Math.floor(a*5.5)!==Math.floor((a-dt)*5.5))sfx('step');if(k<1)return true;restPose(rig);if(onDone)onDone();return false})}
-function mkTruck(){const g=new THREE.Group();const bed=part(BX(1.5,.7,1.1),0xffb000,{ol:.02});at(bed,-.45,.95,0,g);
- const cab=part(BX(.8,.9,1.05),0xe8251a,{ol:.02});at(cab,.75,1.0,0,g);at(new THREE.Mesh(new THREE.PlaneGeometry(.5,.4),basic(0xbfe6ff)),1.16,1.2,0,g).rotation.y=Math.PI/2;
- const lb=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.4),basic(0xffffff,{map:textTex(['칼퇴운수'],320,100,'#1b1b1b','#ffd23f','900 60px '+FONT)}));lb.position.set(-.45,.95,.56);g.add(lb);
- const lb2=lb.clone();lb2.position.z=-.56;lb2.rotation.y=Math.PI;g.add(lb2);
- for(const [x,z] of [[-.8,.5],[-.8,-.5],[.75,.5],[.75,-.5]]){const w=part(CY(.28,.28,.22,18),0x1b1b1b,{ol:.014});w.rotation.x=Math.PI/2;at(w,x,.3,z,g);at(new THREE.Mesh(CY(.12,.12,.23,12),toon(0xbbbbbb)),x,.3,z,g).rotation.x=Math.PI/2}
- at(part(BX(.1,.2,.9),0xdddddd,{ol:.01}),1.18,.6,0,g);for(const z of [-.35,.35])at(new THREE.Mesh(SP(.07,8,6),basic(0xfff3b0)),1.18,.75,z,g);return g}
+function mkTruck(){const g=new THREE.Group(),RED=0xe8251a,RED2=0xb81c14,DK=0x2b2b2b;
+ /* chassis + dump bed with ribs and cargo */
+ at(part(BX(2.7,.14,.92),DK,{ol:.012}),.05,.5,0,g);
+ at(part(BX(1.6,.72,1.1),0xffb000,{ol:.02}),-.45,.97,0,g);
+ for(const x of [-1.1,-.72,-.18,.2])at(part(BX(.07,.74,1.14),0xe39500,{ol:.008}),x,.97,0,g);
+ at(part(BX(1.66,.08,1.18),0xd18a00,{ol:.01}),-.45,1.36,0,g);
+ const bx=[[-.95,.12,.25,.3],[-.62,-.2,.22,.26],[-.3,.18,.24,.22],[-.62,.26,.2,.2]];
+ bx.forEach(([x,z,w,h],k)=>{const b=part(BX(w,h,w),k===3?0xffffff:0xc8a26a,{ol:.008});b.rotation.y=k*.4;at(b,x,1.4+h/2+(k===3?.26:0),z,g)});
+ const lb=new THREE.Mesh(new THREE.PlaneGeometry(1.25,.42),basic(0xffffff,{map:textTex(['칼퇴운수'],320,100,'#1b1b1b','#ffd23f','900 60px '+FONT)}));lb.position.set(-.45,.97,.585);g.add(lb);
+ const lb2=lb.clone();lb2.position.z=-.585;lb2.rotation.y=Math.PI;g.add(lb2);
+ /* cab: body, roof, hood, bumper, grille, lights */
+ at(part(BX(.8,.5,1.06),RED,{ol:.02}),.74,.79,0,g);at(part(BX(.8,.07,1.06),RED,{ol:.012}),.74,1.49,0,g);at(part(BX(.07,.46,1.06),RED,{ol:.012}),.375,1.27,0,g);
+ for(const z of [-.5,.5])at(part(BX(.06,.46,.06),RED,{ol:.008}),1.11,1.27,z,g);
+ at(part(BX(.12,.3,.9),0x333333,{ol:.006}),.5,1.12,0,g);const stw=part(new THREE.TorusGeometry(.1,.02,6,16),0x222222,{ol:0});stw.rotation.y=Math.PI/2;stw.rotation.x=.5;at(stw,.98,1.15,-.18,g);
+ at(part(BX(.86,.07,1.1),RED2,{ol:.01}),.74,1.55,0,g);
+ at(part(BX(.36,.52,1.02),RED,{ol:.016}),1.31,.79,0,g);
+ at(part(BX(.12,.15,1.1),0xd9d9d9,{ol:.01}),1.5,.5,0,g);
+ at(part(BX(.03,.34,.72),0x333333,{ol:.006}),1.495,.8,0,g);
+ for(const y of [.7,.8,.9])at(new THREE.Mesh(BX(.035,.035,.66),toon(0x9a9a9a)),1.505,y,0,g);
+ for(const z of [-.4,.4]){at(new THREE.Mesh(SP(.085,10,8),basic(0xfff3b0)),1.49,.88,z,g);at(new THREE.Mesh(BX(.03,.06,.12),basic(0xff7a00)),1.49,.66,z,g)}
+ const ws=new THREE.Mesh(new THREE.PlaneGeometry(.94,.44),basic(0x9fd8ff,{transparent:true,opacity:.28,depthWrite:false}));ws.rotation.y=Math.PI/2;at(ws,1.14,1.27,0,g);
+ /* roof beacons */
+ for(const z of [-.3,.3]){at(part(CY(.07,.08,.1,10),0x555555,{ol:.006}),.74,1.63,z,g);at(new THREE.Mesh(SP(.07,10,8),basic(0xff9a1f)),.74,1.7,z,g)}
+ /* exhaust stack */
+ const ex=part(CY(.045,.045,.75,10),0xa8a8a8,{ol:.008});at(ex,.29,1.3,-.48,g);at(part(CY(.055,.045,.06,10),0x777777,{ol:.006}),.29,1.69,-.48,g);
+ /* both sides: window, door, handle, mirror, step */
+ for(const sd of [-1,1]){
+  const win=new THREE.Mesh(new THREE.PlaneGeometry(.66,.44),basic(0xbfe6ff,{transparent:true,opacity:.22,depthWrite:false}));win.position.set(.76,1.27,sd*.53);if(sd<0)win.rotation.y=Math.PI;g.add(win);
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(.06,.38),basic(0xffffff,{transparent:true,opacity:.55}));gl.position.set(.95,1.27,sd*.532);gl.rotation.z=.5;if(sd<0)gl.rotation.y=Math.PI;g.add(gl);
+  at(new THREE.Mesh(BX(.012,.62,.012),toon(0x1b1b1b)),.39,1.0,sd*.534,g);
+  at(new THREE.Mesh(BX(.11,.03,.02),toon(0xdddddd)),.5,.96,sd*.54,g);
+  at(part(BX(.03,.03,.16),0x333333,{ol:.004}),1.1,1.32,sd*.6,g);at(part(BX(.05,.2,.1),0x333333,{ol:.006}),1.1,1.3,sd*.69,g);
+  at(part(BX(.3,.05,.12),0x9a9a9a,{ol:.006}),.74,.56,sd*.56,g)}
+ /* driver: cap + sunglasses + grin, elbow out of the window on the camera side */
+ const dr=new THREE.Group();at(dr,.74,1.25,-.18,g);
+ const hd=new THREE.Group();hd.rotation.y=1.3;dr.add(hd);at(part(SP(.17,16,12),SKIN,{ol:.008}),0,0,0,hd);
+ const cap=part(new THREE.SphereGeometry(.178,16,10,0,Math.PI*2,0,Math.PI/2),0x1e5fd0,{ol:.006});at(cap,0,.03,0,hd);at(part(BX(.16,.02,.16),0x1e5fd0,{ol:.004}),.12,.04,0,hd);
+ at(new THREE.Mesh(BX(.04,.05,.24),toon(0x111111)),.16,.02,0,hd);const mo=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,12,Math.PI),toon(0x8a2a1a));mo.rotation.set(Math.PI,Math.PI/2,0);at(mo,.165,-.07,0,hd);
+ const sh=part(BX(.22,.2,.3),0xffffff,{ol:.006});at(sh,-.02,-.24,0,dr);
+ const arm=part(capsule(.045,.22),SKIN,{ol:.006});arm.rotation.x=Math.PI/2;at(arm,.02,-.2,-.33,dr);
+ const slv=part(capsule(.05,.08),0xffffff,{ol:.005});slv.rotation.x=Math.PI/2;at(slv,.02,-.2,-.22,dr);
+ g.userData.driver=dr;
+ /* wheels: front + dual rear, with fenders */
+ for(const [x,z] of [[1.08,.5],[1.08,-.5],[-.55,.5],[-.55,-.5],[-.98,.5],[-.98,-.5]]){const w=part(CY(.28,.28,.22,18),0x1b1b1b,{ol:.014});w.rotation.x=Math.PI/2;at(w,x,.3,z,g);
+  at(new THREE.Mesh(CY(.13,.13,.23,12),toon(0xbbbbbb)),x,.3,z,g).rotation.x=Math.PI/2;at(new THREE.Mesh(CY(.04,.04,.24,8),toon(0x555555)),x,.3,z,g).rotation.x=Math.PI/2}
+ at(part(BX(.68,.07,1.14),DK,{ol:.008}),1.08,.62,0,g);at(part(BX(1.1,.07,1.18),DK,{ol:.008}),-.77,.62,0,g);
+ return g}
 function mkHeli(){const g=new THREE.Group();const b=part(SP(.6,24,16),0x2f9e5b,{ol:.02});b.scale.set(1.5,1,1);g.add(b);at(new THREE.Mesh(SP(.42,16,12),basic(0xbfe6ff)),.55,.1,0,g).scale.set(.6,.8,.95);
  const tail=part(capsule(.12,1.3),0x2f9e5b,{ol:.014});tail.rotation.z=Math.PI/2;at(tail,-1.4,.15,0,g);const tr=part(BX(.05,.5,.08),0x333333,{ol:.008});at(tr,-2.1,.35,0,g);
  const rot=new THREE.Group();at(rot,0,.75,0,g);for(let i=0;i<2;i++){const bl=part(BX(3,.03,.16),0x333333,{ol:.008});bl.rotation.y=i*Math.PI/2;rot.add(bl)}at(part(CY(.06,.06,.2,8),0x333333,{ol:.008}),0,.65,0,g);g.userData.rot=rot;
