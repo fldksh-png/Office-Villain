@@ -281,7 +281,14 @@ function ambience(dt){if(fan)fan.userData.bl.rotation.z+=dt*18;if(steamers.lengt
 let prev=performance.now(),hudT=0,clockT=0;
 const camCur=new V3(0,1.6,5),lookCur=new V3(0,1.42,0),camT=new V3(),lookT=new V3();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function camTarget(){const r=stage.getBoundingClientRect(),asp=r.width/Math.max(1,r.height);camT.copy(camBase);lookT.copy(look);
+let afB=null,afH=2;
+function autoFrame(r,asp){if(asp>=1.2||state==='setup'||state==='end'||state==='done'||state==='skill'||!B||stage.classList.contains('hidehud'))return;
+ if(afB!==B){afB=B;B.g.updateMatrixWorld(true);afH=B.headG.localToWorld(new V3(0,B.R0*1.2,0)).y-B.g.position.y}
+ const hud=$('#hud');const hb=hud.offsetTop+hud.offsetHeight;const T=Math.tan(20*Math.PI/180),H=r.height;
+ const a=(hb+34)/H,b=1-54/H;if(b-a<.4)return;
+ let z=afH/(2*T*(b-a));z=Math.min(camBase.z,Math.max(z,camBase.z*.82,1.05/(T*asp),4.2));const c=(b-.5)*2*z*T;
+ camT.z=z;camT.y=c+(camBase.y-look.y);lookT.y=c}
+function camTarget(){const r=stage.getBoundingClientRect(),asp=r.width/Math.max(1,r.height);camT.copy(camBase);lookT.copy(look);autoFrame(r,asp);
  if(state==='setup'&&$('#setup').classList.contains('on')){if(r.width>760){const pan=Math.min(.42,(482/r.width))*Math.tan(20*Math.PI/180)*camBase.z*asp;camT.x-=pan;lookT.x-=pan}
   else{camT.set(0,1.62,4.5);lookT.set(0,1.2,0)}}
  if(state==='end'||state==='done'){camT.z+=1.3;camT.y-=.05;lookT.y-=.3}if(skCam&&state==='skill'){const o=skCam();camT.add(o.p);lookT.add(o.l)}}
