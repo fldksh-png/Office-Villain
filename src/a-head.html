@@ -322,6 +322,8 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 .wb.pr[aria-pressed=true],.wb.ad[aria-pressed=true]{background:var(--y)}
 .wb .cd{position:absolute;inset:0;border-radius:11px;background:rgba(27,27,27,.55);color:#fff;display:none;place-items:center;font:400 22px var(--p)}
 .wb.cool .cd{display:grid}
+#tray.fit .wb{width:var(--wbw)}
+@media(max-width:600px){nav#tray{padding-left:6px;gap:7px}#tray .sep{font-size:12px;padding:0}}
 @media(max-width:760px){
  #setup{place-items:end stretch;background:linear-gradient(0deg,rgba(27,27,27,.4),rgba(27,27,27,0) 80%);padding:8px}
  #setup .card{width:100%;max-height:64%;border-radius:20px}
