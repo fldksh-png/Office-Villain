@@ -319,7 +319,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const x2=clamp(bx-w/2,Math.min(lx2,r.width-w-8),r.width-w-8),y2=Math.max(8,by-h2-8);tailTo(bub2,x2,y2,w,h2,bx,by+14,14);bub2.style.transform=`translate(${x2}px,${y2}px)`}
+ if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const x2=clamp(bx-w/2,Math.min(lx2,r.width-w-8),r.width-w-8),y2=Math.max(8,by-h2-8);tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}
 function upd(dt){
  for(let i=fx.length-1;i>=0;i--){let keep=false;try{keep=fx[i](dt)}catch(e){console.error(e)}if(!keep)fx.splice(i,1)}
