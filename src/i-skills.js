@@ -412,11 +412,11 @@ const SKF={
    if(a<8.3)return true;[disk,ring,devil,...hands].forEach(m=>S.remove(m));if(horns){B.head.remove(horns);horns=null}B.g.position.y=0;tint(0,0);return false});
   skCam=()=>{const f=(dv>=0&&cl<0)?1:0,k=clamp((1.3-C.aspect)/.8,0,1)*.5+.5;return {p:new V3(-.45*f*k,-.2*f*k,-.9*f*k),l:new V3(-.45*f*k,-.35*f*k,0)}};
   skPose=()=>{if(flail){for(let i=0;i<2;i++){const s=i?1:-1;setArm(B,i,-2.6+Math.sin(t*15+i*2.2)*.45,s*(.35+Math.sin(t*11+i)*.2),-.5+Math.sin(t*13+i)*.35)}B.legG.forEach((g,i)=>{g.rotation.x=Math.sin(t*18+i*Math.PI)*.5});B.g.rotation.y=Math.sin(t*9)*.25}};
-  const say=(txt,p,life,cls)=>{const e=skDom(txt,'skhell'+(cls?' '+cls:''),life);skAt(e,p,-6);return e};
+  const say=(txt,p,life,cls,tg)=>{const e=skDom(txt,'skhell'+(cls?' '+cls:'')+(tg?' tlb':''),life);skAt(e,p,-6);if(tg)tailAt(e,tg);return e};
   return [[[0,()=>{sfx('thunder');shake=.5;toast('지옥 출장 명령이 떨어졌습니다',true)}],[.35,()=>{sfx('rumble');shake=.4;eyesInDark(4,2600).forEach((e,i)=>{e.classList.add('red');const r=stage.getBoundingClientRect();e.style.left=((i%2?rnd(.74,.86):rnd(.04,.16))*r.width)+'px';e.style.top=(rnd(.45,.7)*r.height)+'px'})}],
    [.75,()=>{fv='scared';B.expr.mode='scared';faceDirty=true;shout(L_('뭐, 뭐야 이 손들은?!','이, 이 손들은 뭐예요?!'),1.1);sfx('hell')}],
-   [1.05,()=>{flail=1;sinkV=-.25;skHit(d*.15,'덥석!',0,1);say('그렇게 살면 벌받아~',new V3(-.75,1.3,.4),1300)}],
-   [1.75,()=>{sinkV=-.6;skHit(d*.15,'질질~',0,1);say('반성 안 하지? 같이 가자…',new V3(.75,1.15,.4),1300)}],
+   [1.05,()=>{flail=1;sinkV=-.25;skHit(d*.15,'덥석!',0,1);say('그렇게 살면 벌받아~',new V3(-.75,1.3,.4),1300,'',new V3(-.75,.55,.4))}],
+   [1.75,()=>{sinkV=-.6;skHit(d*.15,'질질~',0,1);say('반성 안 하지? 같이 가자…',new V3(.75,1.15,.4),1300,'',new V3(.75,.45,.4))}],
    [2.35,()=>{const c=cq();shout(c?c+'!!':L_('놔!! 나 결재 남았어!!','놔주세요!! 저 6시에 퇴근해야 돼요!!'),1)}],
    [2.75,()=>{sinkV=-3.6;skHit(d*.2,'쭈욱~!!',1,1);sfx('whoosh')}],
    [3.15,()=>{sfx('boom');shake=.7;flash(.5,'#ff3b30');burst(new V3(0,.1,.1),'fire',24,2.6,{g:-.8,l:1.1});const r=stage.getBoundingClientRect();pop('꿀꺽…',r.width*.5,r.height*.55,'pow w')}],
@@ -424,7 +424,7 @@ const SKF={
    [4.15,()=>{up=a;addHorns();sfx('whoosh');sfx('pop');flash(.5,'#ffb03a')}],
    [4.45,()=>{faceDecal(B.F,'soot',256,256);torsoDecal('soot',{});fv='x';flinch=2;faceDirty=true;burst(headPt(),'smoke',14,1,{g:-1.2,l:1.2,grow:2})}],
    [4.6,()=>{flail=0;skHit(d*.2,'쓩~ 쿵!!',1,1);ringWave(new V3(0,.05,0),0xff3b30,12,.5)}],
-   [4.85,()=>{dv=a;sfx('boo')}],[5.2,()=>{say('<b class="who">😈 지옥 악마</b>'+L_('제발 도로 데려가세요…<br>지옥에 <em>주간보고</em>를 도입했어요…','제발 도로 데려가세요…<br>일 시키니까 <em>“제가요?”</em> 해요…'),new V3(-.62,1.25,.6),2600,'devil');shake=.15}],[6.4,()=>{npcSay(1,'(악마가 울어…)',1.4)}],
+   [4.85,()=>{dv=a;sfx('boo')}],[5.2,()=>{say('<b class="who">😈 지옥 악마</b>'+L_('제발 도로 데려가세요…<br>지옥에 <em>주간보고</em>를 도입했어요…','제발 도로 데려가세요…<br>일 시키니까 <em>“제가요?”</em> 해요…'),new V3(-.62,1.25,.6),2600,'devil',devil.getWorldPosition(new V3()).add(new V3(0,.25,0)));shake=.15}],[6.4,()=>{npcSay(1,'(악마가 울어…)',1.4)}],
    [7.35,()=>{cl=a;sfx('stamp');tint(0,0);skHit(d*.3,'지옥에서도 반려!!',1,1);toast('지옥에서도 반려됐습니다 😈',true)}],
    [7.75,()=>{fv='smug';flinch=1.6;B.expr.mode=null;faceDirty=true;shout(L_('…거기 분위기 좋던데?','…거기 칼퇴는 되던데요?'),1.4)}]],8.5]},
  elev(d){const u=mkElev();const Z=-1.05,EX=-.3;u.position.set(EX,-3.4,Z);S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,vz=0,vzT=0,vx=0,vxT=0,sinkA=-1,slump=0,cloud=null;

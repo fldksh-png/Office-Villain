@@ -71,11 +71,11 @@ function counterUpd(dt){const c=counter;if(!c)return;
 function rollWarn(fin){const all=isDn()?DN.ROLL:['업무 폭탄 투척','단톡방 알림 폭주','야근 밀어붙이기','주말 출근 전화','말버릇 폭격','회의 초대 폭탄','빨간펜 첨삭'],el=$('#warnT');let k=0;clearInterval(rollWarn.iv);
  rollWarn.iv=setInterval(()=>{k++;if(k>=12){clearInterval(rollWarn.iv);el.textContent=fin;el.classList.remove('roll');sfx('pop');buzz(30);return}el.textContent=all[k%all.length];el.classList.add('roll');sfx('tap')},85);el.textContent=all[0]}
 function qLife(){const c=counter;$('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives))}
-function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb';
+function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb tlb';
  const q=(c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.textContent=q;
  const [hx,hy]=scr(B.headG.localToWorld(new V3(0,-.1,.4)));el.style.left=hx+'px';el.style.top=hy+'px';const du=Math.max(1.05,1.7/c.cs);el.style.setProperty('--d',du+'s');
  $('#alerts').appendChild(el);c.cards.push(el);c.throwT=.25;sfx('whoosh');
- requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.left=rnd(r.width*.2,r.width*.8)+'px';el.style.top=rnd(r.height*.3,r.height*.72)+'px';el.classList.add('go')}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const fx=rnd(r.width*.2,r.width*.8),fy=rnd(r.height*.3,r.height*.72),w=el.offsetWidth,h=el.offsetHeight;tailTo(el,fx-w/2,fy-h/2,w,h,hx,hy,30);el.style.left=fx+'px';el.style.top=fy+'px';el.classList.add('go')}));
  const kill=e=>{if(e){e.preventDefault();e.stopPropagation()}if(el.classList.contains('gone'))return;clearTimeout(el._t);el.classList.add('gone');c.done++;sfx('pop');buzz(12);const rr=el.getBoundingClientRect();pop(pick(['팡!','안 들려요~','음소거!','패스!','삭제!']),rr.left-r.left+rr.width/2,rr.top-r.top,'pow');c.cards=c.cards.filter(x=>x!==el);setTimeout(()=>el.remove(),250)};
  el.addEventListener('pointerdown',kill);
  el._t=setTimeout(()=>{if(counter!==c||c.phase!=='play')return;el.classList.add('hit');c.lives--;sfx('miss');buzz(70);shake=.3;flash(.2,'#ff3b30');qLife();c.cards=c.cards.filter(x=>x!==el);setTimeout(()=>el.remove(),600);if(c.lives<=0)endCounter(false)},du*1000+80)}
