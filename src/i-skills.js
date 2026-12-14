@@ -88,16 +88,18 @@ let _stk;function stackTex(){if(_stk)return _stk;const c=cvs(256,256),x=c.getCon
 /* ---- helpers for the three crowd skills ---- */
 let skPose=null,skCam=null;
 function skDom(html,cls,life){const e=document.createElement('div');e.className='skdom '+cls;e.innerHTML=html;stage.appendChild(e);if(life)setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),450)},life);return e}
+function skPlace(el){if(C.aspect>=1)return;const r=stage.getBoundingClientRect(),[,hy]=scr(B.headG.localToWorld(new V3(0,B.R0*1.6,0))),hb=$('#hud').getBoundingClientRect().bottom-r.top,h=el.offsetHeight;
+ if(hy-h-10>=hb+4)el.style.top=(hy-h-10)+'px';else{el.style.top=(hb+8)+'px';if(r.width>=560){el.style.margin='0';el.style.left='3%';el.style.right='auto'}else{el.classList.add('sm');el.style.margin='0';el.style.left='auto';el.style.right='3%'}}}
 function torsoBox(){const bx=new THREE.Box3(),skip=new Set([...B.sh,B.headG]);B.g.updateMatrixWorld(true);
  const walk=o=>{if(skip.has(o))return;if(o.isMesh&&o.visible){o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}o.children.forEach(walk)};walk(B.body);return bx}
 function mob(i,s=1.3,lefty){const w=worker(i);if(lefty){w.userData.arm.position.x*=-1;w.children[w.children.length-1].position.x*=-1}const pv=new THREE.Group();pv.add(w);w.scale.setScalar(s);pv.userData={w,arm:w.userData.arm};return pv}
 function headband(pv,col,txt){const w=pv.userData.w;const b=part(new THREE.TorusGeometry(.215,.04,8,26),col,{ol:.008});b.rotation.x=Math.PI/2;b.position.set(0,1.42,0);b.scale.set(1,1.06,.9);w.add(b);
  const k=part(BX(.07,.12,.05),col,{ol:.006});k.position.set(0,1.4,-.22);w.add(k);for(const s of [-1,1]){const t=part(BX(.05,.16,.02),col,{ol:.004});t.position.set(s*.05,1.3,-.24);t.rotation.z=s*.5;w.add(t)}
  if(txt){const p=new THREE.Mesh(new THREE.PlaneGeometry(.2,.07),basic(0xffffff,{transparent:true,map:textTex([txt],128,44,null,'#ffffff','900 34px '+FONT)}));p.position.set(0,1.42,.24);w.add(p)}}
-function mkTamb(s=1){const g=new THREE.Group();const rim=part(new THREE.TorusGeometry(.22,.05,10,30),0xd9903f,{ol:.012});rim.scale.z=.7;g.add(rim);
- g.add(new THREE.Mesh(new THREE.CircleGeometry(.2,30),basic(0xfff1d6,{side:THREE.DoubleSide})));
- const st=new THREE.Mesh(new THREE.RingGeometry(.12,.15,30),basic(0xe8251a,{side:THREE.DoubleSide}));st.position.z=.002;g.add(st);
- for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.26;const j=part(CY(.05,.05,.022,14),0xffd23f,{ol:.006});j.rotation.x=Math.PI/2;j.position.set(Math.cos(a)*.24,Math.sin(a)*.24,.035);g.add(j)}
+function mkTamb(s=1,lite,ring){const g=new THREE.Group();const rim=part(new THREE.TorusGeometry(.22,.05,10,30),0xd9903f,{ol:.012});rim.scale.z=.7;g.add(rim);
+ if(!ring){g.add(new THREE.Mesh(new THREE.CircleGeometry(.2,30),basic(0xfff1d6,{side:THREE.DoubleSide})));
+ const st=new THREE.Mesh(new THREE.RingGeometry(.12,.15,30),basic(0xe8251a,{side:THREE.DoubleSide}));st.position.z=.002;g.add(st)}
+ const nj=lite?3:6;for(let i=0;i<nj;i++){const a=i/nj*Math.PI*2+.26;const j=part(CY(.05,.05,.022,14),0xffd23f,{ol:lite?0:.006});j.rotation.x=Math.PI/2;j.position.set(Math.cos(a)*.24,Math.sin(a)*.24,.035);g.add(j)}
  g.scale.setScalar(s);return g}
 let _mbt;function mballTex(){if(_mbt)return _mbt;const c=cvs(256,128),x=c.getContext('2d');for(let i=0;i<32;i++)for(let j=0;j<16;j++){const v=150+Math.random()*105|0;x.fillStyle=Math.random()<.12?pick(['#ff8fd0','#8fd8ff','#fff38f']):`rgb(${v},${v},${v+10})`;x.fillRect(i*8,j*8,7,7)}
  _mbt=new THREE.CanvasTexture(c);return _mbt}
@@ -221,17 +223,25 @@ const SKF={
    spots.forEach(s=>{const ang=s.ph+a*1.7,r=1.0+Math.sin(a*1.3+s.ph)*.35;const fx_=Math.cos(ang)*r,fz=Math.sin(ang)*r*.55-.2;s.m.position.set(fx_,.02,fz);s.m.material.opacity=.55*on;
     const from=new V3(BP[0],by-.05,-.9),to=new V3(fx_,0,fz),len=from.distanceTo(to);s.bm.scale.set(1,len,1);s.bm.position.copy(from).add(to).multiplyScalar(.5);s.bm.quaternion.setFromUnitVectors(new V3(0,-1,0),to.clone().sub(from).normalize());s.bm.material.opacity=.13*on});
    fans.forEach((pv,i)=>{const s=i?1:-1,arm=pv.userData.arm;const tx=s*.88;if(fanIn){pv.position.x=lerp(pv.position.x,fanIn>1?s*3:tx,Math.min(1,dt*(fanIn>1?3:6)));pv.rotation.y=fanIn>1?s*Math.PI/2:-s*.35;arm.rotation.z=-s*(2.7+Math.sin(a*22+i)*.35);arm.rotation.x=0;pv.position.y=Math.abs(Math.sin(a*11+i))*.06}});
-   if(a<4.3)return true;S.remove(grp);fans.forEach(f=>S.remove(f));mic.parent&&mic.parent.remove(mic);return false});
+   if(a<4.4)return true;S.remove(grp);fans.forEach(f=>S.remove(f));mic.parent&&mic.parent.remove(mic);return false});
   skPose=()=>{if(!sing)return;setArm(B,1,-1.55,.55,-1.9);setArm(B,0,-.3,-.35,-.5);mic.visible=true;mic.rotation.set(-.2+Math.PI*.5,0,0)};
-  const rain=n=>{for(let i=0;i<n;i++){const m=mkTamb(rnd(.8,1));const x0=rnd(-.5,.5),z0=rnd(-.1,.35);m.position.set(x0,top+3+i*.35,z0);m.rotation.set(rnd(-.4,.4),rnd(-.6,.6),rnd(6));S.add(m);let v=0,hit=0;
-   addFx(m,dt=>{if(hit)return false;v-=14*dt;m.position.y+=v*dt;m.rotation.z+=dt*9;if(m.position.y<=top+.12){hit=1;sfx('tamb');burst(m.position,'star',3,1.4);toDebris(m,new V3((x0<0?-1:1)*rnd(1.8,3.2),rnd(2.6,4),rnd(.6,1.6)),.03,{life:1.5});return false}return true})}};
-  return [[[0,()=>{sfx('tamb');toast('🎵 회식 2차, 노래방 예약 완료',true)}],[.35,()=>{shout('어…? 나 노래 못하는데…',1.3);B.expr.mode='scared';faceDirty=true}],
-   [.9,()=>rain(6)],[1.25,()=>{skHit(d*.3,'찰랑!')}],
-   [1.6,()=>{fanIn=1;npcSay(0,'부장님 한 곡 뽑아주세요~!',1.6)}],[1.7,()=>rain(4)],
-   [2.1,()=>{sing=1;B.expr.mode=null;fv='cry';faceDirty=true;sfx('tamb');skHit(d*.3,'짝짝짝!',0,1);shout('♪ 18번이… 없어…',1.4)}],[2.4,()=>sfx('tamb')],[2.7,()=>sfx('tamb')],
-   [2.9,()=>{sfx('drum');skDom('<small>노래 점수</small><b class="sc">00</b>','skscore',1700);let n=0;const el=document.querySelector('.skscore .sc');const iv=setInterval(()=>{n++;if(el)el.textContent=String(Math.floor(Math.random()*99)).padStart(2,'0');if(n>8){clearInterval(iv);if(el){el.textContent='100';el.parentNode.classList.add('hit')}}},60)}],
-   [3.5,()=>{fanfare();burst(new V3(0,3.2,0),'conf',46,3,{l:1.6});skHit(d*.4,'가수왕!!',1);sing=0;fanIn=2;npcs.forEach(n=>n.cheer=3)}],
-   [3.8,()=>{setDark(0);skPose=null}]],4.3]},
+  const pile=[],head=[],NP=opt.low?18:33;let np=0,nh=0,neck=null;
+  const slot=k=>{const L=Math.floor(k/7),q=k%7,ang=-Math.PI*.95+q/6*Math.PI*.9+(L%2)*.2,r=.55-L*.05;return {p:new V3(Math.cos(ang)*r*1.05,.1+L*.17,-Math.sin(ang)*r*.75+.06),rx:-.35+rnd(-.35,.35),rz:rnd(-.8,.8)}};
+  const rain=n=>{for(let i=0;i<n;i++){const toHead=nh<3&&i%4===0,k=toHead?-1:np++;if(!toHead&&k>=NP){continue}if(toHead)nh++;
+   const m=mkTamb(toHead?.9:rnd(.85,1),!toHead);const sl=toHead?null:slot(k);const x0=toHead?rnd(-.08,.08):sl.p.x,z0=toHead?.02:sl.p.z;m.position.set(x0,top+2.6+i*.28,z0);m.rotation.set(rnd(-.4,.4),rnd(-.6,.6),rnd(6));S.add(m);let v=0,done=0;
+   addFx(m,dt=>{if(done)return false;v-=14*dt;m.position.y+=v*dt;m.rotation.z+=dt*9;
+    if(toHead&&m.position.y<=top+.02+head.length*.05){done=1;sfx('tamb');burst(m.position,'star',3,1.2);B.headG.attach(m);m.position.set(rnd(-.03,.03),B.R0*.98+head.length*.055,rnd(-.03,.03));m.rotation.set(-Math.PI/2+rnd(-.25,.25),0,rnd(6));head.push(m);return false}
+    if(!toHead&&m.position.y<=sl.p.y){done=1;m.position.copy(sl.p);m.rotation.set(sl.rx,rnd(-.5,.5),sl.rz);pile.push(m);if(Math.random()<.4)sfx('tamb');return false}return true})}};
+  const clearT=()=>{B.expr.mode=null;faceDirty=true;pile.concat(head).forEach(m=>toDebris(m,new V3(rnd(-3,3),rnd(2.5,4.5),rnd(.5,2)),.03,{life:1.4}));if(neck){toDebris(neck,new V3(0,3,1),.03,{life:1.2});neck=null}};
+  const L_=(u,dn)=>isDn()?dn:u;
+  return [[[0,()=>{sfx('tamb');toast('🎵 회식 2차, 노래방 예약 완료',true)}],[.35,()=>{shout(L_('어…? 나 노래 못하는데…','어…? 저 노래 못하는데요…'),1.3);B.expr.mode='scared';faceDirty=true}],
+   [.8,()=>rain(10)],[1.25,()=>{skHit(d*.25,'찰랑!',0,1)}],
+   [1.55,()=>{fanIn=1;npcSay(0,B.rk.n+'님 한 곡 뽑아주세요~!',1.6)}],[1.6,()=>rain(11)],
+   [2.05,()=>{sing=1;fv='cry';faceDirty=true;sfx('tamb');skHit(d*.25,'와르르!',0,1);shout(L_('♪ 18번이… 없어…','♪ 18번이… 없는데요…'),1.4)}],[2.3,()=>rain(13)],
+   [2.55,()=>{neck=mkTamb(1.45,1,1);B.body.attach(neck);neck.position.set(0,.86,.03);neck.rotation.set(-Math.PI/2+.25,0,0);sfx('tamb');burst(headPt(),'star',6,1.2)}],
+   [2.9,()=>{sfx('drum');skPlace(skDom('<small>노래 점수</small><b class="sc">00</b>','skscore',1900));let n=0;const el=document.querySelector('.skscore .sc');const iv=setInterval(()=>{n++;if(el)el.textContent=String(Math.floor(rnd(10,99)));if(n>8){clearInterval(iv);if(el){el.textContent='0';el.parentNode.classList.add('fail');el.parentNode.querySelector('small').textContent='음치 판정'}}},60)}],
+   [3.5,()=>{sfx('boo');skHit(d*.5,'0점…',1,1);sing=0;fv='cry';flinch=1.6;B.expr.mode='scared';faceDirty=true;shout(L_('나… 노래방 다신 안 올래…','저… 집에 가도 될까요…'),1.8);npcSay(1,'한 곡 더! 한 곡 더!',1.6);npcs.forEach(n=>n.cheer=3)}],
+   [3.9,()=>{fanIn=2;setDark(0);skPose=null}],[4.15,clearT]],4.4]},
  subway(d){const u=mkSubway();const Z=-.72;u.position.set(0,-3.3,Z);S.add(u);const L=u.userData.leaves;let a=0,doorK=0,doorT=0,sinkA=-1;
   bgS(1,1,1);const tb=torsoBox(),hw=Math.max(.24,(tb.max.x-tb.min.x)/2);let sq=1,sqT=1,vz=0,vzT=0,flail=0;
   const gap=k=>L.forEach((l,i)=>{const s=i?1:-1;l.position.x=s*k});
@@ -248,20 +258,20 @@ const SKF={
   skPose=()=>{if(flail){for(let i=0;i<2;i++){const s=i?1:-1;setArm(B,i,-2.7+Math.sin(t*16+i*2)*.35,s*.15,-.4+Math.sin(t*13+i)*.3)}B.g.rotation.y=0}};
   return [[[0,()=>{sfx('ding');toast('띵동~ 이번 역은 칼퇴역입니다',true)}],[.5,()=>{sfx('door')}],[.7,()=>{doorT=1.05;sfx('door')}],
    [.95,()=>{pst=1;shout('어? 여기 왜 지하철이…?',1.2);B.expr.mode='scared';faceDirty=true}],[1.3,()=>{npcSay(1,'밀지 마세요~!',1.4)}],
-   [1.6,()=>{pst=2;vzT=Z-.06;sqT=.78;skHit(d*.3,'꾸욱!',0,1);shout('나… 나 여기서 안 타!!',1.3)}],
+   [1.6,()=>{pst=2;vzT=Z-.06;sqT=.78;skHit(d*.3,'꾸욱!',0,1);shout((isDn()?'저… 저 여기서 안 타요!!':'나… 나 여기서 안 타!!'),1.3)}],
    [2.15,()=>{toast('출입문 닫습니다~',true);sfx('ding')}],
-   [2.45,()=>{doorT=hw*.6+.02;sqT=.6;flail=1;pst=3;sfx('door');shake=.4;fv='cry';faceDirty=true;skHit(d*.35,'끼었다!!',0,1);shout('살려줘!! 나 내려야 돼!!',1.6)}],
+   [2.45,()=>{doorT=hw*.6+.02;sqT=.6;flail=1;pst=3;sfx('door');shake=.4;fv='cry';faceDirty=true;skHit(d*.35,'끼었다!!',0,1);shout((isDn()?'살려주세요!! 저 내려야 돼요!!':'살려줘!! 나 내려야 돼!!'),1.6)}],
    [2.95,()=>{doorT=hw+.25;sqT=.85}],[3.25,()=>{doorT=hw*.6+.02;sqT=.6;sfx('door');shake=.6;skHit(d*.35,'또 끼임!!',1,1)}],
    [3.75,()=>{doorT=1.05;sqT=1;flail=0;vzT=0;hopV=3.2;sfx('pop');B.expr.mode=null;faceDirty=true;npcSay(0,'다음 열차 이용해주세요~',1.6)}],
    [4.05,()=>{doorT=0;sinkA=0;sfx('door');skPose=null}]],4.6]},
  tug(d){const N=7,X0=1.15,SPC=.36;let a=0,pull=0,pullT=0,lean=0,leanT=0,fall=0,cheer=0,fly=-1,vx=0;
-  skCam=()=>{const asp=C.aspect,k=clamp((1.3-asp)/.8,0,1),dz=.9+2.3*k,hw=Math.tan(20*Math.PI/180)*(camBase.z+dz)*asp,cx=clamp(hw-.95,0,1.3);return {p:new V3(cx,.2*k,dz),l:new V3(cx,-.1*k,0)}};
+  skCam=()=>{const asp=C.aspect,k=clamp((1.3-asp)/.8,0,1),dz=.9+2.3*k,hw=Math.tan(20*Math.PI/180)*(camBase.z+dz)*asp,cx=clamp(hw-1.4,0,1.3);return {p:new V3(cx,.2*k,dz),l:new V3(cx,-.1*k,0)}};
   const team=Array.from({length:N},(_,i)=>{const pv=mob(i,1.22);headband(pv,0x2f6fd6,i===0?'청팀':null);pv.position.set(X0+i*SPC+4,0,.08+(i%2)*.06);pv.rotation.y=-Math.PI/2;S.add(pv);return pv});
   const tbx=torsoBox();const rx=(tbx.max.x-tbx.min.x)/2+.03,rz=(tbx.max.z-tbx.min.z)/2+.03;const wy=B.body.worldToLocal(new V3(0,tbx.min.y+(tbx.max.y-tbx.min.y)*.3,0)).y;
   const loop=part(new THREE.TorusGeometry(1,.035,8,30),0xd8b46a,{ol:.008});loop.rotation.x=Math.PI/2;loop.scale.set(rx,rz,1);loop.position.y=wy;loop.visible=false;B.body.add(loop);
   const knot=part(SP(.07,10,8),0xd8b46a,{ol:.008});knot.position.set(rx,wy,0);knot.visible=false;B.body.add(knot);
   const rope=part(CY(.035,.035,1,8),0xd8b46a,{ol:.008});rope.visible=false;S.add(rope);
-  const ban=skDom('<b>🏆 제1회 사내 체육대회 🏆</b><i></i>','skban',4700);
+  const ban=skDom('<b>🏆 제1회 사내 체육대회 🏆</b><i></i>','skban',4700);if(C.aspect<1){const r=stage.getBoundingClientRect();ban.style.top=($('#hud').getBoundingClientRect().bottom-r.top+8)+'px'}
   const tmp=new V3();
   addFx(rope,dt=>{a+=dt;pull=lerp(pull,pullT,Math.min(1,dt*9));lean=lerp(lean,leanT,Math.min(1,dt*9));
    if(fly<0)B.g.position.x=pull;
@@ -276,14 +286,14 @@ const SKF={
    if(a>1.1){B.body.rotation.z=.28+Math.sin(t*20)*.03;for(let i=0;i<2;i++){B.legG[i].rotation.z=(i?1:-1)*.12;B.legG[i].rotation.x=Math.sin(t*16+i*Math.PI)*.35}setArm(B,0,-.6,-.9,-.5);setArm(B,1,-.9,.25,-1.2);B.g.rotation.y=0}};
   const yo=(n,big)=>{pullT+=n;leanT=1;sfx('whistle2');setTimeout(()=>{leanT=.55},180);const [x,y]=scr(new V3(X0+2*SPC+pull,2.3,.1));pop(big?'영차!!':'영차!',x,y,'pow w')};
   return [[[0,()=>{sfx('whistle');toast('삑—! 사내 체육대회 줄다리기 시작!',true)}],
-   [.55,()=>{loop.visible=knot.visible=rope.visible=true;sfx('tape');shout('이… 이게 뭐야?! 풀어!',1.4);B.expr.mode='scared';faceDirty=true}],
+   [.55,()=>{loop.visible=knot.visible=rope.visible=true;sfx('tape');shout((isDn()?'이… 이게 뭐예요?! 풀어주세요!':'이… 이게 뭐야?! 풀어!'),1.4);B.expr.mode='scared';faceDirty=true}],
    [1.0,()=>{leanT=.55;npcSay(2,'하나 둘! 하나 둘!',1.3)}],
-   [1.35,()=>{yo(.22);skHit(d*.18,'질질~',0,1)}],[1.8,()=>{shout('안 끌려가!! 버틴다!!',1.4)}],
+   [1.35,()=>{yo(.22);skHit(d*.18,'질질~',0,1)}],[1.8,()=>{shout((isDn()?'안 끌려가요!! 버틸 거예요!!':'안 끌려가!! 버틴다!!'),1.4)}],
    [2.3,()=>{yo(.18)}],[2.6,()=>{yo(.18);skHit(d*.2,'질질질~',0,1)}],[2.9,()=>{yo(.2,1);skHit(d*.2,'끌려간다!',0,1)}],
    [3.15,()=>{leanT=.35;toast('하나, 둘, 셋에 다 같이!',true)}],
    [3.7,()=>{leanT=1.6;fall=1;rope.visible=false;loop.visible=knot.visible=false;fly=0;sfx('whoosh');skHit(d*.42,'날아간다~!!',1,1);shake=.7;flash(.5)}],
    [4.45,()=>{cheer=1;toast('청팀 승리!! 🏆',true);fanfare();npcs.forEach(n=>n.cheer=3);burst(new V3(X0+1,2.4,.2),'conf',40,3,{l:1.6})}],
-   [4.95,()=>{sfx('stamp');shake=.5;ringWave(new V3(0,.05,0),0x2f6fd6,10,.5);burst(headPt(),'star',12,2);fv='x';flinch=.8;faceDirty=true;shout('다들… 왜 이렇게 진심이야…',1.8)}]],5.4]},
+   [4.95,()=>{sfx('stamp');shake=.5;ringWave(new V3(0,.05,0),0x2f6fd6,10,.5);burst(headPt(),'star',12,2);fv='x';flinch=.8;faceDirty=true;shout((isDn()?'다들… 왜 이렇게 진심이세요…':'다들… 왜 이렇게 진심이야…'),1.8)}]],5.4]},
  mom(d){usedMom=true;const m=actor('mom');const from=new V3(-4.5,0,.1),to=new V3(-1.12,0,.32);let sw=-1,st=0,here=false;
   walkIn(m,from,to,.6,()=>{m.g.rotation.y=Math.PI/2;here=true;m.hd[0].scale.setScalar(1.6)});
   addFx(null,dt=>{if(!here)return true;st+=dt;let x,el;

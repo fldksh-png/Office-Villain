@@ -62,6 +62,7 @@ const SFX={
  ding(){tone('sine',1175,1175,.45,.16);tone('sine',880,880,.7,.16,.32)},
  door(){nz('lowpass',700,.6,.35,.45,0,0,undefined,250);thud(85,.7,.33)},
  whistle(){for(let i=0;i<10;i++)tone('square',2700+(i%2)*90,2650,.06,.06,i*.06);tone('square',2700,2600,.3,.06,.6)},
+ boo(){tone('sawtooth',196,180,.35,.12);tone('sawtooth',147,120,.6,.13,.35);tone('square',98,80,.6,.06,.35)},
  whistle2(){tone('square',2600,2500,.09,.05)},
  stamp(){tone('sine',110,40,.3,.9);nz('lowpass',500,.6,.25,1);clk(700,.3,.02);tone('square',70,40,.2,.18)},
  copier(){tone('sawtooth',140,160,.18,.06);nz('bandpass',2800,1.2,.16,.35);for(let i=0;i<3;i++)nz('bandpass',3600,.6,.05,.25,i*.05)},
