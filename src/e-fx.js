@@ -107,6 +107,9 @@ const SFX={
  robot(){for(let i=0;i<6;i++)tone('square',rnd(300,900),rnd(300,900),.07,.06,i*.08)},
  rain(){nz('highpass',2500,.4,2.5,.12)},
  tick(){clk(2400,.1)},
+ beep(){tone('square',520,520,.55,.13);tone('square',523,523,.55,.06)},
+ rumble(){nz('lowpass',180,.5,1.2,1.1);tone('sawtooth',55,40,1.1,.16)},
+ hell(){tone('sawtooth',220,90,.9,.1);tone('sawtooth',233,95,.9,.08,.05);nz('lowpass',400,.4,.8,.5)},
  zap(){tone('sawtooth',1200,200,.2,.12);nz('highpass',3000,.6,.2,.4)}
 };
 function sfx(id){if(!AC||opt.mute)return;try{const f=SFX[id];if(f)f()}catch(e){}}

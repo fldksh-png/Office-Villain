@@ -198,6 +198,10 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 .skban b{display:block;background:#e8251a;color:#fff;font:400 clamp(20px,4.6vw,34px)/1 var(--d);padding:9px 20px;border:4px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink)}
 .skban i{display:block;height:18px;margin:-2px 8px 0;background:linear-gradient(135deg,#2f6fd6 25%,transparent 25%) -8px 0/24px 18px,linear-gradient(225deg,#ffd23f 25%,transparent 25%) -8px 0/24px 18px}
 .pow.note{font-size:clamp(26px,4vw,40px);color:#ff8fd0;-webkit-text-stroke:2px var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.skeyes.red i{background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+.skhell{position:absolute;z-index:30;pointer-events:none;background:#2a0a12;color:#ffd9d9;border:3px solid #ff3b30;border-radius:14px;padding:5px 12px;font:800 15px/1.3 var(--f);white-space:nowrap;box-shadow:0 0 14px rgba(255,59,48,.6);animation:skin .25s ease-out both}
+.skhell.sm{font-size:13px;background:rgba(20,4,8,.85);border-color:#a0202a}
+.skhell.devil{background:#fff;color:#1b1b1b;border-color:#d8262e;white-space:normal;max-width:min(230px,62vw);text-align:center;font-size:14px}
 .skeyes{position:absolute;z-index:9;display:flex;gap:10px;pointer-events:none;animation:blink 1.1s infinite}.skeyes i{width:16px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;position:relative}.skeyes i::after{content:'';position:absolute;left:5px;top:8px;width:7px;height:9px;border-radius:50%;background:#111}
 @keyframes blink{0%,42%,52%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
 .skdom.out{animation:skout .45s ease-in forwards}@keyframes skin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}@keyframes skout{to{opacity:0;transform:scale(1.1)}}
