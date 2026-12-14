@@ -72,7 +72,7 @@ function rollWarn(fin){const all=isDn()?DN.ROLL:['업무 폭탄 투척','단톡�
  rollWarn.iv=setInterval(()=>{k++;if(k>=12){clearInterval(rollWarn.iv);el.textContent=fin;el.classList.remove('roll');sfx('pop');buzz(30);return}el.textContent=all[k%all.length];el.classList.add('roll');sfx('tap')},85);el.textContent=all[0]}
 function qLife(){const c=counter;$('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives))}
 function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb tlb';
- const q=(c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.textContent=q;
+ const q=(c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.innerHTML='<i class="qe">💢</i>'+esc(q);
  const [hx,hy]=scr(B.headG.localToWorld(new V3(0,-.1,.4)));el.style.left=hx+'px';el.style.top=hy+'px';const du=Math.max(1.05,1.7/c.cs);el.style.setProperty('--d',du+'s');
  $('#alerts').appendChild(el);c.cards.push(el);c.throwT=.25;sfx('whoosh');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const fx=rnd(r.width*.2,r.width*.8),fy=rnd(r.height*.3,r.height*.72),w=el.offsetWidth,h=el.offsetHeight;tailTo(el,fx-w/2,fy-h/2,w,h,hx,hy,30);el.style.left=fx+'px';el.style.top=fy+'px';el.classList.add('go')}));

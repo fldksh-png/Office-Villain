@@ -186,8 +186,8 @@ function npcQuip(big){if(counter||t<quipT||!big||Math.random()>.8||!npcs.length)
  const c=npcs.map(n=>{const[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.3,0)));return {n,x,y}}).filter(o=>!(bub2.classList.contains('on')&&bub2P===o.n)&&o.x>68&&o.x<r.width-40&&o.y>hb+24&&o.y<r.height*.8&&Math.hypot(o.x-hx,o.y-hy)>rp+40&&!(o.x>hx-rp&&o.x<hx+rp));
  if(!c.length)return;const o=pick(c);let q=pick(QUIPS);if(q===quipLast)q=pick(QUIPS);quipLast=q;
  const e=document.createElement('div');e.className='nq';e.textContent=q;e.style.left=o.x+'px';e.style.top=o.y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),850)}
-function tailTo(el,bx,by,w,h,tx,ty,m=32){const g={b:ty-(by+h),t:by-ty,l:bx-tx,r:tx-(bx+w)};let sd='n',mx=2;for(const k in g)if(g[k]>mx){mx=g[k];sd=k}
- const v=sd==='b'||sd==='t',L=v?w:h,mm=Math.min(v?m:24,L/2),o=clamp((v?tx-bx:ty-by),mm,L-mm);if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px')}
+function tailTo(el,bx,by,w,h,tx,ty,m=26){const sd=ty>by+h*.5?'b':'t',o=clamp(tx-bx,Math.min(m,w/2),Math.max(w-m,w/2)),dx=tx-(bx+o),dy=Math.max(10,sd==='b'?ty-(by+h):by-ty),k=clamp(dx/dy,-1.1,1.1);
+ if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px');el.style.setProperty('--tx',`calc(50% + ${(k*.55).toFixed(2)} * var(--ts,24px))`)}
 function tailAt(el,p){const[x,y]=scr(p);tailTo(el,el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight,x,y)}
 function npcSay(i,s,d=1.6){const n=npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
 function scr(v){const p=v.clone().project(C),r=stage.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height]}
