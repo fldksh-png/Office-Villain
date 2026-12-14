@@ -83,7 +83,7 @@ const EF={
    if(up===1){B.g.position.y=Math.min(1.3,B.g.position.y+dt*.9);B.g.rotation.y+=dt*4;if(Math.random()<.5)burst(B.g.position.clone().add(new V3(rnd(-.5,.5),rnd(.5,2),0)),'star',1,.8)}
    return a<3.4});
   const sw=()=>{const el=document.createElement('div');el.className='stwin';
-   el.innerHTML=`<small>[ 시스템 ]</small><b>이세계 전생 완료</b><p>직급 : ${esc(B.rk.n)} → <em>신입사원</em></p><p>레벨 : 1 · 연봉 : 초기화</p><p>특성 : 겸손 +100</p>`;stage.appendChild(el);setTimeout(()=>el.classList.add('out'),2100);setTimeout(()=>el.remove(),2600)};
+   el.innerHTML=`<small>[ 시스템 ]</small><b>신입사원 환생 완료</b><p>직급 : ${esc(B.rk.n)} → <em>신입사원</em></p><p>레벨 : 1 · 연봉 : 초기화</p><p>특성 : 겸손 +100</p>`;stage.appendChild(el);setTimeout(()=>el.classList.add('out'),2100);setTimeout(()=>el.remove(),2600)};
   return [[[.2,()=>{shout('어…? 몸이 가벼워…',1.4);sfx('bell')}],[.6,()=>{up=1;npcs.forEach(n=>n.gasp=2);npcSay(1,`${B.rk.n}님 떠오른다…?!`,1.4)}],
    [1.5,()=>{for(let i=0;i<3;i++)ringWave(new V3(0,.4+i*.6,0),0xffffff,8,.8);sfx('bell');shout('빛이… 보여…',1)}],
    [2.2,()=>{flash(1);sfx('boom');B.g.visible=false;B.g.position.y=y0;up=0;ro=eActor('rookie');S.add(ro.g);face(ro,{mode:'happy'});jingle('dream');
