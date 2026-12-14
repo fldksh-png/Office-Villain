@@ -259,6 +259,7 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 .ghost.y{background:var(--y)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .row button{flex:1 1 150px}
+#ad .row{flex-wrap:nowrap}#ad #adgo{flex:1.8 1 0;white-space:nowrap;padding-left:6px;padding-right:6px;font-size:min(18px,4.6vw)}#ad #adx{flex:1 1 0}
 /* setup as side panel so the villain stays visible */
 #setup{place-items:stretch start;background:linear-gradient(90deg,rgba(27,27,27,.35),rgba(27,27,27,0) 70%);padding:12px}
 #setup .card{width:min(470px,100%);display:flex;flex-direction:column;padding:0;overflow:hidden}
@@ -463,13 +464,13 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 </div>
 </section>
 
-<section class="ov" id="ad" aria-label="무기 해금">
+<section class="ov" id="ad" aria-label="무기 획득">
 <div class="card">
-<h2 id="adh">무기 해금</h2>
+<h2 id="adh">무기 획득</h2>
 <p id="adp">광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.</p>
 <div class="abar"><i id="adb"></i></div>
 <p class="note" id="adt">광고 재생 대기 중</p>
-<div class="row"><button class="ghost y" id="adgo">광고 보고 해금</button><button class="ghost" id="adx">닫기</button></div>
+<div class="row"><button class="ghost y" id="adgo">광고 보고 획득하기</button><button class="ghost" id="adx">닫기</button></div>
 </div>
 </section>
 

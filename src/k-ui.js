@@ -79,7 +79,7 @@ function updCool(){}
 
 /* ================= ad gate (demo) ================= */
 let adTimer=0,adW=null,adCb=null;
-function openAd(w,cb){adW=w;adCb=cb||null;$('#adh').textContent=cb?w.n+' 미리보기':w.n+' 해금';$('#adp').textContent=cb?'광고 한 편을 보면 오늘 자정까지 이 도파민 기술을 몇 번이든 미리볼 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.':'광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.';$('#adgo').textContent=cb?'광고 보고 미리보기':'광고 보고 해금';$('#ad').classList.add('on');$('#adb').style.width='0';$('#adt').textContent='광고 재생 대기 중';$('#adgo').disabled=false;endCharge(true)}
+function openAd(w,cb){adW=w;adCb=cb||null;$('#adh').textContent=cb?w.n+' 미리보기':w.n+' 획득';$('#adp').textContent=cb?'광고 한 편을 보면 오늘 자정까지 이 도파민 기술을 몇 번이든 미리볼 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.':'광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.';$('#adgo').textContent=cb?'광고 보고 미리보기':'광고 보고 획득하기';$('#ad').classList.add('on');$('#adb').style.width='0';$('#adt').textContent='광고 재생 대기 중';$('#adgo').disabled=false;endCharge(true)}
 $('#adgo').onclick=()=>{$('#adgo').disabled=true;let s=0;clearInterval(adTimer);adTimer=setInterval(()=>{s+=.1;$('#adb').style.width=Math.min(100,s/3*100)+'%';$('#adt').textContent=`광고 재생 중… ${Math.max(0,Math.ceil(3-s))}초`;
  if(s>=3&&adCb){clearInterval(adTimer);if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(adW.id))adU.ids.push(adW.id);LS.set('vp-ad',adU);$('#ad').classList.remove('on');const f=adCb;adCb=null;f();return}
  if(s>=3){clearInterval(adTimer);if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(adW.id))adU.ids.push(adW.id);LS.set('vp-ad',adU);wi=W.indexOf(adW);renderTray();$('#ad').classList.remove('on');toast(adW.n+' 오늘 자정까지 무제한!');sfx('up')}},100)};
