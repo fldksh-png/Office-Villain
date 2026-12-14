@@ -115,7 +115,7 @@ function doHit(w,tg,lvl=0){
  if(sameN===ADP||(!fever&&sameN>ADP&&(sameN-ADP)%18===0)){toast(`빌런이 ${w.n}에 적응했다! 다른 무기로 바꿔봐`,true);say(pick(['이제 하나도 안 아파~','그거 또 해? 지겹다~','적응 완료~']),1.6)}
  const weak=isWeak(w),crit=!big&&Math.random()<.07,stun=stunT>0;
  const mult=(big?[0,2,3.5,6][lvl]:1)*(crit?2.5:1)*(fever?FEVX:1)*(weak?2:1)*(stun?2:1)*(awake?1.5:1)*(1+Math.min(combo,tired<1?25:80)*.008)*tired*(w.id!==lastW&&combo>2?1.25:1);
- const dmg=w.d*mult;finisher=w.id;faceDirty=true;if(lvl>=2)snapCand(lvl===3?3:2);
+ const dmg=w.d*mult;finisher=w.id;faceDirty=true;if(lvl>=2)snapCand(lvl===3?3:2);midCand();
  zoneDmg(z,dmg);if(weak)weakHits++;
  addDop(.8+(weak?1.6:0)+(big?6:0)+(w.id!==lastW&&combo>2?1.5:0)+(stun?.8:0));lastW=w.id;
  const side=w.id==='slap'?slapSide:clamp(pt.x*2,-1,1);
