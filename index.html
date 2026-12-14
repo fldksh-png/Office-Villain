@@ -1907,7 +1907,7 @@ function zoneDmg(z,d){zd[z]=(zd[z]||0)+d;const l=zLvl(zd[z],z);if(l<=(zl[z]||0))
  const red=new THREE.Color(0xff4a4a),pur=new THREE.Color(0x9a5ad1);
  if(z.startsWith('arm')){const i=z==='armL'?0:1;B.handM[i].material.color.setHex(SKIN).lerp(l>=2?pur:red,l>=3?.12:l*.22)}
  if(z.startsWith('leg')){const i=z==='legL'?0:1;B.legM[i].material.color.copy(B.legM[i].userData.base).lerp(red,l>=3?0:l*.22)}
- if(z==='butt')B.pelvis.material.color.lerp(red,.22)}
+ if(z==='butt')B.pelvis.material.color.lerp(red,B.fem?.08:.22)}
 
 /* ================= HUD ================= */
 let ghostT=0;
@@ -2048,7 +2048,7 @@ function pose(dt){if(!B)return;
  const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),s=sp;
  const sw=z=>Math.min(1,(zd[z]||0)/(LIMB(z)?175:ZTH[3]));
  for(let i=0;i<2;i++){const a=(zl[i?'armR':'armL']||0)>=3?0:sw(i?'armR':'armL'),l=(zl[i?'legR':'legL']||0)>=3?0:sw(i?'legR':'legL');B.armM[i*2].scale.set(1+a*.6,1,1+a*.6);B.armM[i*2+1].scale.set(1+a*.6,1,1+a*.6);B.handM[i].scale.set((1+a*.8),(1+a*.8)*1.1,(1+a*.8)*.85);B.legM[i].scale.set(1+l*.6,1,1+l*.6)}
- B.pelvis.scale.x=1+sw('butt')*.35;
+ if(B.fem){B.pelvis.scale.x=1+sw('butt')*.06;B.pelvis.scale.z=.85+sw('butt')*.08}else B.pelvis.scale.x=1+sw('butt')*.16;
  for(const m of B.lumps){const g=m.userData.grow||1;if(m.scale.x<g)m.scale.setScalar(Math.min(g,m.scale.x+dt*8));else if(m.scale.x>g)m.scale.setScalar(Math.max(g,m.scale.x-dt*3))}
  B.stars.forEach((st,i)=>{st.visible=stunT>0||stg>=2&&state==='play';const a=t*4+i*2.09;st.position.set(Math.cos(a)*.42,B.R0*1.25+Math.sin(t*6+i)*.03,Math.sin(a)*.42);st.rotation.y=t*5});
  if(state==='ko'||state==='end')return;
