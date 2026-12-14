@@ -78,7 +78,7 @@ function hudInit(){$('#vn').textContent=displayName();$('#vr').textContent=B.rk.
  $('#mks').innerHTML=cMarks.map((m,i)=>`<i class="mk" style="left:${m*100}%" title="반격 ${i+1}">${i+1}</i>`).join('');hud()}
 /* FEVER: mash to fill the gauge (drains when you stop). Full = 6s+ of fever: x2 damage, adaptation ignored, disco mode */
 let fevG=0,fevT=0,fevB=-1;const FEV0=4,FEVMAX=6,FEVX=1.2;
-function fevHud(){const g=$('#fvg');if(g)g.style.width=Math.max(0,Math.min(100,fevG))+'%';const l=$('#fvl');if(l)l.textContent=fever?`🔥 FEVER 데미지 ×${FEVX} · ${Math.ceil(fevT)}초`:fevG>75?'조금만 더!! 계속 연타!':'피버 게이지 · 쉬지 말고 연타!'}
+function fevHud(){const g=$('#fvg');if(g)g.style.height=Math.max(0,Math.min(100,fevG))+'%';const w=$('#fvw');if(w)w.classList.toggle('hot',!fever&&fevG>75);const l=$('#fvl');if(l)l.textContent=fever?`×${FEVX}\n${Math.ceil(fevT)}초`:fevG>75?'거의!':'피버'}
 function setFever(on){if(fever===on)return;fever=on;stage.classList.toggle('fever',on);
  if(on){snapCand(1,350);fevT=FEV0;fevG=100;const r=stage.getBoundingClientRect();pop('FEVER TIME!!',r.width*.5,r.height*.34,'pow huge fev');toast(`데미지 ×${FEVX} · 적응 무시 · 연타하면 조금 연장`,true);sfx('fever');buzz([40,30,40,30,120]);flash(.7,'#ffe3fb');ts=.35;slowT=.3;fovK=8;shake=.5;
   npcs.forEach(n=>n.cheer=FEV0);if(mTimer&&!counter)setMus(6);if(tapedT<=0)shout(pick(['뭐, 뭐야 이 음악은?!','으아아 정신없어!!','살려줘~ 디스코다!!']),1.8)}
