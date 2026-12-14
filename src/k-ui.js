@@ -230,7 +230,7 @@ function resetGame(){endCharge(true);if(counter)endCounter(null);cleanEnding();c
  koSnap=null;bestSnap=null;startSnap=null;midSnap=null;midT=-9;snapT=-9;hp=HPM;phase=1;combo=0;maxCombo=0;hits=0;specials=0;skills=0;weakHits=0;use={};lastHit=-9;dop=0;regen=false;regenSaid=false;pendKO=false;first=true;
  stunT=0;flinch=0;fv=null;recOn=false;finisher=null;awake=false;usedMom=false;cWon=0;cLost=0;cNext=0;koT=0;resShown=false;endPick=null;hairPull=0;stg=0;
  zd={};zl={};kickT=0;pokeT=0;earT=0;frozen=0;wetT=0;tapedT=0;lureT=0;lure=null;Object.keys(sp).forEach(k=>sp[k]=0);spinT=spinC=twT=twC=hopY=hopV=0;ts=1;slowT=0;
- if(ride){S.remove(ride.c);ride=null}if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
+ if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
 function begin(){au();resetGame();state='play';trayHint();t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;

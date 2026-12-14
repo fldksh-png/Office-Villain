@@ -75,7 +75,7 @@ const MK={
  water(){const g=new THREE.Group();const j=part(CY(.18,.18,.5,20),0x9fd6ff,{ol:.014,mo:{transparent:true,opacity:.85}});j.rotation.x=Math.PI/2;g.add(j);const cap=part(CY(.09,.12,.14,16),0x2f6fd6,{ol:.012});cap.rotation.x=Math.PI/2;at(cap,0,0,-.32,g);
   const nz_=part(CY(.05,.07,.18,12),0x3a3a3a,{ol:.01});nz_.rotation.x=Math.PI/2;at(nz_,0,0,-.45,g);at(part(BX(.06,.2,.06),0x3a3a3a,{ol:.01}),0,-.18,.05,g);return g},
  remote(){const g=new THREE.Group();g.add(part(BX(.12,.3,.04),0xf4f4f4,{ol:.012}));at(new THREE.Mesh(new THREE.PlaneGeometry(.09,.045),basic(0xffffff,{map:remTex})),0,.09,.021,g);[[0,.0,0x2f6fd6],[-.03,-.06,0xcccccc],[.03,-.06,0xcccccc]].forEach(([x_,y_,c])=>at(part(CY(.015,.015,.01,10),c,{ol:0}),x_,y_,.023,g).rotation.x=Math.PI/2);return g},
- chair(){const c=chair(0x2b2b2b);c.scale.setScalar(1.1);return c},
+ chair(){const c=chair(0x2b2b2b);c.scale.setScalar(1.1);c.userData.chair=1;return c},
  resign(){const m=new THREE.Mesh(BX(.36,.22,.012),[toon(0xfbf7ee),toon(0xfbf7ee),toon(0xfbf7ee),toon(0xfbf7ee),toon(0xffffff,rtex),toon(0xffffff,rtex)]);m.castShadow=true;outline(m,.008);return m},
  corp(){const m=new THREE.Mesh(BX(.34,.21,.01),[toon(0xd9a21b),toon(0xd9a21b),toon(0xd9a21b),toon(0xd9a21b),toon(0xffffff,corpTex),toon(0xd9a21b)]);m.castShadow=true;outline(m,.008);return m}
 };
@@ -116,13 +116,14 @@ function keySpray(p){for(let i=0;i<16;i++){const k=new THREE.Mesh(BX(.07,.04,.07
 function potBreak(p){for(let i=0;i<8;i++){const sh=part(BX(rnd(.05,.1),rnd(.04,.08),.02),pick([0xc8693d,0xe0824f]),{ol:.006});sh.position.copy(p);S.add(sh);toDebris(sh,new V3(rnd(-2,2),rnd(1,2.6),rnd(.2,1.4)),.01,{life:6,lay:'flat'})}
  burst(p,'drop',18,2.2,{mat:'soil',sc:1.3});burst(p,'smoke',6,.6,{mat:'dust',g:-.5,l:.7,grow:1.4});for(let i=0;i<3;i++){const l=leaf(0x2f9e5b,.09,.035);l.position.copy(p);S.add(l);toDebris(l,new V3(rnd(-1,1),rnd(.5,1.5),rnd(.3,1)),.004,{fl:1,lay:'flat',life:5})}}
 /* chair ride: the villain lands on the chair and is carried across the office and back */
-let ride=null;
-function startRide(c,sd,home){ride={c,sd,a:0,x:home.x,x0:home.x,spin:0,spin0:0};B.expr.mode=null;fv='shock';faceDirty=true;shout(pick(['브레이크 어딨어어어!','으아아 멈춰!!','내 의자아아!']),1.6);sfx('wheee');npcs.forEach(n=>n.gasp=1.2);
+let ride=null,chairIn=null;
+const rideD=()=>1.9*Math.min(1,Math.max(.42,C.aspect/1.25));
+function startRide(c,sd,home){if(ride)endRide(false);chairIn=null;ride={c,sd,a:0,x:home.x,x0:home.x,spin:0,spin0:0};B.expr.mode=null;fv='shock';faceDirty=true;shout(pick(['브레이크 어딨어어어!','으아아 멈춰!!','내 의자아아!']),1.6);sfx('wheee');npcs.forEach(n=>n.gasp=1.2);
  addFx(c,dt=>{if(!ride||ride.c!==c){return false}const r=ride;r.a+=dt;const ez=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-  if(r.a<.6){r.x=r.x0-r.sd*1.9*ez(r.a/.6);r.spin+=dt*r.sd*12}
-  else if(r.a<1.25){const k=ez((r.a-.6)/.65);r.x=r.x0-r.sd*1.9*(1-k);if(!r.sp1)r.sp1=r.spin;const tgt=Math.round(r.sp1/(Math.PI*2))*Math.PI*2;r.spin=r.sp1+(tgt-r.sp1)*k}
+  if(r.a<.6){r.x=r.x0-r.sd*rideD()*ez(r.a/.6);r.spin+=dt*r.sd*12}
+  else if(r.a<1.25){const k=ez((r.a-.6)/.65);r.x=r.x0-r.sd*rideD()*(1-k);if(!r.sp1)r.sp1=r.spin;const tgt=Math.round(r.sp1/(Math.PI*2))*Math.PI*2;r.spin=r.sp1+(tgt-r.sp1)*k}
   else{endRide(true);return false}
-  c.position.set(r.x,Math.abs(Math.sin(r.a*40))*.02,B.g.position.z+.02);c.rotation.y=r.spin+Math.PI;if(Math.random()<.7)burst(c.position.clone().add(new V3(0,.04,0)),'smoke',1,.2,{g:-.3,l:.35,grow:1.2});if(Math.random()<.4)streak(c.position.clone().add(new V3(0,rnd(.3,1.2),0)),-Math.sign(r.x-r.x0||1));return true})}
+  c.position.set(r.x,Math.abs(Math.sin(r.a*40))*.02,B.g.position.z+.02);c.rotation.y=r.spin;if(Math.random()<.7)burst(c.position.clone().add(new V3(0,.04,0)),'smoke',1,.2,{g:-.3,l:.35,grow:1.2});if(Math.random()<.4)streak(c.position.clone().add(new V3(0,rnd(.3,1.2),0)),-Math.sign(r.x-r.x0||1));return true})}
 function endRide(hop){if(!ride)return;const r=ride;ride=null;B.g.position.x=r.x0;twT=twC=0;spinT=spinC=0;if(hop){hopV=3.4;sfx('chair')}toDebris(r.c,new V3(r.sd*2.4,1.8,.6),0,{lay:'side',life:5})}
 /* ice block after enough cold air: any hit shatters it */
 let iceT=0;
@@ -173,7 +174,7 @@ function attack(cx,cy,tg){
  case 'water':{const cn=MK.water();cn.position.copy(camPt(.4,-.42,1.2));S.add(cn);cn.lookAt(wp());let a=0;addFx(cn,dt=>{a+=dt;cn.lookAt(wp());cn.rotateY(Math.PI);const P=wp(),from=cn.position.clone();if(a<.35)for(let i=0;i<4;i++){burst(from.clone().lerp(P,rnd(.1,.3)),'drop',1,0,{mat:'water',v:P.clone().sub(from).multiplyScalar(4.5),vr:.3,g:2,l:.24,sc:1.4})}if(a<.5)return true;S.remove(cn);return false});setTimeout(hit,90);break}
  case 'aircon':{const rm=MK.remote();rm.position.copy(camPt(.45,-.42,1));S.add(rm);rm.lookAt(acUnit.getWorldPosition(new V3()));let a=0;addFx(rm,dt=>{a+=dt;rm.position.y+=Math.sin(a*30)*.002;if(a<.4)return true;S.remove(rm);return false});
   acBlow(1.6,true);setTimeout(hit,160);break}
- case 'chair':{if(ride){hit();break}const c=MK.chair();const sd=pick([-1,1]);const home=B.g.position.clone();c.position.copy(home).add(new V3(sd*4.2,0,.05));c.rotation.y=sd*Math.PI/2;S.add(c);let a=0;const from=c.position.clone();sfx('roll');
+ case 'chair':{if(ride||chairIn){hit();break}const c=MK.chair();chairIn=c;const sd=pick([-1,1]);const home=B.g.position.clone();c.position.copy(home).add(new V3(sd*4.2,0,.05));c.rotation.y=sd*Math.PI/2;S.add(c);let a=0;const from=c.position.clone();sfx('roll');
   addFx(c,dt=>{a+=dt;if(a<.32){const e=a/.32;c.position.lerpVectors(from,home,e);c.position.y=Math.abs(Math.sin(a*45))*.025;c.rotation.y+=dt*sd*3;if(Math.random()<.8)burst(c.position.clone().add(new V3(0,.05,0)),'smoke',1,.2,{g:-.3,l:.35,grow:1.2});if(Math.random()<.5)streak(c.position.clone().add(new V3(sd*.3,rnd(.2,.7),0)),sd);return true}
    hit();startRide(c,sd,home);return false});break}
  case 'resign':for(let i=0;i<3;i++){const o=new V3(rnd(-.18,.18),rnd(-.2,.2),.04);proj(MK.resign(),camPt(pick([-.9,.9]),rnd(-.5,.3)),()=>wp().add(o),.14+i*.05,.05,[0,0,32],i?null:hit,'flutter',.008)}break;
