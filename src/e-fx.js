@@ -181,11 +181,11 @@ let bub2T=0,bub2P=null;
 function say(s,d){if(tapedT>0&&state==='play')s=pick(['음음음!!','으읍! 읍!','(웅얼웅얼)','음음 음음음!!']);else if(boxT>0&&state==='play'&&!/박스/.test(s))s=pick(['(박스 안에서) 웅웅!!','(박스) 누구야!!','(박스) 여기 어디야?!']);bub.textContent=s;bub.className='tlb on';talkUntil=t+d}
 function shout(s,d){say(s,d);bub.classList.add('shout')}
 let quipT=0,quipLast='';const QUIPS=['쌤통','빌런 야호','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
-function npcQuip(big){if(counter||t<quipT||Math.random()>(big?.85:.4)||!npcs.length)return;quipT=t+rnd(.6,1.1);
+function npcQuip(big){if(counter||t<quipT||!big||Math.random()>.8||!npcs.length)return;quipT=t+rnd(2,3);
  const r=stage.getBoundingClientRect(),hb=$('#hud').getBoundingClientRect().bottom-r.top,[hx,hy]=scr(B.headG.getWorldPosition(new V3())),[ex]=scr(B.headG.localToWorld(new V3(B.R0*1.12,0,0))),rp=Math.abs(ex-hx)*1.25;
- const c=npcs.map(n=>{const[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.3,0)));return {n,x,y}}).filter(o=>!(bub2.classList.contains('on')&&bub2P===o.n)&&o.x>34&&o.x<r.width-34&&o.y>hb+24&&o.y<r.height*.8&&Math.hypot(o.x-hx,o.y-hy)>rp+40&&!(o.x>hx-rp&&o.x<hx+rp));
+ const c=npcs.map(n=>{const[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.3,0)));return {n,x,y}}).filter(o=>!(bub2.classList.contains('on')&&bub2P===o.n)&&o.x>68&&o.x<r.width-40&&o.y>hb+24&&o.y<r.height*.8&&Math.hypot(o.x-hx,o.y-hy)>rp+40&&!(o.x>hx-rp&&o.x<hx+rp));
  if(!c.length)return;const o=pick(c);let q=pick(QUIPS);if(q===quipLast)q=pick(QUIPS);quipLast=q;
- const e=document.createElement('div');e.className='nq tlb';e.textContent=q;e.style.left=o.x+'px';e.style.top=o.y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),850)}
+ const e=document.createElement('div');e.className='nq';e.textContent=q;e.style.left=o.x+'px';e.style.top=o.y+'px';stage.appendChild(e);setTimeout(()=>e.remove(),850)}
 function tailTo(el,bx,by,w,h,tx,ty,m=18){const g={b:ty-(by+h),t:by-ty,l:bx-tx,r:tx-(bx+w)};let sd='n',mx=2;for(const k in g)if(g[k]>mx){mx=g[k];sd=k}
  const v=sd==='b'||sd==='t',L=v?w:h,mm=Math.min(v?m:Math.min(m,14),L/2),o=clamp((v?tx-bx:ty-by),mm,L-mm);if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px')}
 function tailAt(el,p){const[x,y]=scr(p);tailTo(el,el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight,x,y)}
