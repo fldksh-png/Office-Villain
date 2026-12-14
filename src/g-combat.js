@@ -218,7 +218,7 @@ function pose(dt){if(!B)return;
   const sip=regen&&!scared&&i===0&&!cast[0];
   if(i===1){x=-1.35*pv+Math.sin(t*9)*.15*pv;z=sd*(.25-.1*pv);el=-.3-.25*pv}
   x+=s[i?'aR':'aL']*.6;z+=sd*Math.abs(s[i?'aR':'aL'])*.3;
-  if(sip){x=-2.25;z=sd*-.35;el=-2.05+Math.sin(t*3)*.08}
+  if(sip){x=-1.25;z=sd*-.62;el=-2.0+Math.sin(t*3)*.08}
   if(scared){x=-2.1;z=sd*-.25;el=-1.2}
   if(pokeT>0){x=.55;z=sd*.6;el=-.9}
   if(earT>0){x=-2.4;z=sd*.55;el=-2.3}
