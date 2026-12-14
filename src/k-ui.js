@@ -18,7 +18,11 @@ function renderSetup(){
  $$('#gen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cfg.g));
  $('#vibes').innerHTML=Object.entries(VIB).map(([k,v])=>`<button class="vb" data-v="${k}" aria-pressed="${k===cfg.vibe}">${v.n}<small>${v.s}</small></button>`).join('');
  $('#sido').innerHTML=Object.keys(REG).map(s=>`<option>${s}</option>`).join('');$('#sido').value=cfg.sido;fillArea();
- $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';updQuote()}
+ $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote()}
+function renderQC(){const on=catches();$('#qchips').innerHTML=QPRE.map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
+$('#qchips').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;au();sfx('pop');const q=b.textContent;
+ if(cfg.catch===q)cfg.catch='';else if((cfg.catch2||'')===q)cfg.catch2='';else if(!cfg.catch)cfg.catch=q;else if(!cfg.catch2)cfg.catch2=q;else cfg.catch2=q;
+ $('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote();preview()};
 function fillArea(){const l=REG[cfg.sido]||REG['그 외'];if(!l.find(a=>a[0]===cfg.area))cfg.area=l[0][0];$('#area').innerHTML=l.map(a=>`<option>${a[0]}</option>`).join('');$('#area').value=cfg.area}
 function updQuote(){const tr=traitsOf(),rk=rankOf(),wk=[...new Set(tr.flatMap(x=>x.wk))].map(id=>(W.find(w=>w.id===id)||{}).n);
  $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`}
@@ -36,9 +40,9 @@ $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();ti
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
 $('#nm').oninput=e=>{const v=e.target.value.trim();if(!e.isComposing&&[...v].length>4)e.target.value=[...v].slice(0,4).join('');cfg.name=[...e.target.value.trim()].slice(0,4).join('')};
 $('#nm').onchange=()=>{cfg.name=[...$('#nm').value.trim()].slice(0,4).join('');$('#nm').value=cfg.name;preview()};
-$('#cl').oninput=e=>{cfg.catch=e.target.value.trim();updQuote()};
+$('#cl').oninput=e=>{cfg.catch=e.target.value.trim();updQuote();renderQC()};
 $('#cl').onchange=()=>preview();
-$('#cl2').oninput=e=>{cfg.catch2=e.target.value.trim();updQuote()};
+$('#cl2').oninput=e=>{cfg.catch2=e.target.value.trim();updQuote();renderQC()};
 $('#cl2').onchange=()=>preview();
 
 /* ================= weapon tray ================= */
@@ -128,7 +132,7 @@ function faceOK(){try{if(!B||!B.g.visible||B.g.scale.z<.6||Math.abs(B.g.rotation
  return true}catch(e){return false}}
 function snapCand(score,delay=130){if(state!=='play'&&state!=='skill'&&state!=='ko')return;if(bestSnap&&score<bestSnap.score)return;if(t-snapT<2.5&&bestSnap&&score<=bestSnap.score)return;
  setTimeout(()=>{if(!B||!faceOK())return;const g=grabSnap();if(g){g.score=score;bestSnap=g;snapT=t}},delay)}
-const FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…'];
+const FUNNY=['살려줘…','반려라니…','산재 처리 해줘…','다신 안 그럴게요…','엄마…','인사팀 불러…!','퇴근하고 싶다…','칼퇴 시켜줄게…','연차 쓰고 싶을 때 써…','주말엔 연락 안 할게…','회식 취소할게…','결재 바로 해줄게…','라떼는… 이제 그만…','나도 퇴사하고 싶어…'];
 function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
 function drawSnap(x,im,sn,X,Y,W_,H_,zoom){const sw=im.width,sh=im.height;let cw=sw/zoom,chh=cw*H_/W_;if(chh>sh){chh=sh;cw=chh*W_/H_}
  let sx=(sn&&sn.hx!=null?sn.hx*sw:sw/2)-cw/2,sy=(sn&&sn.hy!=null?sn.hy*sh:sh*.4)-chh*.5;sx=Math.max(0,Math.min(sw-cw,sx));sy=Math.max(0,Math.min(sh-chh,sy));
@@ -211,7 +215,7 @@ function resetGame(){endCharge(true);if(counter)endCounter(null);cleanEnding();c
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
 function begin(){au();resetGame();state='play';trayHint();t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
- shout(pick(INTRO),2.2);setTimeout(()=>{if(state==='play'&&t-lastHit>1)say(cq()||B.tr[0].q,2.4)},2300);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
+ shout(pick(INTRO),2.2);catchN=0;quoteT=-99;setTimeout(()=>{if(state!=='play')return;const q=cqv(1,0);if(q){shout(q,2.6);setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick(['아 또 시작이다…','저 말 진짜 듣기 싫다…','(한숨)…']),1.6)},1500)}else if(t-lastHit>1)say(B.tr[0].q,2.4)},2300);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
 $('#go').onclick=()=>begin();
 function toSetup(){stopBGM();state='setup';resetGame();renderSetup();$('#setup').classList.add('on');stage.classList.add('hidehud');say(cq()||B.tr[0].q,2.6)}
 

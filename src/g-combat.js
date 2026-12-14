@@ -22,7 +22,15 @@ function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(
  HPM=Math.round(2400*rk.hp);hp=HPM}
 const catches=()=>[cfg.catch,cfg.catch2].map(x=>(x||'').trim()).filter(Boolean);
 const cq=(p=1)=>{const c=catches();return c.length&&Math.random()<p?pick(c):null};
-const vLine=()=>recOn?pick(['(존댓말) 네네 알겠습니다~','하하 제가 언제 그랬나요?','저는 늘 직원분들 편이에요^^','오해가 있으셨나 봐요~']):(cq(.55)||pick(B.pool));
+let catchN=0,quoteT=-99;const q10=s=>[...s].length>11?[...s].slice(0,10).join('')+'…':s;
+function morphQ(q,lv){const r=hp/HPM;if(lv==null)lv=state!=='play'?0:r>.66?0:r>.33?1:2;
+ if(lv===1){const c=[...q][0];return pick([`${c}, ${c}… ${q}…?`,`${q}… 아, 아니 그게…`,`(식은땀) ${q}…?`])}
+ if(lv===2)return pick([`“${q}”… 그 말 취소할게요…`,`“${q}”… 제가 그런 말을 했나요…?`,`“${q}”… 다신 안 할게요…`,`“${q}”라니… 반성합니다…`]);return q}
+function cqv(p=1,lv){const q=cq(p);if(!q)return null;catchN++;
+ if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,`저 말 또 하셨어…`]),1.8)},1200)}
+ return morphQ(q,lv)}
+const boss=()=>displayName()+'님';
+const vLine=()=>recOn?pick(['(존댓말) 네네 알겠습니다~','하하 제가 언제 그랬나요?','저는 늘 직원분들 편이에요^^','오해가 있으셨나 봐요~']):(cqv(.4)||pick(B.pool));
 const isWeak=w=>B.tr.some(x=>x.wk.includes(w.id));
 
 /* ================= mood / phase ================= */
@@ -32,7 +40,7 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
 function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase)return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
- shout((cq(.5)&&pick(catches())+'!!')||(n===2?pick(PH2):pick(PH3)),2);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
+ shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${boss()}, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
  if(n===2&&B.tie){B.tie.rotation.z=.6}}
 let stg=0;
 function setStage(n){while(stg<n){stg++;
@@ -131,7 +139,7 @@ function doHit(w,tg,lvl=0){
  if(first){first=false;$('#hint').style.opacity=0}
  hurt(dmg);hud()}
 function ko(){endCharge(true);shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
- state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout(pick(LOW),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
+ state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||pick(LOW),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
  B.cup.visible=false;$('#combo').style.display='none';setFever(false);$('#dopB').classList.remove('on');setDark(0);stage.classList.add('hidehud');
  B.expr.mode='ko';B.expr.ko=true;faceDirty=true;npcs.forEach(n=>n.cheer=4);sfx('cheer');
  for(let i=0;i<3;i++)setTimeout(()=>burst(new V3(rnd(-1.5,1.5),3.4,rnd(-.5,1)),'conf',36,0,{v:new V3(0,-.4,0),g:1.2,l:3,spread:1.5}),i*250)}
