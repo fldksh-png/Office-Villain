@@ -29,7 +29,7 @@ function morphQ(q,lv){const r=hp/HPM;if(lv==null)lv=state!=='play'?0:r>.66?0:r>.
  if(lv===1){const c=[...q][0];return pick([`${c}, ${c}… ${q}…?`,`${q}… 아, 아니 그게…`,`(식은땀) ${q}…?`])}
  if(lv===2)return pick([`“${q}”… 그 말 취소할게요…`,`“${q}”… 제가 그런 말을 했나요…?`,`“${q}”… 다신 안 할게요…`,`“${q}”라니… 반성합니다…`]);return q}
 function cqv(p=1,lv){const q=cq(p);if(!q)return null;catchN++;
- if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,`저 말 또 하셨어…`]),1.8)},1200)}
+ if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,(isDn()?`저 말 또 나왔어…`:`저 말 또 하셨어…`)]),1.8)},1200)}
  return morphQ(q,lv)}
 const boss=()=>displayName()+(isDn()?'':'님');
 function koLine(){const lo=B.tr.flatMap(x=>x.lo||[]);return lo.length&&Math.random()<.6?pick(lo):pick(LOW)}
@@ -131,7 +131,7 @@ function doHit(w,tg,lvl=0){
  else if(fever){pop(pick(w.fx),sx+rnd(-40,40),sy+rnd(-40,20),'pow fev');sfx('fevhit');burst(pt,'conf',8,2.2,{l:.7});burst(pt,'star',4,2.4);hs=Math.max(hs,.03)}
  else{pop(crit?'크리티컬!':pick(w.fx),sx+rnd(-20,20),sy+rnd(-30,10),'pow'+(crit?' r':(['wrench','paper','keyboard','poke','jug','stamp','pot'].includes(w.id)||fever)?' r':['water','aircon'].includes(w.id)?' b':''));
   if(crit){flash(.5);sfx('crit');buzz(35);ts=.35;slowT=.15}else buzz(12);
-  if(Math.random()<.3&&tapedT<=0&&!['corp','box'].includes(w.id))say(cq(.3)||(hp<HPM*.3&&Math.random()<.5?pick(LOW):Math.random()<.55?pick(w.re):pick(HITS)),1.3)}
+  if(Math.random()<.3&&tapedT<=0&&!['corp','box'].includes(w.id))say(cq(.3)||(hp<HPM*.3&&Math.random()<.5?pick(LOW):Math.random()<.55?pick(isDn()&&DN_RE[w.id]||w.re):pick(HITS)),1.3)}
  if(weak)pop('약점! ×2',sx+rnd(-40,40),sy-60,'pow wk');
  if(tired<.75&&Math.random()<.08)pop('적응함… 무기 바꿔!',sx+rnd(-50,50),sy+40,'rw bad');
  if(stun&&Math.random()<.5)pop('무방비 ×2',sx+rnd(-40,40),sy+50,'pow wk');

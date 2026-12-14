@@ -23,7 +23,7 @@ function renderSetup(){
  $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote()}
 /* ---- 윗사람/아랫사람 ---- */
 let UPL=null;
-function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS};const P=isDn()?DN:UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS}=P)}
+function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS};const P=isDn()?DN:UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS}=P)}
 const qpre=()=>isDn()?DN_QPRE[tierOf(cfg.rank)]:QPRE;
 const allPre=()=>[QPRE,...DN_QPRE].flat();
 $('#rel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r===(cfg.rel||'up'))return;au();sfx('pop');

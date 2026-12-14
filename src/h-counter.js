@@ -27,9 +27,10 @@ function queueCounter(){if(counter||state!=='play')return;endCharge(true);
  setFever(false);if(mTimer){setMus(4)}regen=false}
 function counterStart(){const c=counter;c.phase='play';c.T=0;$('#warnB').classList.remove('on');stage.classList.remove('warn');
  const tr=c.tr,gen=ctGen()[c.type];$('#mg').classList.add('on');$('#mgT').textContent=(tr?tr.ttl:gen.ttl);
- $('#mgS').textContent={barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:'연타하면 ‘야근 불가’ 쪽으로! 손 놓으면 ‘야근 확정’',call:isDn()?'전화 오면 밀어서 거절! 하나라도 놓치면 주말 반납':'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
+ $('#mgS').textContent=(tr&&tr.mgs)||{barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:tgOf(c.tr).mgs,call:isDn()?'전화 오면 밀어서 거절! 하나라도 놓치면 주말 반납':'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
  $('#mgLife').innerHTML=c.type==='barrage'||c.type==='quote'?'<i></i><i></i><i></i>':'';if(c.type==='call'){c.need=3;c.spawn=.4;c.ph0=B.phone.visible;B.phone.visible=true;c.loseTxt=isDn()?'주말<br>반납':'주말 출근<br>확정'}
- $('#tug').classList.toggle('on',c.type==='push');if(c.type==='push')shout(isDn()?(tr?tr.push+'! 부탁해요~':'이거 대신 해주실 거죠?'):(tr?tr.push+'! 오늘 야근 가능?':'오늘 야근 가능?'),2.2);
+ $('#tug').classList.toggle('on',c.type==='push');if(c.type==='push'){const g=tgOf(tr);$('#tug .tlx').textContent=g.l;$('#tugN').textContent=g.r;c.loseTxt=g.lose;shout(g.say||(tr?tr.push+'! 오늘 야근 가능?':'오늘 야근 가능?'),2.2)}
+ if(tr&&tr.lose)c.loseTxt=tr.lose;
  B.expr.mode=null;fv=c.type==='push'?'smug':'tongue';faceDirty=true;
  if(c.type==='push'){c.p=0;$('#mash').textContent='연타!!'}}
 function counterTap(x,y){const c=counter;if(!c||c.phase!=='play')return false;const r=stage.getBoundingClientRect(),px=x-r.left,py=y-r.top;
@@ -37,13 +38,13 @@ function counterTap(x,y){const c=counter;if(!c||c.phase!=='play')return false;co
   if(best){best.dead=true;c.done++;const p=best.m.position.clone();burst(p,'conf',12,2.2,{l:.6});burst(p,'star',6,2);pop(pick(['팍!','반려!','컷!','삭제!','거절!']),px,py,'pow');sfx('tap');buzz(15);S.remove(best.m);shake=Math.min(.2,shake+.05)}
   else{pop('헛손질',px,py,'rw bad')}return true}
  if(c.type==='push'){c.p=Math.min(1.05,c.p+.07/Math.max(.8,c.cs*.9));sfx('mash');buzz(8);const k=$('#mash');k.style.animation='none';void k.offsetWidth;k.style.animation='';
-  if(Math.random()<.35)pop(pick(['야근 불가!','안 해요!','칼퇴!','거절!']),px+rnd(-30,30),py-20,'pow w');return true}
+  if(Math.random()<.35)pop(pick(tgOf(c.tr).pw),px+rnd(-30,30),py-20,'pow w');return true}
  return true}
 function spawnAlert(){const c=counter,el=document.createElement('div'),tr=c.tr,txts=tr&&tr.al?tr.al:ctGen().alerts.al;el.className='al';
  const r=stage.getBoundingClientRect(),w=Math.min(250,r.width*.64);el.style.left=rnd(8,Math.max(10,r.width-w-8))+'px';el.style.top=rnd(150,Math.max(160,r.height-120))+'px';
  const tx=pick(txts),nm=tx.includes(':')?boss():'알림';el.innerHTML=`<small>${esc(nm==='알림'?'메신저':'단톡방 · '+nm)} · 방금</small>${esc(tx.includes(':')?tx.split(':').slice(1).join(':').trim():tx)}`;
  el.style.setProperty('--r',rnd(-5,5)+'deg');el.style.transform=`rotate(${rnd(-4,4)}deg)`;
- const kill=e=>{if(e){e.preventDefault();e.stopPropagation()}if(el.classList.contains('gone'))return;el.classList.add('gone');c.done++;sfx('pop');buzz(10);const rr=el.getBoundingClientRect();pop(pick(['읽씹!','삭제!','알림 끔!','무시!']),rr.left-r.left+rr.width/2,rr.top-r.top+20,'pow');c.cards=c.cards.filter(q=>q!==el);setTimeout(()=>el.remove(),220)};
+ const kill=e=>{if(e){e.preventDefault();e.stopPropagation()}if(el.classList.contains('gone'))return;el.classList.add('gone');c.done++;sfx('pop');buzz(10);const rr=el.getBoundingClientRect();pop(pick(isDn()?DN.KILL:['읽씹!','삭제!','알림 끔!','무시!']),rr.left-r.left+rr.width/2,rr.top-r.top+20,'pow');c.cards=c.cards.filter(q=>q!==el);setTimeout(()=>el.remove(),220)};
  el.addEventListener('pointerdown',kill);$('#alerts').appendChild(el);c.cards.push(el);sfx('notif');buzz(20)}
 function throwItem(){const c=counter,kind=c.tr&&c.tr.it?c.tr.it:ctGen().barrage.it,m=mkItem(kind);const hand=B.hd[pick([0,1])].getWorldPosition(new V3());
  const to=camPt(rnd(-.5,.5),rnd(-.3,.12),1.7);m.position.copy(hand);S.add(m);c.items.push({m,from:hand,to,k:0,dur:rnd(1.15,1.5)/Math.max(.85,c.cs),spin:new V3(rnd(-4,4),rnd(-4,4),rnd(-4,4)),dead:false});
@@ -54,7 +55,7 @@ function counterUpd(dt){const c=counter;if(!c)return;
  c.T+=dt;c.throwT=Math.max(0,c.throwT-dt);const left=Math.max(0,1-c.T/c.dur);$('#mgBi').style.width=(left*100)+'%';
  if(c.type==='barrage'){c.spawn-=dt;if(c.spawn<=0&&c.T<c.dur-1){c.spawn=rnd(.42,.62)/c.cs;throwItem();if(c.T>2&&Math.random()<.35)throwItem()}
   for(const it of c.items){if(it.dead)continue;it.k+=dt/it.dur;const k=Math.min(1,it.k);it.m.position.lerpVectors(it.from,it.to,k);it.m.position.y+=Math.sin(k*Math.PI)*.5;it.m.rotation.x+=it.spin.x*dt;it.m.rotation.y+=it.spin.y*dt;it.m.rotation.z+=it.spin.z*dt;it.m.scale.setScalar(1+k*.55);
-   if(it.k>=1){it.dead=true;S.remove(it.m);c.lives--;sfx('miss');buzz(70);shake=.35;flash(.25,'#ff3b30');coverOne(pick(['야근','수정!','급함','오늘까지','회의','다시']),true);
+   if(it.k>=1){it.dead=true;S.remove(it.m);c.lives--;sfx('miss');buzz(70);shake=.35;flash(.25,'#ff3b30');coverOne(pick(isDn()?DN.COVER:['야근','수정!','급함','오늘까지','회의','다시']),true);
     $('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives));if(c.lives<=0){endCounter(false);return}}}
   c.items=c.items.filter(i=>!i.dead);if(c.T>=c.dur&&!c.items.length)endCounter(true)}
  else if(c.type==='push'){c.p-=dt*.17*c.cs*(1+c.T*.06);$('#tugK').style.left=(50+clamp(c.p,-1,1)*45)+'%';sp.bvx+=dt*(1.5+c.p);
@@ -71,7 +72,7 @@ function rollWarn(fin){const all=isDn()?DN.ROLL:['업무 폭탄 투척','단톡�
  rollWarn.iv=setInterval(()=>{k++;if(k>=12){clearInterval(rollWarn.iv);el.textContent=fin;el.classList.remove('roll');sfx('pop');buzz(30);return}el.textContent=all[k%all.length];el.classList.add('roll');sfx('tap')},85);el.textContent=all[0]}
 function qLife(){const c=counter;$('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives))}
 function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb';
- const q=(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.textContent=q;
+ const q=(c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.textContent=q;
  const [hx,hy]=scr(B.headG.localToWorld(new V3(0,-.1,.4)));el.style.left=hx+'px';el.style.top=hy+'px';const du=Math.max(1.05,1.7/c.cs);el.style.setProperty('--d',du+'s');
  $('#alerts').appendChild(el);c.cards.push(el);c.throwT=.25;sfx('whoosh');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.left=rnd(r.width*.2,r.width*.8)+'px';el.style.top=rnd(r.height*.3,r.height*.72)+'px';el.classList.add('go')}));
@@ -99,6 +100,6 @@ function endCounter(win){const c=counter;if(!c)return;c.phase='done';
  if(win){cWon++;stampFx('반려!');sfx('win');buzz([40,30,90]);flash(.5);stunT=3.2;B.expr.mode='stun';fv=null;faceDirty=true;addDop(28);shout(pick(CWIN),2);hud();
   npcs.forEach(n=>n.cheer=2.5);npcSay(pick([0,1,2]),pick(['나이스 반려!','사이다!!','오늘 칼퇴 각!']),1.6);toast('반격 성공! 3초간 무방비 · 데미지 ×2',true);
   if(cWon===3&&!awake){awake=true;stage.classList.add('awake');setTimeout(()=>{if(state==='play'){toast('칼퇴 각성! 이제부터 데미지 1.5배',true);sfx('up');flash(.6,'#6cc8ff')}},1400)}}
- else{cLost++;stampFx(c.loseTxt||'야근<br>확정',true);sfx('lose');buzz(120);healPend=HPM*.15;healT=1.4;B.expr.mode=null;fv='smug';flinch=1.4;faceDirty=true;shout(cqv(.5)||pick(CLOSE),2);
-  regen=true;sfx('heal');setTimeout(()=>sfx('heal'),400);for(let i=0;i<3;i++)setTimeout(()=>coverOne(pick(['야근','주말 출근','수정 7차','회의 또','보고서']),false),i*120);pop('빌런 체력 +15% 회복!',stage.clientWidth/2,stage.clientHeight*.42,'pow huge bad');toast('반격 실패… 빌런이 커피 마시고 회복 중',true);hud()}
+ else{cLost++;stampFx(c.loseTxt||'야근<br>확정',true);sfx('lose');buzz(120);healPend=HPM*.15;healT=1.4;B.expr.mode=null;fv='smug';flinch=1.4;faceDirty=true;shout(cqv(.5)||pick((c.type==='push'&&tgOf(c.tr).cl)||CLOSE),2);
+  regen=true;sfx('heal');setTimeout(()=>sfx('heal'),400);for(let i=0;i<3;i++)setTimeout(()=>coverOne(pick(isDn()?DN.COVER2:['야근','주말 출근','수정 7차','회의 또','보고서']),false),i*120);pop('빌런 체력 +15% 회복!',stage.clientWidth/2,stage.clientHeight*.42,'pow huge bad');toast('반격 실패… 빌런이 커피 마시고 회복 중',true);hud()}
  lastHit=t}
