@@ -10,7 +10,7 @@ function updFace(){if(!B)return;const e=B.expr;
 /* ================= setup UI ================= */
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
- $('#ranks').innerHTML=RANKS.map(r=>(r.id==='mg'?'<span class="rsep">또는 호칭 · 외부 사람 (위 직급 대신 하나)</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
+ $('#ranks').innerHTML=RANKS.filter(r=>!(isDn()&&r.id==='ad')).map(r=>(r.id==='mg'?'<span class="rsep">또는 호칭 · 외부 사람 (위 직급 대신 하나)</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank,r.id==='ad'?' data-ad="1"':'')).join('');
  $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
  $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');
@@ -23,13 +23,14 @@ function renderSetup(){
  $('#nm').value=cfg.name;$('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote()}
 /* ---- 윗사람/아랫사람 ---- */
 let UPL=null;
-function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS};const P=isDn()?DN:UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS}=P)}
+const SLAPW=W[0];
+function applyRel(){UPL=UPL||{LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS};W[0]=isAd()?GAJIL:SLAPW;const P=isDn()?DN:isAd()?Object.assign({},UPL,AD):UPL;({LOW,REGEN,CHG,INTRO,PH2,PH3,CWIN,CLOSE,FUNNY,CALLS,HITS}=P)}
 const qpre=()=>isDn()?DN_QPRE[tierOf(cfg.rank)]:QPRE;
 const allPre=()=>[QPRE,...DN_QPRE].flat();
 $('#rel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r===(cfg.rel||'up'))return;au();sfx('pop');
  cfg.trSave=cfg.trSave||{};cfg.trSave[cfg.rel||'up']=cfg.traits.slice();cfg.rel=r;applyRel();
  const T=trList();cfg.traits=(cfg.trSave[r]||[]).filter(id=>T.some(x=>x.id===id));if(!cfg.traits.length)cfg.traits=[T[0].id];
- if(r==='dn'&&tierOf(cfg.rank)===2){cfg.rkSave=cfg.rank;cfg.rank='s'}else if(r==='up'&&cfg.rkSave&&cfg.rank==='s'){cfg.rank=cfg.rkSave}cfg.rkSave=r==='dn'?cfg.rkSave:null;
+ if(r==='dn'&&(tierOf(cfg.rank)===2||cfg.rank==='ad')){cfg.rkSave=cfg.rank;cfg.rank='s'}else if(r==='up'&&cfg.rkSave&&cfg.rank==='s'){cfg.rank=cfg.rkSave}cfg.rkSave=r==='dn'?cfg.rkSave:null;applyRel();
  const pre=allPre();if(pre.includes(cfg.catch))cfg.catch='';if(pre.includes(cfg.catch2||''))cfg.catch2='';if(!cfg.catch&&cfg.catch2){cfg.catch=cfg.catch2;cfg.catch2=''}
  renderSetup();preview();toast(r==='dn'?'⬇️ 아랫사람 모드! 성향·말버릇이 바뀌었어요':'⬆️ 윗사람 모드로 돌아왔어요')};
 function renderQC(){const on=catches();$('#qchips').innerHTML=qpre().map(q=>`<button type="button" class="qc" aria-pressed="${on.includes(q)}">${esc(q)}</button>`).join('')}
@@ -38,16 +39,18 @@ $('#qchips').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;au();sfx('
  $('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote();preview()};
 function fillArea(){const l=REG[cfg.sido]||REG['그 외'];if(!l.find(a=>a[0]===cfg.area))cfg.area=l[0][0];$('#area').innerHTML=l.map(a=>`<option>${a[0]}</option>`).join('');$('#area').value=cfg.area}
 function updQuote(){const tr=traitsOf(),rk=rankOf(),wk=[...new Set(tr.flatMap(x=>x.wk))].map(id=>(W.find(w=>w.id===id)||{}).n);
- $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`;$('#rkN').textContent=`하나만 선택 · ${rk.n}`}
-let pvT=0;function preview(){clearTimeout(pvT);pvT=setTimeout(()=>{buildVillain();updFace();updQuote();say(cq()||traitsOf()[0].q,2.6);tick()},60)}
+ $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||(isAd()?rk.l[0]:tr[0].q))}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`;$('#rkN').textContent=`하나만 선택 · ${rk.n}`}
+let pvT=0,pkT=0;function preview(){clearTimeout(pvT);clearTimeout(pkT);pvT=setTimeout(()=>{const pk=adPeek&&isAd();adPeek=false;const g0=cfg.gl;if(pk)cfg.gl='sun';buildVillain();cfg.gl=g0;updFace();updQuote();
+ if(pk){B.expr.mode='smug';faceDirty=true;say('저희가 갑인 거 아시죠?^^',2.6);pkT=setTimeout(()=>{if(state==='setup'&&isAd()){buildVillain();updFace()}},2700)}else say(cq()||(isAd()?pick(rankOf().l):traitsOf()[0].q),2.6);tick()},60)}
 function chipGroup(sel,fn){$(sel).onclick=e=>{const b=e.target.closest('.cb');if(!b)return;au();sfx('tap');fn(b.dataset.id);preview()}}
-chipGroup('#ranks',id=>{const t0=tierOf(cfg.rank);cfg.rank=id;if(isDn()&&tierOf(id)!==t0)renderQC();$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
+let adPeek=false;
+chipGroup('#ranks',id=>{const t0=tierOf(cfg.rank);cfg.rank=id;applyRel();if(id==='ad'&&!isDn()){adPeek=true;sfx('ding');buzz([15,40,15])}if(isDn()&&tierOf(id)!==t0)renderQC();$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#traits',id=>{const i=cfg.traits.indexOf(id);if(i>=0){if(cfg.traits.length>1)cfg.traits.splice(i,1)}else{cfg.traits.push(id);if(cfg.traits.length>2)cfg.traits.shift()}$$('#traits .cb').forEach(b=>b.setAttribute('aria-pressed',cfg.traits.includes(b.dataset.id)))});
 chipGroup('#bodies',id=>{cfg.body=id;$$('#bodies .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#glasses',id=>{cfg.gl=id;$$('#glasses .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 chipGroup('#hairs',id=>{cfg.hair=id;$$('#hairs .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.g=b.dataset.g;if(!HAIR[cfg.g].find(h=>h[0]===cfg.hair))cfg.hair=HAIR[cfg.g][0][0];renderSetup();preview()};
-$('#rand').onclick=()=>{au();sfx('pop');{const dc=$('#rand .dc');if(dc&&dc.animate)dc.animate([{transform:'rotate(0) scale(1)'},{transform:'rotate(720deg) scale(1.4)'},{transform:'rotate(720deg) scale(1)'}],{duration:550,easing:'ease-out'})}cfg.rank=pick(RANKS).id;cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
+$('#rand').onclick=()=>{au();sfx('pop');{const dc=$('#rand .dc');if(dc&&dc.animate)dc.animate([{transform:'rotate(0) scale(1)'},{transform:'rotate(720deg) scale(1.4)'},{transform:'rotate(720deg) scale(1)'}],{duration:550,easing:'ease-out'})}cfg.rank=pick(RANKS.filter(r=>!(isDn()&&r.id==='ad'))).id;applyRel();cfg.g=Math.random()<.5?'m':'f';cfg.body=pick(BODY)[0];cfg.gl=pick(GLS)[0];cfg.hair=pick(HAIR[cfg.g])[0];const T=trList(),a=pick(T).id;cfg.traits=Math.random()<.5?[a]:[a,pick(T.filter(x=>x.id!==a)).id];renderSetup();preview()};
 $('#vibes').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;cfg.vibe=b.dataset.v;$$('.vb').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRoom();drawWB();mood()};
 $('#sido').onchange=e=>{cfg.sido=e.target.value;fillArea();drawSky();drawWB();tick()};
 $('#area').onchange=e=>{cfg.area=e.target.value;drawSky();drawWB();tick()};
@@ -70,7 +73,7 @@ function trayHint(){const k=LS.get('trayHint',0);if(k>=2)return;setTimeout(()=>{
  trayAuto=true;n.scrollTo({left:Math.min(190,n.scrollWidth-n.clientWidth),behavior:'smooth'});toast(`무기 ${W.length}개! 옆으로 넘겨봐 👉`);
  setTimeout(()=>{n.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>trayAuto=false,700)},1000);LS.set('trayHint',k+1)},1600)}
 function renderTray(){const wk=B?new Set(B.tr.flatMap(x=>x.wk)):new Set();let n=0;
- const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':'<i class="lk">광고</i>'):''}<b class="cd"></b></button>`};
+ const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':'<i class="lk">광고</i>'):''}<b class="cd"></b></button>`};
  $('#tray').innerHTML=['b','a'].map(c=>`<span class="sep ${c}">${CATN[c]}</span>`+W.filter(w=>w.cat===c).sort((a,b)=>c==='a'?freeA.includes(b.id)-freeA.includes(a.id):0).map(btn).join('')).join('');
  W.forEach((w,i)=>{const b=$('#w-'+w.id);b.onclick=()=>pickW(i)});requestAnimationFrame(trayFit)}
 function pickW(i){const w=W[i];if(!w)return;pickT=t;if(!unlocked(w)){openAd(w);return}wi=i;$$('#tray .wb').forEach(b=>b.setAttribute('aria-pressed',b.id==='w-'+w.id));sfx('tap');const b=$('#w-'+w.id);if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -233,10 +236,11 @@ function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').
  if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
-function begin(){au();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play')toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
- shout(pick(INTRO),2.2);catchN=0;quoteT=-99;setTimeout(()=>{if(state!=='play')return;const q=cqv(1,0);if(q){shout(q,2.6);setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick(['아 또 시작이다…','저 말 진짜 듣기 싫다…','(한숨)…']),1.6)},1500)}else if(t-lastHit>1)say(B.tr[0].q,2.4)},2300);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
+function begin(){au();applyRel();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play')toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
+ const AM=isAd(),D0=AM?2900:0;if(AM)adIntro();setTimeout(()=>{if(state==='play')shout(pick(INTRO),2.2)},D0);catchN=0;quoteT=-99;setTimeout(()=>{if(state!=='play')return;const q=cqv(1,0);if(q){shout(q,2.6);setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick(['아 또 시작이다…','저 말 진짜 듣기 싫다…','(한숨)…']),1.6)},1500)}else if(t-lastHit>1)say(AM?pick(B.pool):B.tr[0].q,2.4)},2300+D0);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
 $('#go').onclick=()=>begin();
-function toSetup(){stopBGM();state='setup';resetGame();renderSetup();$('#setup').classList.add('on');stage.classList.add('hidehud');say(cq()||B.tr[0].q,2.6)}
+function adIntro(){talkUntil=0;bub.classList.remove('on');const d=document.createElement('div');d.className='adbn';d.innerHTML='<i></i><div><b>⚠️ 히든 모드 발동</b><strong>광고주 참교육</strong><small>지금까지 받은 수정 요청,<br>오늘 다 돌려드립니다</small></div>';stage.appendChild(d);sfx('warn');buzz([80,60,80,60,120]);shake=.25;setTimeout(()=>sfx('warn'),900);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},2600)}
+function toSetup(){stopBGM();state='setup';resetGame();renderSetup();$('#setup').classList.add('on');stage.classList.add('hidehud');say(cq()||(isAd()?pick(B.pool):B.tr[0].q),2.6)}
 
 /* ================= input ================= */
 function press(x,y){if(state!=='play')return;

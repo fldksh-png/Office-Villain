@@ -6,7 +6,7 @@ const ZT={face:['','볼 빨개짐','판다 눈 등극!','볼에 반창고 철썩
 const ZTH=[0,45,120,230];
 const HAIRC={m:['#2a2a2a','#3b2a20','#5c5c5c'],f:['#3a2418','#5a3320','#2a1a14']};
 function rankOf(){return RANKS.find(r=>r.id===cfg.rank)||RANKS.find(r=>r.id==='b')}
-const isDn=()=>cfg.rel==='dn',trList=()=>isDn()?TRAITS_DN:TRAITS;
+const isAd=()=>cfg.rank==='ad'&&cfg.rel!=='dn',isDn=()=>cfg.rel==='dn',trList=()=>isDn()?TRAITS_DN:TRAITS;
 function resTr(x){if(!x.qs)return x;const q=x.qs[tierOf(cfg.rank)];return {...x,q,l:[q,...x.l]}}
 function traitsOf(){const T=trList(),l=cfg.traits.map(id=>T.find(x=>x.id===id)).filter(Boolean);return (l.length?l:[T[0]]).map(resTr)}
 function displayName(share){if(share)return '그분';return (cfg.name||'').slice(0,4)||rankOf().n}
@@ -20,7 +20,7 @@ function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(
  const hc=cfg.hair==='perm'&&cfg.g==='m'?'#3b2a20':['e','b','ceo','bj','sj'].includes(rk.id)&&cfg.g==='m'?'#5c5c5c':HAIRC[cfg.g][0];
  const nm=(cfg.name||'').slice(0,4);B=buildChar({g:cfg.g,body:cfg.body,gl:cfg.gl,hair:cfg.hair,o,card:rk.card&&!nm,label:rk.n,hc,mu:(rk.id==='e'||rk.id==='ceo')&&cfg.g==='m',tag:nm||rk.n,tagRank:nm?rk.n:''});
  B.rk=rk;B.tr=traitsOf();B.ch.hc=hc;S.add(B.g);B.gl0=B.glasses;
- B.pool=[...(isDn()?DN_RL[tierOf(rk.id)]:rk.l),...B.tr.flatMap(x=>x.l)];
+ B.pool=isAd()?rk.l.slice():[...(isDn()?DN_RL[tierOf(rk.id)]:rk.l),...B.tr.flatMap(x=>x.l)];
  HPM=Math.round(2400*rk.hp);hp=HPM}
 const catches=()=>[cfg.catch,cfg.catch2].map(x=>(x||'').trim()).filter(Boolean);
 const cq=(p=1)=>{const c=catches();return c.length&&Math.random()<p?pick(c):null};
@@ -32,7 +32,7 @@ function cqv(p=1,lv){const q=cq(p);if(!q)return null;catchN++;
  if(state==='play'&&catchN>=2&&t-quoteT>9&&Math.random()<.45){quoteT=t;const n=catchN;setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick([`또 ‘${q10(q)}’ 시작이다…`,`오늘만 ${n}번째ㅋㅋ`,`‘${q10(q)}’ 나왔다ㅋㅋ`,(isDn()?`저 말 또 나왔어…`:`저 말 또 하셨어…`)]),1.8)},1200)}
  return morphQ(q,lv)}
 const boss=()=>displayName()+(isDn()?'':'님');
-function koLine(){const lo=B.tr.flatMap(x=>x.lo||[]);return lo.length&&Math.random()<.6?pick(lo):pick(LOW)}
+function koLine(){const lo=isAd()?[]:B.tr.flatMap(x=>x.lo||[]);return lo.length&&Math.random()<.6?pick(lo):pick(LOW)}
 const vLine=()=>recOn?pick(['(존댓말) 네네 알겠습니다~','하하 제가 언제 그랬나요?','저는 늘 직원분들 편이에요^^','오해가 있으셨나 봐요~']):(cqv(.4)||pick(B.pool));
 const isWeak=w=>B.tr.some(x=>x.wk.includes(w.id));
 
@@ -95,7 +95,7 @@ function react(w,p,side,big,z){
  sp.bvx-=p*2.2;sp.bvz+=side*p*2;sp.hvx-=p*3;sp.hvz+=side*p*3.4;sp.svq+=p*3;sp.vaL+=rnd(-1,1)*p*7;sp.vaR+=rnd(-1,1)*p*7;sp.vpz+=p*1.1;
  let v=big?'launch':pick(['wobble','wobble','flat','hop','wobble']);
  if(['wrench','knuckle','keyboard','jug','stamp','box'].includes(w.id))v=big?'launch':pick(['flat','hop','wobble']);
- if(['slap','hair','kick','poke','board','corp','aircon','water','pot'].includes(w.id)&&!big)v='wobble';
+ if(['slap','gajil','hair','kick','poke','board','corp','aircon','water','pot'].includes(w.id)&&!big)v='wobble';
  if(w.id==='chair')v='none';
  if(v==='flat')sp.vfl+=p*2.6;
  if(v==='hop'&&hopY<.05)hopV=1.4+p*.4;
@@ -118,7 +118,7 @@ function doHit(w,tg,lvl=0){
  const dmg=w.d*mult;finisher=w.id;faceDirty=true;if(lvl>=2)snapCand(lvl===3?3:2);midCand();
  zoneDmg(z,dmg);if(weak)weakHits++;
  addDop(.8+(weak?1.6:0)+(big?6:0)+(w.id!==lastW&&combo>2?1.5:0)+(stun?.8:0));lastW=w.id;
- const side=w.id==='slap'?slapSide:clamp(pt.x*2,-1,1);
+ const side=(w.id==='slap'||w.id==='gajil')?slapSide:clamp(pt.x*2,-1,1);
  try{WFX[w.id]&&WFX[w.id](tg,pt,big,z)}catch(e){console.error(e)}
  const p=w.p*(1+Math.min(combo,40)*.012)*(crit?1.6:1)*(big?1+lvl*.5:1);
  react(w,p,side,lvl===3,z);if(lvl&&lvl<3){sp.vpz+=2*lvl;twT+=Math.PI*2}
@@ -131,7 +131,7 @@ function doHit(w,tg,lvl=0){
  else if(fever){pop(pick(w.fx),sx+rnd(-40,40),sy+rnd(-40,20),'pow fev');sfx('fevhit');burst(pt,'conf',8,2.2,{l:.7});burst(pt,'star',4,2.4);hs=Math.max(hs,.03)}
  else{pop(crit?'크리티컬!':pick(w.fx),sx+rnd(-20,20),sy+rnd(-30,10),'pow'+(crit?' r':(['wrench','paper','keyboard','poke','jug','stamp','pot'].includes(w.id)||fever)?' r':['water','aircon'].includes(w.id)?' b':''));
   if(crit){flash(.5);sfx('crit');buzz(35);ts=.35;slowT=.15}else buzz(12);
-  if(Math.random()<.3&&tapedT<=0&&!['corp','box'].includes(w.id))say(cq(.3)||(hp<HPM*.3&&Math.random()<.5?pick(LOW):Math.random()<.55?pick(isDn()&&DN_RE[w.id]||w.re):pick(HITS)),1.3)}
+  if(Math.random()<.3&&tapedT<=0&&!['corp','box'].includes(w.id))say(cq(.3)||(hp<HPM*.3&&Math.random()<.5?pick(LOW):Math.random()<.55&&!isAd()?pick(isDn()&&DN_RE[w.id]||w.re):pick(HITS)),1.3)}
  if(weak)pop('약점! ×2',sx+rnd(-40,40),sy-60,'pow wk');
  if(tired<.75&&Math.random()<.08)pop('적응함… 무기 바꿔!',sx+rnd(-50,50),sy+40,'rw bad');
  if(stun&&Math.random()<.5)pop('무방비 ×2',sx+rnd(-40,40),sy+50,'pow wk');

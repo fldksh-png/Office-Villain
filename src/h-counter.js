@@ -1,12 +1,13 @@
 
 /* ================= counter duel (action only: tap-destroy / mash / swipe-away) ================= */
 const CT_UP={barrage:{ttl:'업무 폭탄 투척',it:'paper'},alerts:{ttl:'단톡방 알림 폭주',al:['팀장님: 확인했어요?','팀장님: 지금 통화 가능?','팀장님: 회의 5분 전','팀장님: 이거 급해요','팀장님: (사진)','팀장님: 내일 아침 보고']},push:{ttl:'야근 밀어붙이기',push:'오늘 야근 가능?'},call:{ttl:'주말 출근 전화'},quote:{ttl:'말버릇 폭격'}};
-const ctGen=()=>isDn()?DN.CT:CT_UP;
+const CT_AD={barrage:{ttl:'수정 요청 폭탄',it:'paper'},alerts:{ttl:'광고주 카톡 폭주',al:AD.AL},push:{ttl:'처음 거로 갈게요',push:'처음 거로'},call:{ttl:'광고주 새벽 전화'},quote:{ttl:'갑질 멘트 폭격'}};
+const ctGen=()=>isDn()?DN.CT:isAd()?CT_AD:CT_UP;
 let CALLS=['주말에 잠깐 나올 수 있지?','토요일 오전에만 잠깐~','일요일에 자료 하나만 봐줘','이번 주말 워크숍 알지?','쉬는 날 미안한데~ 급한 건이라','지금 통화 가능?'];
 function counterPlan(){if(B.plan)return B.plan;const base=['barrage','alerts','push'],nw=['call','quote'],t1=B.tr[0]?B.tr[0].ct:pick(base);
  const a=Math.random()<.55?t1:pick(nw);let pool=[...base,...nw,...nw].filter(x=>x!==a);if(catches().length)pool.push('quote');pool=pool.filter(x=>x!==a);
  B.plan=[a,pick(pool)];return B.plan}
-function counterTrait(type){return B.tr.find(x=>x.ct===type)||null}
+function counterTrait(type){if(isAd())return null;return B.tr.find(x=>x.ct===type)||null}
 /* --- thrown item meshes (one per trait theme) --- */
 const itTex={paper:textTex(['긴급!!'],160,80,'#ff3b30','#ffffff','900 44px '+FONT),invite:textTex(['회의 초대'],200,80,'#7a3fb0','#ffffff','900 38px '+FONT),folder:textTex(['업무'],160,80,'#d9a21b','#1b1b1b','900 46px '+FONT),red:textTex(['다시!'],160,80,'#ffffff','#e8251a','900 48px '+FONT)};
 function mkItem(kind){const g=new THREE.Group();
@@ -27,7 +28,7 @@ function queueCounter(){if(counter||state!=='play')return;endCharge(true);
  setFever(false);if(mTimer){setMus(4)}regen=false}
 function counterStart(){const c=counter;c.phase='play';c.T=0;$('#warnB').classList.remove('on');stage.classList.remove('warn');
  const tr=c.tr,gen=ctGen()[c.type];$('#mg').classList.add('on');$('#mgT').textContent=(tr?tr.ttl:gen.ttl);
- $('#mgS').textContent=(tr&&tr.mgs)||{barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:tgOf(c.tr).mgs,call:isDn()?'전화 오면 밀어서 거절! 하나라도 놓치면 주말 반납':'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
+ $('#mgS').textContent=(tr&&tr.mgs)||{barrage:'날아오는 거 전부 탭해서 부숴! 3번 맞으면 야근',alerts:'알림을 탭해서 지워! 6개 쌓이면 끝',push:tgOf(c.tr).mgs,call:isDn()?'전화 오면 밀어서 거절! 하나라도 놓치면 주말 반납':isAd()?'전화 오면 밀어서 거절! 하나라도 놓치면 새벽 작업':'전화 오면 밀어서 거절! 하나라도 놓치면 주말 출근',quote:'날아오는 말버릇을 탭해서 터뜨려! 3번 맞으면 야근'}[c.type];
  $('#mgLife').innerHTML=c.type==='barrage'||c.type==='quote'?'<i></i><i></i><i></i>':'';if(c.type==='call'){c.need=3;c.spawn=.4;c.ph0=B.phone.visible;B.phone.visible=true;c.loseTxt=isDn()?'주말<br>반납':'주말 출근<br>확정'}
  $('#tug').classList.toggle('on',c.type==='push');if(c.type==='push'){const g=tgOf(tr);$('#tug .tlx').textContent=g.l;$('#tugN').textContent=g.r;c.loseTxt=g.lose;shout(g.say||(tr?tr.push+'! 오늘 야근 가능?':'오늘 야근 가능?'),2.2)}
  if(tr&&tr.lose)c.loseTxt=tr.lose;
@@ -40,7 +41,7 @@ function counterTap(x,y){const c=counter;if(!c||c.phase!=='play')return false;co
  if(c.type==='push'){c.p=Math.min(1.05,c.p+.07/Math.max(.8,c.cs*.9));sfx('mash');buzz(8);const k=$('#mash');k.style.animation='none';void k.offsetWidth;k.style.animation='';
   if(Math.random()<.35)pop(pick(tgOf(c.tr).pw),px+rnd(-30,30),py-20,'pow w');return true}
  return true}
-function spawnAlert(){const c=counter,el=document.createElement('div'),tr=c.tr,txts=tr&&tr.al?tr.al:ctGen().alerts.al;el.className='al';
+function spawnAlert(){const c=counter,el=document.createElement('div'),tr=c.tr,txts=isAd()?AD.AL:tr&&tr.al?tr.al:ctGen().alerts.al;el.className='al';
  const r=stage.getBoundingClientRect(),w=Math.min(250,r.width*.64);el.style.left=rnd(8,Math.max(10,r.width-w-8))+'px';el.style.top=rnd(150,Math.max(160,r.height-120))+'px';
  const tx=pick(txts),nm=tx.includes(':')?boss():'알림';el.innerHTML=`<small>${esc(nm==='알림'?'메신저':'단톡방 · '+nm)} · 방금</small>${esc(tx.includes(':')?tx.split(':').slice(1).join(':').trim():tx)}`;
  el.style.setProperty('--r',rnd(-5,5)+'deg');el.style.transform=`rotate(${rnd(-4,4)}deg)`;
@@ -72,7 +73,7 @@ function rollWarn(fin){const all=isDn()?DN.ROLL:['업무 폭탄 투척','단톡�
  rollWarn.iv=setInterval(()=>{k++;if(k>=12){clearInterval(rollWarn.iv);el.textContent=fin;el.classList.remove('roll');sfx('pop');buzz(30);return}el.textContent=all[k%all.length];el.classList.add('roll');sfx('tap')},85);el.textContent=all[0]}
 function qLife(){const c=counter;$('#mgLife').innerHTML='<i></i>'.repeat(Math.max(0,c.lives))+'<i class="x"></i>'.repeat(3-Math.max(0,c.lives))}
 function spawnQuote(){const c=counter,r=stage.getBoundingClientRect(),el=document.createElement('div');el.className='qb tlb';
- const q=(c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.innerHTML='<i class="qe">💢</i>'+esc(q);
+ const q=(!isAd()&&c.tr&&c.tr.l&&Math.random()<.7)?pick(c.tr.l):(catches().length&&Math.random()<.8)?pick(catches()):pick(B.pool);el.innerHTML='<i class="qe">💢</i>'+esc(q);
  const [hx,hy]=scr(B.headG.localToWorld(new V3(0,-.1,.4)));el.style.left=hx+'px';el.style.top=hy+'px';const du=Math.max(1.05,1.7/c.cs);el.style.setProperty('--d',du+'s');
  $('#alerts').appendChild(el);c.cards.push(el);c.throwT=.25;sfx('whoosh');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const fx=rnd(r.width*.2,r.width*.8),fy=rnd(r.height*.3,r.height*.72),w=el.offsetWidth,h=el.offsetHeight;tailTo(el,fx-w/2,fy-h/2,w,h,hx,hy,30);el.style.left=fx+'px';el.style.top=fy+'px';el.classList.add('go')}));

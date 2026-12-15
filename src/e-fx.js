@@ -123,6 +123,7 @@ const MUS={1:{bpm:134,roots:[0,5,0,7],ch:[[0,4,7],[5,9,12],[0,4,7],[7,11,14]],me
  2:{bpm:152,roots:[0,5,0,7],ch:[[0,4,7],[5,9,12],[0,4,7],[7,11,14]],mel:[12,11,12,7,9,7,4,7,9,null,12,14,12,null,9,null,7,9,11,12,14,12,11,9,7,5,4,2,0,null,7,null],dr:1},
  3:{bpm:162,roots:[9,5,7,4],ch:[[9,12,16],[5,9,12],[7,11,14],[4,8,11]],mel:[16,15,16,12,9,12,16,null,17,16,14,12,11,null,14,null,14,12,11,12,9,11,12,14,16,null,20,null,16,null,null,null],dr:2},
  4:{bpm:176,roots:[2,2,3,1],ch:[[2,5,9],[2,5,9],[3,7,10],[1,4,8]],mel:[14,null,14,13,14,null,17,null,14,null,14,13,14,null,20,null,15,null,15,14,15,null,19,null,13,null,16,null,19,null,22,null],dr:2},
+ 7:{bpm:146,roots:[4,4,0,11],ch:[[4,7,11],[4,7,11],[0,4,7],[11,15,18]],mel:[16,null,16,19,null,16,21,null,16,null,16,14,null,16,12,null,16,null,16,19,null,16,23,21,19,null,16,null,14,null,11,null],dr:2},
  6:{bpm:168,roots:[0,9,5,7],ch:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],mel:[],dr:3},
  5:{bpm:96,roots:[0,9,5,7],ch:[[0,4,7],[9,12,16],[5,9,12],[7,11,14]],mel:[12,null,16,null,19,null,16,null,21,null,19,16,17,null,null,null,17,null,21,null,24,null,21,null,19,null,17,16,14,null,null,null],dr:0}};
 let musK=1;
@@ -167,8 +168,9 @@ function sched(step,tm){if(musK===6)return schedFever(step,tm);if(musK<=2)return
  if(M.dr>=1){if(s%4===0)drum('k',tm);if(s===2||s===6)drum('s',tm);drum('h',tm)}
  if(M.dr>=2&&s%2===1)drum('h',tm+60/M.bpm/4)}
 function bgmTick(){if(!AC)return;const spb=60/MUS[musK].bpm/2;if(mNext<AC.currentTime-.2)mNext=AC.currentTime+.05;while(mNext<AC.currentTime+.12){try{sched(mStep,mNext)}catch(e){console.error("BGM",e.message)}mNext+=spb;mStep++}}
-function startBGM(k){if(k)musK=k;if(!AC||!opt.bgm)return;mNext=AC.currentTime+.08;mStep=0;clearInterval(mTimer);mTimer=setInterval(bgmTick,25)}
-function setMus(k){musK=k}
+const adMus=k=>(typeof isAd==='function'&&isAd()&&k<=3)?7:k;
+function startBGM(k){if(k)musK=adMus(k);if(!AC||!opt.bgm)return;mNext=AC.currentTime+.08;mStep=0;clearInterval(mTimer);mTimer=setInterval(bgmTick,25)}
+function setMus(k){musK=adMus(k)}
 function stopBGM(){clearInterval(mTimer);mTimer=0}
 function fanfare(){if(!AC||!opt.bgm)return;const s=AC.currentTime+.05;[[72,0],[76,.14],[79,.28],[84,.42]].forEach(([m,d])=>note('square',m,s+d,.16,.06));[72,76,79,84].forEach(m=>note('triangle',m,s+.6,1.2,.07));note('triangle',48,s+.6,1.2,.25)}
 function jingle(kind){if(!AC||!opt.bgm)return;const s=AC.currentTime+.05;

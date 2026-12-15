@@ -23,7 +23,13 @@ function hand(col=SKIN,sleeve){const g=new THREE.Group();const p=part(SP(.15,18,
  return g}
 function fist(col=SKIN){const g=new THREE.Group();const f=part(SP(.17,18,14),col,{ol:.014});f.scale.set(1.1,.9,.9);g.add(f);
  for(let i=0;i<4;i++)at(part(SP(.055,10,8),col,{ol:.01}),-.12+i*.08,-.13,.07,g);at(part(CY(.15,.15,.08,16),0xffffff,{ol:.012}),0,.2,0,g);at(part(CY(.16,.17,.25,16),0x2e3650,{ol:.014}),0,.36,0,g);return g}
+const gajilTex=(()=>{const c=cvs(256,512),x=c.getContext('2d');x.fillStyle='#fff8e1';x.fillRect(0,0,256,512);x.strokeStyle='#e0cf9e';x.lineWidth=4;for(let y=30;y<512;y+=46){x.beginPath();x.moveTo(0,y);x.lineTo(256,y);x.stroke()}
+ [64,192].forEach(cx=>{x.save();x.translate(cx,256);x.rotate(-Math.PI/2);x.fillStyle='#e8251a';x.font='900 120px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('계약서',0,0);x.restore()});
+ const t=new THREE.CanvasTexture(c);return t})();
 const MK={
+ gajil(){const g=new THREE.Group();const r=part(CY(.085,.085,.7,20),0xffffff,{ol:.012});r.material=toon(0xffffff,gajilTex);g.add(r);
+  [-1,1].forEach(s=>at(part(CY(.088,.088,.03,20),0xe9d9a8,{ol:.006}),0,s*.33,0,g));
+  const st=part(CY(.07,.07,.025,20),0xe8251a,{ol:.008});st.rotation.x=Math.PI/2;at(st,0,.22,.085,g);g.rotation.z=.2;g.scale.setScalar(1.6);return g},
  slap(){const h=hand();h.scale.setScalar(1.25);return h},
  knuckle(){return fist()},
  hair(){const h=hand();h.children.slice(1,5).forEach(f=>{f.rotation.x=.9;f.position.z+=.06});return h},
@@ -139,6 +145,7 @@ function meltIce(){const g=B.ice;if(!g)return;B.ice=null;let a=0;addFx(g,dt=>{a+
 function attack(cx,cy,tg){
  const w=W[wi];tg=tg||target(cx,cy,w);const wp=wpOf(tg),hit=()=>doHit(w,tg);
  switch(w.id){
+ case 'gajil':{slapSide=-slapSide;const h=MK.gajil();h.rotation.z=slapSide*-.5;sweep(h,wp,hit,slapSide);break}
  case 'slap':{slapSide=-slapSide;const h=MK.slap();h.rotation.z=slapSide*-.3;sweep(h,wp,hit,slapSide);break}
  case 'knuckle':{const m=MK.knuckle();m.scale.setScalar(1.15);const sd=Math.random()<.5?-1:1;m.rotation.set(.45,0,sd*.18);const hp_=v=>()=>B.headG.localToWorld(v.clone());moveHit(m,hp_(new V3(sd*.18,1.45,.42)),hp_(new V3(sd*.04,.6,.2)),.1,mm=>{hit(mm);sp.vfl+=6;shake=Math.max(shake,.18);burst(B.headG.localToWorld(new V3(0,.5,.15)),'star',6,1.4)},new V3(0,.7,.15),.09);break}
  case 'hair':{const m=MK.hair();m.rotation.z=Math.PI;const sd=tg.lp.x>=0?1:-1;moveHit(m,()=>wp().add(new V3(sd*.7,.9,.4)),()=>wp().add(new V3(0,.16,.05)),.08,hit,new V3(sd*1.1,.9,.6),.06);break}
@@ -193,7 +200,11 @@ function acBlow(dur,strong){if(!acUnit)return;const fl=acUnit.userData.flap,led=
   if(a<dur+.4)return true;led.material.color.setHex(0x2fd36b);$('#frost').classList.remove('blow');return false})}
 
 /* ================= per-weapon hit effects ================= */
-const WFACE={slap:['x','tongue','cry'],knuckle:['o','x'],hair:['cry','shock'],kick:['o','cry'],poke:['shock','o'],stapler:['o','scared'],postit:['shock','o'],tape:['shock'],namecard:['o','scared'],keyboard:['x','stun','shock'],slipper:['x','tongue'],cup:['shock','cry'],wrench:['x','stun'],board:['x','tongue'],paper:['cry','o'],jug:['x','stun','o'],pot:['shock','x','cry'],box:['shock'],stamp:['x','stun'],copier:['scared','o'],water:['shock','cry'],aircon:['scared','shock'],chair:['shock','o'],resign:['scared','shock'],corp:['happy']};
+const WFACE={gajil:['x','shock','cry'],slap:['x','tongue','cry'],knuckle:['o','x'],hair:['cry','shock'],kick:['o','cry'],poke:['shock','o'],stapler:['o','scared'],postit:['shock','o'],tape:['shock'],namecard:['o','scared'],keyboard:['x','stun','shock'],slipper:['x','tongue'],cup:['shock','cry'],wrench:['x','stun'],board:['x','tongue'],paper:['cry','o'],jug:['x','stun','o'],pot:['shock','x','cry'],box:['shock'],stamp:['x','stun'],copier:['scared','o'],water:['shock','cry'],aircon:['scared','shock'],chair:['shock','o'],resign:['scared','shock'],corp:['happy']};
+function estSheet(){const r=stage.getBoundingClientRect(),e=document.createElement('div');e.className='est';
+ e.innerHTML='<b>견 적 서</b><p><span>수정 30회</span><i>₩3,000,000</i></p><p><span>새벽 연락</span><i>₩500,000</i></p><p><span>“처음 거로”</span><i>₩∞</i></p><u>추가 견적 청구!!</u>';stage.appendChild(e);
+ const [hx,hy]=scr(B.headG.localToWorld(new V3(0,B.R0*.9,0))),hb=$('#hud').getBoundingClientRect().bottom-r.top;e.style.left=clamp(hx-e.offsetWidth/2,8,r.width-e.offsetWidth-8)+'px';e.style.top=clamp(hy-e.offsetHeight*.7,hb+8,r.height-e.offsetHeight-150)+'px';
+ [.5,.75,1].forEach(d=>setTimeout(()=>sfx('tap'),d*1000));setTimeout(()=>{sfx('stamp');shake=.3;buzz(60)},1250);setTimeout(()=>e.remove(),2600)}
 function headUV(tg){if(tg.obj===B.head&&tg.uv)return [tg.uv.x*FW,(1-tg.uv.y)*FH];return [256+rnd(-50,50),300+rnd(-40,40)]}
 function torsoDecal(kind,tg){const x=B.tx,px=tg.uv&&tg.obj===B.torso?tg.uv.x*1024:512+rnd(-120,120),py=tg.uv&&tg.obj===B.torso?(1-tg.uv.y)*512:200+rnd(-60,80);
  if(kind==='coffee'){x.fillStyle='rgba(90,52,24,.7)';for(let i=0;i<7;i++){x.beginPath();x.arc(px+rnd(-50,50),py+rnd(-36,36),rnd(10,36),0,7);x.fill()}x.fillRect(px-6,py,12,rnd(60,140))}
@@ -247,6 +258,7 @@ function puddle(){const m=new THREE.Mesh(new THREE.CircleGeometry(1,28),basic(0x
 function wonOrbit(){const n=3,ms=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.22,.22),basic(0xffffff,{map:wonTex,transparent:true,depthWrite:false}));S.add(m);ms.push(m)}let a=0;
  addFx(null,dt=>{a+=dt;const c=B.headG.localToWorld(new V3(0,.1,0));ms.forEach((m,i)=>{const an=a*4+i/n*Math.PI*2;m.position.set(c.x+Math.cos(an)*.55,c.y+.35+Math.sin(a*6+i)*.05,c.z+Math.sin(an)*.55);m.lookAt(C.position)});if(lureT>0)return true;ms.forEach(m=>S.remove(m));return false})}
 const WFX={
+ gajil(tg,pt,big){const [px,py]=headUV(tg);faceDecal(B.F,'red',px,py);B.expr.blush=Math.min(1,B.expr.blush+(big?.6:.16));sp.hvy+=slapSide*(big?20:12);burst(pt,'spark',big?18:5,1.5,{mat:'gold'});sfx('slap');if(big){spinT+=Math.PI*4*slapSide;torsoDecal('paper',tg);estSheet()}},
  slap(tg,pt,big){const [px,py]=headUV(tg);faceDecal(B.F,'hand',px,py,slapSide);B.expr.blush=Math.min(1,B.expr.blush+(big?.6:.14));sp.hvy+=slapSide*(big?20:11);burst(pt,'drop',big?14:5,1.6,{mat:'red'});if(big)spinT+=Math.PI*4*slapSide},
  knuckle(tg,pt,big){addLump(tg,big);burst(pt,'star',big?16:6,2.2);sp.svq+=big?8:3},
  hair(tg,pt,big){hairPull+=big?6:1;for(let i=0;i<(big?8:3);i++){const s=new THREE.Mesh(CY(.006,.006,.2,4),basic(B.ch.hc?new THREE.Color(B.ch.hc).getHex():0x4a4a4a));s.position.copy(pt);S.add(s);toDebris(s,new V3(rnd(-1,1),rnd(1,2),rnd(.5,1.2)),.01,{fl:1,lay:'flat'})}
