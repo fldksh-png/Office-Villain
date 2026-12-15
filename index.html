@@ -3037,7 +3037,7 @@ const SKF={
    if(a<11)return true;S.remove(u);S.remove(ex.g);S.remove(st);B.g.position.x=0;return false});
   skPose=()=>{B.body.rotation.x+=bowS;B.g.rotation.y=twC+lookS;if(bowS>.15){for(let i=0;i<2;i++)setArm(B,i,-.4,(i?1:-1)*.15,-1.4)}};
   const exSay=(html,life)=>{const p=ex.g.getWorldPosition(new V3());return skSay('<b class="who">👔 상무님</b>'+html,p.clone().add(new V3(0,2.05,0)),life,'say exec',p.clone().add(new V3(0,1.75,0)))};
-  const card=()=>{const e=skDom('<small>명함</small><b>광고주 님</b><p><s>마케팅 팀장</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
+  const card=()=>{const nm=displayName().replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const e=skDom('<small>명함</small><b>'+nm+' 님</b><p><s>갑</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
   return [[[0,()=>{sfx('ding');toast('띵~ 임원 엘리베이터 도착',true)}],[.55,()=>{doorT=1;sfx('door')}],
    [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.6,0,.05),.75,()=>{ex.g.rotation.y=-.6})}],
    [1.3,()=>{look=.35;bow=.32;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
