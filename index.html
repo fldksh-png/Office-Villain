@@ -1750,7 +1750,7 @@ function npcQuip(big){if(counter||t<quipT||!big||Math.random()>.8||!npcs.length)
 function tailTo(el,bx,by,w,h,tx,ty,m=26){const sd=ty>by+h*.5?'b':'t',o=clamp(tx-bx,Math.min(m,w/2),Math.max(w-m,w/2)),dx=tx-(bx+o),dy=Math.max(10,sd==='b'?ty-(by+h):by-ty),k=clamp(dx/dy,-1.1,1.1);
  if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px');el.style.setProperty('--tx',`calc(50% + ${(k*.55).toFixed(2)} * var(--ts,24px))`)}
 function tailAt(el,p){const[x,y]=scr(p);tailTo(el,el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight,x,y)}
-function npcSay(i,s,d=1.6){const n=npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
+function npcSay(i,s,d=1.6){const n=typeof i==='object'?i:npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
 function scr(v){const p=v.clone().project(C),r=stage.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height]}
 function pop(txt,x,y,cls){const d=document.createElement('div');d.className=cls;d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--r',rnd(-16,16)+'deg');fxl.appendChild(d);setTimeout(()=>d.remove(),1100)}
 let toastT=0;function toast(s,big){const e=$('#toast');e.textContent=s;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?1800:1300)}
@@ -2866,9 +2866,9 @@ const SKF={
   return [[[0,()=>{sfx('ding');toast('띵~ 칼퇴 엘리베이터 도착',true)}],[.15,()=>{vxT=.75;hopV=1.6}],[.5,()=>{doorT=1;sfx('door')}],
    [.6,()=>walk(ppl[0],a)],[.9,tryIn],[1.2,()=>{bounce('삐-!',.2);shout(L_('어? 왜 나만?','어? 왜 저만요?'),1)}],
    [1.45,()=>walk(ppl[1],a)],[1.95,tryIn],[2.25,()=>{bounce('삐삐-!!',.2);fv='cry';faceDirty=true}],
-   [2.4,()=>walk(ppl[2],a)],[2.95,()=>{npcSay(1,'여긴 칼퇴 전용이라서요~',1.4)}],
+   [2.4,()=>walk(ppl[2],a)],[2.55,()=>{const [hx]=scr(B.headG.getWorldPosition(new V3())),pp=ppl.slice().sort((a,b)=>Math.abs(scr(b.getWorldPosition(new V3()))[0]-hx)-Math.abs(scr(a.getWorldPosition(new V3()))[0]-hx))[0];const m=new THREE.Object3D();m.position.y=1.45;pp.add(m);npcSay({h:m},'여긴 칼퇴 전용이라서요~',1.05)}],
    [3.25,()=>{doorT=0;sfx('door');u.userData.setDisp('▼ 1층 · 퇴근 완료')}],
-   [3.6,()=>{tint('#24306a',.72);ppl.forEach(p=>p.visible=false);toast('…밤 11시',true);sfx('tick')}],
+   [3.6,()=>{bub2T=0;tint('#24306a',.72);ppl.forEach(p=>p.visible=false);toast('…밤 11시',true);sfx('tick')}],
    [4.1,()=>{sfx('ding');doorT=1;u.userData.setDisp('▲ 텅 빈 엘리베이터');shout(L_('이번엔 텅 비었다!','이번엔 텅 비었어요!'),.9)}],
    [4.45,tryIn],[4.8,()=>{u.userData.setDisp('야근자 탑승 불가','#ff3b30');bounce('삐-!!!',.3,1);fv='x';faceDirty=true}],
    [5.1,()=>{doorT=0;sfx('door')}],
@@ -3329,7 +3329,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
  if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);
-  if(B&&state!=='end'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
+  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
    if(ov(x2,y2)){const top2=stage.classList.contains('hidehud')?8:122,c=[[cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp]];const f=c.find(([x,y])=>!ov(x,y)&&y+h2<r.height-60);if(f){x2=f[0];y2=f[1]}}}
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}

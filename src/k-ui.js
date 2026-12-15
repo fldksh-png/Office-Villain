@@ -320,7 +320,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
  if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);
-  if(B&&state!=='end'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
+  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
    if(ov(x2,y2)){const top2=stage.classList.contains('hidehud')?8:122,c=[[cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp]];const f=c.find(([x,y])=>!ov(x,y)&&y+h2<r.height-60);if(f){x2=f[0];y2=f[1]}}}
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}
