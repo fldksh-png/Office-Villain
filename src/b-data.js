@@ -265,6 +265,10 @@ const SK=[
  {id:'mom',n:'엄마 등판! 등짝 스매싱',r:'전설',d:2300,ic:SVG('<circle cx="24" cy="26" r="13" fill="#ffd2ad"/><path d="M11 24c-3-12 8-19 13-17 5-2 16 5 13 17" fill="#4a2f1f"/><path d="M17 24l5 2M31 24l-5 2M20 33q4-3 8 0"/><path d="M10 40l-5 6M38 40l5 6" stroke="#ff5fa2" stroke-width="5"/>')},
  {id:'tug',n:'사내 체육대회 줄다리기',r:'전설',d:2300,ic:SVG('<path d="M4 28h40" stroke="#d8b46a" stroke-width="5"/><circle cx="8" cy="16" r="5" fill="#ffd2ad"/><circle cx="26" cy="16" r="5" fill="#ffd2ad"/><circle cx="40" cy="16" r="5" fill="#ffd2ad"/><path d="M21 13h10M35 13h10" stroke="#2f6fd6" stroke-width="3"/><path d="M8 22l4 18M26 22l4 18M40 22l4 18"/>')}
 ];
+const SK_AD=[
+ {id:'fback',n:'피드백 반사',r:'희귀',ad:1,d:1500,ic:SVG('<ellipse cx="30" cy="24" rx="11" ry="16" fill="#cfe9fb" stroke="#d4a017" stroke-width="4"/><path d="M26 14l-6 10M33 13l-10 17" stroke="#fff" stroke-width="3"/><path d="M4 12h12l-4 4M16 12l-4-4" stroke="#e8251a" stroke-width="3" fill="none"/><rect x="2" y="30" width="15" height="10" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>')},
+ {id:'adexec',n:'임원 등판',r:'희귀',ad:1,d:1500,ic:SVG('<circle cx="24" cy="15" r="9" fill="#ffd2ad"/><path d="M15 14a9 9 0 0 1 18 0" fill="#5c5c5c"/><path d="M10 44c0-12 6-18 14-18s14 6 14 18z" fill="#1f2024"/><path d="M24 27l-3 6 3 9 3-9z" fill="#9b1c31"/><rect x="28" y="34" width="16" height="10" rx="2" fill="#fff" stroke="#e8251a" stroke-width="2"/>')},
+ {id:'enlight',n:'깨달음',r:'전설',ad:1,d:2300,ic:SVG('<circle cx="24" cy="18" r="15" fill="none" stroke="#ffc61a" stroke-width="3"/><circle cx="24" cy="20" r="9" fill="#ffd2ad"/><ellipse cx="21" cy="15" rx="3" ry="1.5" fill="#fff"/><path d="M8 44c2-10 8-14 16-14s14 4 16 14z" fill="#f3e6c4"/><path d="M6 40c6-6 10 0 18-2s12-4 18 2" stroke="#fff" stroke-width="4" fill="none"/>')}];
 
 /* ================= endings ================= */
 // r: 일반 | 희귀 | 히든

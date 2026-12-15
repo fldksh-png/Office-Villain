@@ -208,7 +208,7 @@ let dexTab='sk';
 function renderDex(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dexTab));
  if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
   $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')}
- else{$('#dexc').textContent=`모은 스킬 ${dexS.length} / ${SK.length} · 도파민 게이지를 채우면 랜덤으로 터져요. 전설은 아주 가끔!`;
+ else{$('#dexc').textContent=`모은 스킬 ${dexS.filter(id=>SK.some(s=>s.id===id)).length} / ${SK.length} · 도파민 게이지를 채우면 랜덤으로 터져요. 전설은 아주 가끔!`;
   $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('');
   $$('#dexg .skp').forEach(b=>b.onclick=()=>prevSk(b.dataset.sk))}}
 function prevSk(id){const s=SK.find(x=>x.id===id);const run=()=>{$('#dexo').classList.remove('on');const go=()=>{if(state!=='play'||counter){toast('반격 중엔 미리보기를 못 해요');return}useDop(id,true)};
@@ -231,7 +231,7 @@ setInterval(()=>{crowd=Math.max(300,crowd+Math.round(rnd(-15,40)));tick()},1500)
 /* ================= flow ================= */
 function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').forEach(e=>e.remove());endCharge(true);if(counter)endCounter(null);cleanEnding();clearDebris();covers.forEach(c=>c.remove());covers=[];$('#alerts').innerHTML='';
  koSnap=null;bestSnap=null;startSnap=null;midSnap=null;midT=-9;snapT=-9;hp=HPM;phase=1;combo=0;maxCombo=0;hits=0;specials=0;skills=0;weakHits=0;use={};lastHit=-9;dop=0;regen=false;regenSaid=false;pendKO=false;first=true;
- stunT=0;flinch=0;fv=null;recOn=false;finisher=null;awake=false;usedMom=false;cWon=0;cLost=0;cNext=0;koT=0;resShown=false;endPick=null;hairPull=0;stg=0;
+ stunT=0;flinch=0;fv=null;recOn=false;finisher=null;awake=false;usedMom=false;usedEnl=false;enlDone=false;cWon=0;cLost=0;cNext=0;koT=0;resShown=false;endPick=null;hairPull=0;stg=0;
  zd={};zl={};kickT=0;pokeT=0;earT=0;frozen=0;wetT=0;tapedT=0;lureT=0;lure=null;Object.keys(sp).forEach(k=>sp[k]=0);spinT=spinC=twT=twC=hopY=hopV=0;ts=1;slowT=0;
  if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
