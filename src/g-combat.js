@@ -41,7 +41,7 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  hemi.intensity=ko?.6:phase===3?.36:phase===2?.44:(tod()==='night'?.42:.5);sun.intensity=ko?.66:phase===3?.42:.62;
  S.background.set(ko?0xbfe8dc:phase===3?0x5a4a63:phase===2?0x8fb9b0:0x9ed8c9);
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
-function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase)return;phase=n;
+function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase||state==='skill')return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
  shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
  if(n===2&&B.tie){B.tie.rotation.z=.6}}
