@@ -112,7 +112,7 @@ function doHit(w,tg,lvl=0){
  if(fever)fevT=Math.min(FEVMAX,fevT+.05);else{fevG=Math.min(100,fevG+(big?10:3.2)*(sameN>=20&&sameW===w.id?.16:1));if(fevG>=100)setFever(true)}
  if(sameW===w.id){if(!fever)sameN++}else{sameW=w.id;sameN=1}
  const ADP=20,tired=fever?1:sameN>=ADP?Math.max(.36,.66-(sameN-ADP)*.025):1;
- if(sameN===ADP||(!fever&&sameN>ADP&&(sameN-ADP)%18===0)){toast(`빌런이 ${w.n}에 적응했다! 다른 무기로 바꿔봐`,true);say(pick(['이제 하나도 안 아파~','그거 또 해? 지겹다~','적응 완료~']),1.6)}
+ if(sameN===ADP||(!fever&&sameN>ADP&&(sameN-ADP)%18===0)){toast(`빌런이 ${w.n}에 적응했다! 다른 무기로 바꿔봐`,true);say(pick(isAd()?['이제 하나도 안 아파요^^','그거 또 하세요? 지겹네요~','적응 완료요^^']:['이제 하나도 안 아파~','그거 또 해? 지겹다~','적응 완료~']),1.6)}
  const weak=isWeak(w),crit=!big&&Math.random()<.07,stun=stunT>0;
  const mult=(big?[0,2,3.5,6][lvl]:1)*(crit?2.5:1)*(fever?FEVX:1)*(weak?2:1)*(stun?2:1)*(awake?1.5:1)*(1+Math.min(combo,tired<1?25:80)*.008)*tired*(w.id!==lastW&&combo>2?1.25:1);
  const dmg=w.d*mult;finisher=w.id;faceDirty=true;if(lvl>=2)snapCand(lvl===3?3:2);midCand();
