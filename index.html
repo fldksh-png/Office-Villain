@@ -330,7 +330,7 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 .stats b{display:block;font:400 clamp(20px,3vw,25px)/1.15 var(--d);color:var(--red)}
 .bye{margin:10px 0 0;font-size:14.5px;font-weight:700}
 .bye small{display:block;font-size:12px;font-weight:500;color:#777;margin-top:2px}
-#kakao{background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(15px,4.6vw,25px);padding:14px 8px;white-space:nowrap;margin-top:10px}#kakao span{overflow:hidden;text-overflow:ellipsis}#kakao svg{width:30px;height:30px;flex:none}@media(max-width:340px){#kakao{font-size:14px;gap:6px}#kakao svg{width:26px;height:26px}}
+#kakao{background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(17px,5.4vw,25px);padding:14px 8px;white-space:nowrap;margin-top:10px}#kakao span{overflow:hidden;text-overflow:ellipsis}#kakao svg{width:30px;height:30px;flex:none}@media(max-width:340px){#kakao{font-size:16px;gap:6px}#kakao svg{width:26px;height:26px}}
 #speed{position:absolute;inset:-30%;pointer-events:none;z-index:3;opacity:0;transition:opacity .2s;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.0) 0deg 4deg,rgba(255,255,255,.55) 4deg 5deg,rgba(255,255,255,0) 5deg 9deg);-webkit-mask:radial-gradient(circle at 50% 45%,transparent 22%,#000 48%);mask:radial-gradient(circle at 50% 45%,transparent 22%,#000 48%)}
 .skilling #speed{opacity:1;animation:spd .35s linear infinite}@keyframes spd{to{transform:rotate(9deg)}}
 #impact{position:absolute;inset:0;pointer-events:none;z-index:13;opacity:0;background:#fff;mix-blend-mode:difference}
@@ -465,7 +465,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <div class="sh"><h2>오늘의 참교육 대상은?</h2><button class="ghost" id="rand"><span class="dc">🎲</span> 랜덤</button></div>
 <p class="quote" id="vq"></p>
 <span class="lbl">이 빌런은 나의…</span><div class="seg rel" id="rel"><button data-r="up">⬆️ 윗사람</button><button data-r="dn">⬇️ 아랫사람</button></div>
-<span class="lbl">직급</span><div class="chips" id="ranks"></div>
+<span class="lbl">직급 <small id="rkN">하나만 선택</small></span><div class="chips" id="ranks"></div>
 <span class="lbl"><span id="trL">성향</span> <small id="trN">최대 2개</small></span><div class="chips" id="traits"></div>
 <div class="two"><div><span class="lbl">성별</span><div class="seg" id="gen"><button data-g="m">남자</button><button data-g="f">여자</button></div></div>
 <div><span class="lbl">체형</span><div class="chips" id="bodies"></div></div></div>
@@ -503,7 +503,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <div class="endc"><div class="eh"><b id="enN"></b><span class="rr" id="enR"></span><span class="nw" id="enNew">NEW</span></div><p id="enD"></p><small id="enP"></small></div>
 <div class="badge" id="ttl"></div>
 <div id="inv"><div class="invh"><div id="invTab" role="tablist"><button type="button" role="tab" data-m="res" aria-selected="true">🎉 내 결과</button><button type="button" role="tab" data-m="base" aria-selected="false">📢 기본 초대</button></div><button id="invR" type="button">🎲 다른 멘트</button></div><div class="kbub" id="invT"></div></div>
-<button class="big" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3.5 12 3.5z" fill="#191919"/></svg><span>카톡으로 참교육 소식 알리기</span></button><p class="invs">단톡방·친구에게 바로 보내져요. 이름과 말버릇은 안 보내요.</p>
+<button class="big" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3.5 12 3.5z" fill="#191919"/></svg><span>카톡으로 참교육 알리기</span></button><p class="invs">단톡방·친구에게 바로 보내져요. 이름과 말버릇은 안 보내요.</p>
 <textarea id="shareTxt" rows="4" readonly></textarea>
 <div class="adslot" data-slot="res1">배너 광고 자리</div>
 <div class="stats" id="stats"></div>
@@ -629,10 +629,10 @@ const TRAITS=[
   l:['내가 언제 그렇게 말했어?','이 방향이 아닌데?','저번엔 그게 맞았지','처음부터 다시 가보자','난 원래 B안이었어']},
  {id:'mood',n:'기분파',q:'오늘 내 기분 알죠?',ct:'barrage',it:'cloud',ttl:'기분 폭탄 투척',wk:['slipper'],
   l:['오늘 내 기분 알죠?','결재는 점심 먹고 올려요','오늘은 아무 말도 하지 마','어제는 좋았는데 오늘은 별로네','(깊은 한숨) 하…']},
- {id:'thief',n:'공 가로채기형',q:'그거 제 아이디어였죠?',ct:'push',ttl:'내 보고서 뺏기',push:'그거 내가 한 거',wk:['stapler'],
-  l:['그거 제 아이디어였죠?','팀장님~ 제가 정리해봤는데요','이거 내가 한 걸로 보고할게','우리 팀이 한 거죠 뭐 ㅎㅎ','어차피 팀 성과잖아']},
- {id:'lupin',n:'월급 루팡',q:'저 그거 잘 몰라서요~ ㅎㅎ',ct:'barrage',it:'folder',ttl:'업무 떠넘기기',wk:['poke'],
-  l:['저 그거 잘 몰라서요~','그건 제 업무가 아닌 것 같은데요','커피 마시러 갈 사람~','(모니터엔 쇼핑몰)','이따 할게요 이따']},
+ {id:'thief',n:'공 가로채기형',q:'그거 내 아이디어였잖아?',ct:'push',ttl:'내 보고서 뺏기',push:'그거 내가 한 거',wk:['stapler'],
+  l:['그거 내 아이디어였잖아?','보고는 내가 정리해서 올릴게~','이거 내가 한 걸로 보고할게','우리 팀이 한 거지 뭐 ㅎㅎ','어차피 팀 성과잖아']},
+ {id:'lupin',n:'월급 루팡',q:'난 그거 잘 몰라~ ㅎㅎ',ct:'barrage',it:'folder',ttl:'업무 떠넘기기',wk:['poke'],
+  l:['난 그거 잘 몰라~','그건 내 업무가 아닌 것 같은데?','커피 마시러 갈 사람~','(모니터엔 쇼핑몰)','이따 할게 이따']},
  {id:'gossip',n:'뒷담화 장인',q:'이건 진짜 비밀인데…',ct:'alerts',ttl:'소문 퍼뜨리기',lose:'소문<br>확산',wk:['tape'],
   al:['그거 들었어?','너만 알고 있어~','걔 이번에 또…','나 원래 이런 말 안 하는데','근데 그 사람 있잖아','비밀이야 진짜로','어머 대박','이거 아무한테도 말하지 마'],
   l:['이건 진짜 비밀인데…','너만 알고 있어~','그 사람 있잖아…','들었어? 걔 이번에…','나 원래 이런 말 안 하는데']},
@@ -3018,7 +3018,7 @@ function updFace(){if(!B)return;const e=B.expr;
 /* ================= setup UI ================= */
 const chip=(id,label,on,extra='')=>`<button class="cb" data-id="${id}" aria-pressed="${on}"${extra}>${label}</button>`;
 function renderSetup(){
- $('#ranks').innerHTML=RANKS.map(r=>(r.id==='mg'?'<span class="rsep">호칭 · 외부</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
+ $('#ranks').innerHTML=RANKS.map(r=>(r.id==='mg'?'<span class="rsep">또는 호칭 · 외부 사람 (위 직급 대신 하나)</span>':'')+chip(r.id,esc(r.n),r.id===cfg.rank)).join('');
  $$('#rel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===(cfg.rel||'up')));$('#trL').textContent=isDn()?'성향 · 아랫사람':'성향';
  $('#traits').innerHTML=trList().map(x=>chip(x.id,esc(x.n),cfg.traits.includes(x.id))).join('');
  $('#bodies').innerHTML=BODY.map(([k,n])=>chip(k,n,k===cfg.body)).join('');
@@ -3046,7 +3046,7 @@ $('#qchips').onclick=e=>{const b=e.target.closest('.qc');if(!b)return;au();sfx('
  $('#cl').value=cfg.catch;$('#cl2').value=cfg.catch2||'';renderQC();updQuote();preview()};
 function fillArea(){const l=REG[cfg.sido]||REG['그 외'];if(!l.find(a=>a[0]===cfg.area))cfg.area=l[0][0];$('#area').innerHTML=l.map(a=>`<option>${a[0]}</option>`).join('');$('#area').value=cfg.area}
 function updQuote(){const tr=traitsOf(),rk=rankOf(),wk=[...new Set(tr.flatMap(x=>x.wk))].map(id=>(W.find(w=>w.id===id)||{}).n);
- $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`}
+ $('#vq').innerHTML=`<b>${esc(rk.n)} · ${tr.map(x=>esc(x.n)).join(' + ')}</b>“${esc(catches().join(' / ')||tr[0].q)}”<em>약점 무기: ${esc(wk.join(', '))} · 맞히면 2배</em>`;$('#trN').textContent=`최대 2개 · ${cfg.traits.length}개 선택`;$('#rkN').textContent=`하나만 선택 · ${rk.n}`}
 let pvT=0;function preview(){clearTimeout(pvT);pvT=setTimeout(()=>{buildVillain();updFace();updQuote();say(cq()||traitsOf()[0].q,2.6);tick()},60)}
 function chipGroup(sel,fn){$(sel).onclick=e=>{const b=e.target.closest('.cb');if(!b)return;au();sfx('tap');fn(b.dataset.id);preview()}}
 chipGroup('#ranks',id=>{const t0=tierOf(cfg.rank);cfg.rank=id;if(isDn()&&tierOf(id)!==t0)renderQC();$$('#ranks .cb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))});
@@ -3124,7 +3124,7 @@ function showRes(){
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
- $('#kakao').querySelector('span').textContent='카톡으로 참교육 소식 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
+ $('#kakao').querySelector('span').textContent='카톡으로 참교육 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'fa7a3e5d8167277ad99e1dfc56f7dd65',url:'https://office-villain.cocoranggames.com/',img:'https://office-villain.cocoranggames.com/og.png'};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
 let shareData=null,invI=-1,invV=null;
@@ -3327,7 +3327,10 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const x2=clamp(bx-w/2,Math.min(lx2,r.width-w-8),r.width-w-8),y2=Math.max(8,by-h2-8);tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
+ if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);
+  if(B&&state!=='end'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
+   if(ov(x2,y2)){const top2=stage.classList.contains('hidehud')?8:122,c=[[cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp]];const f=c.find(([x,y])=>!ov(x,y)&&y+h2<r.height-60);if(f){x2=f[0];y2=f[1]}}}
+  tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}
 function upd(dt){
  for(let i=fx.length-1;i>=0;i--){let keep=false;try{keep=fx[i](dt)}catch(e){console.error(e)}if(!keep)fx.splice(i,1)}
