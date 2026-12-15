@@ -4,7 +4,8 @@ let opt=Object.assign({mute:false,bgm:true},LS.get('vp-set',{}),{low:false});
 let adU=LS.get('vp-ad',{d:'',ids:[]});if(!adU||adU.d!==today())adU={d:today(),ids:[]};
 let dexS=LS.get('vp-dex',[]);if(!Array.isArray(dexS))dexS=[];
 let dexE=LS.get('vp-end',[]);if(!Array.isArray(dexE))dexE=[];
-const unlocked=w=>w.cat!=='a'||adU.ids.includes(w.id);
+const freeA=(()=>{let h=7;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;const rng=()=>(h=(Math.imul(h,1103515245)+12345)>>>0)/4294967296;const a=W.filter(w=>w.cat==='a').map(w=>w.id),r=[];for(let i=0;i<5;i++)rng();while(r.length<3&&a.length)r.push(a.splice(Math.floor(rng()*a.length),1)[0]);return r})();
+const unlocked=w=>w.cat!=='a'||freeA.includes(w.id)||adU.ids.includes(w.id);
 if(!window.THREE){$('#tick').textContent='3D 엔진을 불러오지 못했어요. 새로고침해 주세요.';return}
 
 /* ================= three ================= */
