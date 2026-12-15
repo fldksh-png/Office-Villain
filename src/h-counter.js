@@ -23,7 +23,7 @@ function mkItem(kind){const g=new THREE.Group();
 function queueCounter(){if(counter||state!=='play')return;endCharge(true);
  const type=counterPlan()[cNext]||'barrage',tr=counterTrait(type),gen=ctGen()[type];
  counter={type,tr,i:cNext,phase:'warn',wind:2.1,throwT:0,T:0,dur:type==='push'?6:type==='quote'?6.5:type==='call'?30:5.5,lives:3,items:[],cards:[],p:0,spawn:0,done:0,cs:B.rk.cs*(1+cNext*.12)};
- cNext++;rollWarn(tr?tr.ttl:gen.ttl);$('#warnB').classList.add('on');stage.classList.add('warn');sfx('warn');buzz([80,60,80]);
+ cNext++;$('#toast').classList.remove('on');rollWarn(tr?tr.ttl:gen.ttl);$('#warnB').classList.add('on');stage.classList.add('warn');sfx('warn');buzz([80,60,80]);
  shout(cqv(.6)||(tr?tr.q:pick(PH2)),1.6);fv='smug';B.expr.mode='smug';faceDirty=true;npcs.forEach(n=>n.gasp=2);npcSay(pick([0,1,2]),pick(['헉 온다!','막아!!','반격이다!']),1.4);
  setFever(false);if(mTimer){setMus(4)}regen=false}
 function counterStart(){const c=counter;c.phase='play';c.T=0;$('#warnB').classList.remove('on');stage.classList.remove('warn');

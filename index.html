@@ -2166,9 +2166,10 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  hemi.intensity=ko?.6:phase===3?.36:phase===2?.44:(tod()==='night'?.42:.5);sun.intensity=ko?.66:phase===3?.42:.62;
  S.background.set(ko?0xbfe8dc:phase===3?0x5a4a63:phase===2?0x8fb9b0:0x9ed8c9);
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
+function bcastHR(n,ok){if(n>60||hp<=0||state==='ko'||state==='end')return;const free=state==='play'&&!counter&&!$('#toast').classList.contains('on')&&!(cNext<cMarks.length&&hp/HPM-cMarks[cNext]<.1);ok=free?ok+1:0;if(ok>=2){toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true);return}setTimeout(()=>bcastHR(n+1,ok),800)}
 function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase||state==='skill')return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
- shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>{if(state==='play')toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true)},2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
+ shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>bcastHR(0,0),2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
  if(n===2&&B.tie){B.tie.rotation.z=.6}}
 let stg=0;
 function setStage(n){while(stg<n){stg++;
@@ -2419,7 +2420,7 @@ function mkItem(kind){const g=new THREE.Group();
 function queueCounter(){if(counter||state!=='play')return;endCharge(true);
  const type=counterPlan()[cNext]||'barrage',tr=counterTrait(type),gen=ctGen()[type];
  counter={type,tr,i:cNext,phase:'warn',wind:2.1,throwT:0,T:0,dur:type==='push'?6:type==='quote'?6.5:type==='call'?30:5.5,lives:3,items:[],cards:[],p:0,spawn:0,done:0,cs:B.rk.cs*(1+cNext*.12)};
- cNext++;rollWarn(tr?tr.ttl:gen.ttl);$('#warnB').classList.add('on');stage.classList.add('warn');sfx('warn');buzz([80,60,80]);
+ cNext++;$('#toast').classList.remove('on');rollWarn(tr?tr.ttl:gen.ttl);$('#warnB').classList.add('on');stage.classList.add('warn');sfx('warn');buzz([80,60,80]);
  shout(cqv(.6)||(tr?tr.q:pick(PH2)),1.6);fv='smug';B.expr.mode='smug';faceDirty=true;npcs.forEach(n=>n.gasp=2);npcSay(pick([0,1,2]),pick(['헉 온다!','막아!!','반격이다!']),1.4);
  setFever(false);if(mTimer){setMus(4)}regen=false}
 function counterStart(){const c=counter;c.phase='play';c.T=0;$('#warnB').classList.remove('on');stage.classList.remove('warn');
@@ -3481,7 +3482,7 @@ function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').
  if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;handsUpT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
-function begin(){au();applyRel();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play')toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
+function begin(){au();applyRel();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play'&&!counter)toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
  const AM=isAd(),D0=AM?2900:0;if(AM)adIntro();setTimeout(()=>{if(state==='play')shout(pick(INTRO),2.2)},D0);catchN=0;quoteT=-99;setTimeout(()=>{if(state!=='play')return;const q=cqv(1,0);if(q){shout(q,2.6);setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick(['아 또 시작이다…','저 말 진짜 듣기 싫다…','(한숨)…']),1.6)},1500)}else if(t-lastHit>1)say(AM?pick(B.pool):B.tr[0].q,2.4)},2300+D0);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
 $('#go').onclick=()=>begin();
 function adIntro(){talkUntil=0;bub.classList.remove('on');const d=document.createElement('div');d.className='adbn';d.innerHTML='<i></i><div><b>⚠️ 히든 모드 발동</b><strong>광고주 참교육</strong><small>지금까지 받은 수정 요청,<br>오늘 다 돌려드립니다</small></div>';stage.appendChild(d);sfx('warn');buzz([80,60,80,60,120]);shake=.25;setTimeout(()=>sfx('warn'),900);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},2600)}
