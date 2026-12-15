@@ -38,7 +38,7 @@ const CPT=['아메리카노 1잔','커피 쿠폰','라떼 무료'].map(s=>textTe
 const EF={
  adrebel(){const bn=banner('환영! 신입 막내','#2f6fd6',2.4);bn.position.set(0,5,-.3);eAdd(bn);let a=0;addFx(bn,dt=>{a+=dt;bn.position.y=Math.max(2.75,5-a*5);return a<1});
   const stack=new THREE.Group();eAdd(stack);stack.position.set(.85,0,.35);B.expr.mode='shock';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
-  return [[[0,()=>{sfx('bell');toast('광고주가 대행사에 입사했습니다',true)}],[1.0,()=>{npcs.forEach(n=>n.cheer=3);sfx('cheer');npcSay(NS(0),'막내 왔다~ 환영해요!',1.4)}],
+  return [[[0,()=>{sfx('bell');toast(withName('빌런이 대행사에 입사했습니다'),true)}],[1.0,()=>{npcs.forEach(n=>n.cheer=3);sfx('cheer');npcSay(NS(0),'막내 왔다~ 환영해요!',1.4)}],
    [2.5,()=>{npcSay(NS(1),'시안 30개 오늘까지요~',1.9);sfx('notif')}],
    [2.7,()=>{let b=0;addFx(stack,dt=>{b+=dt;if(stack.children.length<14&&Math.random()<.5){const p=part(BX(.5,.06,.36),pick([0xffffff,0xfff1b8]),{ol:.006});p.position.y=.04+stack.children.length*.07;p.rotation.y=rnd(-.25,.25);stack.add(p);sfx('paper')}return b<3})}],
    [3.6,()=>{B.expr.mode='cry';faceDirty=true;shout('…바로 가능합니다…',2)}],[4.8,()=>{const r=stage.getBoundingClientRect();pop('을의 반란!',r.width*.5,r.height*.25,'pow')}]],6.2]},
@@ -47,7 +47,7 @@ const EF={
    [3.1,()=>{const e=document.createElement('div');e.className='skstamp stwin';e.innerHTML='<b>계약 해지</b><b>통보 완료</b>';stage.appendChild(e);setTimeout(()=>e.remove(),1500);sfx('stamp');shake=.35;B.expr.mode='shock';B.expr.pale=true;faceDirty=true}],
    [4.4,()=>{shout('네…? 저희가 갑인데요…?',1.8);npcs.forEach(n=>n.cheer=3);sfx('cheer')}]],6.4]},
  adgood(){B.expr.mode='happy';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
-  return [[[0,()=>{toast('광고주가 입을 열었다…',true)}],[.9,()=>{shout('…수고하셨습니다',2);const l=new THREE.SpotLight(0xfff1b8,1.4,8,.45,.5);l.position.set(0,4,1);l.target=B.g;eAdd(l);jingle('hero')}],
+  return [[[0,()=>{toast(withName('빌런이 입을 열었다…'),true)}],[.9,()=>{shout('…수고하셨습니다',2);const l=new THREE.SpotLight(0xfff1b8,1.4,8,.45,.5);l.position.set(0,4,1);l.target=B.g;eAdd(l);jingle('hero')}],
    [2.2,()=>{npcs.forEach(n=>n.gasp=3);sfx('boo');npcSay(NS(0),'사람이 됐구나!',1.1)}],[3.3,()=>{npcSay(NS(1),'수고했다는 말을 하다니!',1.1);npcs.forEach(n=>n.cheer=3);sfx('cheer')}],
    [4.4,()=>npcSay(NS(2),'…잘못 들었나?',1.1)],[5.5,()=>npcSay(NS(0),'당신 누구야? 그런 말 처음 들어',1.5)]],7.3]},
  audit(){const a1=eActor('agent'),a2=eActor('agent');B.expr.mode='scared';faceDirty=true;

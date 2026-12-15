@@ -15,6 +15,7 @@ function hasBat(w){const c=w.charCodeAt(w.length-1);if(c<0xac00||c>0xd7a3)return
 function josaP(w,p){const b=hasBat(w),rieul=(()=>{const c=w.charCodeAt(w.length-1);return c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28===8})();
  const T={'이':['이','가'],'가':['이','가'],'은':['은','는'],'는':['은','는'],'을':['을','를'],'를':['을','를'],'과':['과','와'],'와':['과','와'],'이랑':['이랑','랑'],'랑':['이랑','랑'],'으로':['으로','로'],'로':['으로','로'],'이야':['이야','야'],'야':['이야','야'],'이에요':['이에요','예요'],'예요':['이에요','예요']};
  const pr=T[p];if(!pr)return w+p;if(pr[0]==='으로')return w+(b&&!rieul?'으로':'로');return w+(b?pr[0]:pr[1])}
+function htmlEsc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 function withName(txt,name){name=name||displayName();return txt.replace(/빌런(이에요|예요|이랑|으로|이야|이|가|은|는|을|를|과|와|랑|로|야)?/g,(m,p)=>p?josaP(name,p):name)}
 function buildVillain(){if(B&&B.g.parent)B.g.parent.remove(B.g);const rk=rankOf(),o=Object.assign({},cfg.g==='f'?rk.f:rk.m);
  const hc=cfg.hair==='perm'&&cfg.g==='m'?'#3b2a20':['e','b','ceo','bj','sj'].includes(rk.id)&&cfg.g==='m'?'#5c5c5c':HAIRC[cfg.g][0];

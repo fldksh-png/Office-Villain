@@ -520,7 +520,7 @@ const SKF={
    ()=>{const [x,y]=hd();for(let i=0;i<7;i++)setTimeout(()=>{const an=i/7*Math.PI*2;pop('?',x+Math.cos(an)*75,y-20+Math.sin(an)*55,'pow q')},i*70);skHit(d*.18,'느낌 모름',0,1);B.expr.mode='scared';fv='o';faceDirty=true;sfx('boo')},
    ()=>{const e=skDom('<b>◀◀ REW</b><span>처음으로 돌아갑니다</span>','skrew');setTimeout(()=>e.remove(),1300);rw=a;skHit(d*.2,'처음 거로~',1,1);sfx('wheee')}];
   const R=(t0,txt,i)=>[[t0,()=>ask(txt)],[t0+.75,()=>throwFb(txt,E[i])]];
-  return [[[0,()=>{sfx('notif');toast('광고주 피드백 폭탄 투하!',true)}],
+  return [[[0,()=>{sfx('notif');toast(withName('빌런 피드백 폭탄 투하!'),true)}],
    [.6,()=>{sfx('pop');sfx('heal');toast('받은 피드백, 거울로 그대로 반사!',true)}],
    ...R(1.6,'로고 더 크게요^^',0),...R(3.75,'화려하면서 심플하게요',1),...R(5.9,'느낌 아시죠?',2),...R(8.05,'처음 거로 갈게요~',3),
    [10.6,()=>{mOut=a;B.expr.mode=null;const e=skDom('<b>수정 요청이</b><b>반려되었습니다</b>','skstamp');setTimeout(()=>e.remove(),1500);sfx('stamp');skHit(d*.26,'반려!!',1,1);flash(.4)}],
@@ -535,7 +535,7 @@ const SKF={
    if(a<11)return true;S.remove(u);S.remove(ex.g);S.remove(st);B.g.position.x=0;return false});
   skPose=()=>{B.body.rotation.x+=bowS;B.g.rotation.y=twC+lookS;if(bowS>.15){for(let i=0;i<2;i++)setArm(B,i,-.4,(i?1:-1)*.15,-1.4)}};
   const exSay=(html,life)=>{const p=ex.g.getWorldPosition(new V3());return skSay('<b class="who">👔 상무님</b>'+html,p.clone().add(new V3(0,2.05,0)),life,'say exec',p.clone().add(new V3(0,1.75,0)))};
-  const card=()=>{const nm=displayName().replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const e=skDom('<small>명함</small><b>'+nm+' 님</b><p><s>갑</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
+  const card=()=>{const nm=htmlEsc(displayName());const e=skDom('<small>명함</small><b>'+nm+' 님</b><p><s>갑</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
   return [[[0,()=>{sfx('ding');toast('띵~ 임원 엘리베이터 도착',true)}],[.55,()=>{doorT=1;sfx('door')}],
    [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.6,0,.05),.75,()=>{ex.g.rotation.y=-.6})}],
    [1.3,()=>{look=.35;bow=.32;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
@@ -570,7 +570,7 @@ const SKF={
    armCol=B.armM.map(m=>m.material.color.getHex());B.armM.forEach(m=>m.material.color.setHex(0x7d838a));(B.cuff||[]).forEach(c=>c.visible=false);
    {const tm=B.torso.material;tSave={map:tm.map,col:tm.color.getHex(),leg:B.legM.map(m=>m.material.color.getHex()),tie:B.tie.visible,card:B.card?B.card.visible:false};tm.map=null;tm.color.setHex(0x7d838a);tm.needsUpdate=true;B.tie.visible=false;if(B.card)B.card.visible=false;if(B.tag)B.tag.visible=false;B.hd.forEach(h=>h.visible=false);palms=mkPalms();B.g.add(palms);B.legM.forEach(m=>m.material.color.setHex(0x6d7379))}
    B.g.add(robe);if(room)room.visible=false;pray=1;B.expr.mode='happy';fv=null;faceDirty=true;slump=0;mok=a;sfx('bell')};
-  return [[[0,()=>{sfx('notif');toast('광고주에게 시련이 찾아왔다…',true);tint('#5d6b80',.5)}],
+  return [[[0,()=>{sfx('notif');toast(withName('빌런에게 시련이 찾아왔다…'),true);tint('#5d6b80',.5)}],
    [.4,()=>notif('🏠','관리실: 윗집 누수로 집에 물이 새요',0)],[1.0,()=>{notif('🐶','강아지가 배탈이 났어요',1);rainCloud(4.2);fv='o';faceDirty=true}],
    [1.6,()=>notif('🚗','차가 견인되었습니다',2)],[2.2,()=>notif('📉','보유 주식 -40%',3)],[2.8,()=>{notif('📶','와이파이 연결이 끊겼습니다',4);B.expr.mode='scared';fv='cry';faceDirty=true}],
    [3.6,()=>{$$('.skal').forEach(e=>{e.classList.add('out');setTimeout(()=>e.remove(),450)});shout('나한테… 왜 이런 일이…',1.8);sfx('boo')}],
@@ -583,12 +583,12 @@ const SKF={
    [10.15,()=>{cap('네가 한 짓에 <br><em>몇 배로</em> 돌려받는다',2000,'karma')}],
    [10.6,()=>{shout('제가… 잘못했습니다',1.05)}],
    [11.9,()=>{toMonk();cap('깊은 산속에서 도를 닦았다…',1800,'top')}],
-   [13.8,()=>{cap('그렇게 광고주는 새사람이 되었다…',1500,'top')}],
+   [13.8,()=>{cap(withName('그렇게 빌런은 새사람이 되었다…',htmlEsc(displayName())),1500,'top')}],
    [15.4,()=>{setDark(1);cap('📅 3일 후, 다시 회사…',2000);sfx('tick')}],
    [15.8,()=>{monkOff();hg.visible=true;sun=sunGlasses();if(B.glasses)B.glasses.visible=false;if(B.phone){B.phone.userData.enl=1;B.phone.userData.enl0=B.phone.visible;B.phone.visible=true}B.expr.mode='smug';fv=null;faceDirty=true}],
    [17.4,()=>{setDark(0);sfx('notif');shout('여보세요~ 시안 30개 되죠?^^',1.9)}],
    [19.0,()=>{cap('…역시 제 버릇 개 못 준다',1300,'top');skHit(d*.35,'역시나…',1,1)}],
-   [20.4,()=>{tint('#2a2340',.35);sfx('boo');shake=.3;cap('큰 화가 닥칠 테니<br><em>기다려라</em>',1600,'karma')}],[21.9,()=>tint()]],22.2]}
+   [20.4,()=>{tint('#2a2340',.35);sfx('boo');shake=.3;cap('큰 화로 돌아올 테니<br><em>긴장해라</em>',1600,'karma')}],[21.9,()=>tint()]],22.2]}
 };
 function skEnd(sk){twT=Math.round(twT/(Math.PI*2))*Math.PI*2;spinT=Math.round(spinT/(Math.PI*2))*Math.PI*2;const r=stage.getBoundingClientRect();pop('도파민 대폭발!!',r.width*.5,r.height*.3,'pow huge');pop('총 -'+Math.round(skDmg/HPM*100)+'%',r.width*.5,r.height*.42,'pow dmg');fanfare();sfx('cheer');flash(.6,'#ffe9f5');
  for(let i=0;i<4;i++)setTimeout(()=>burst(new V3(rnd(-1.8,1.8),3.6,rnd(-.5,1)),'conf',40,0,{v:new V3(0,-.4,0),g:1.2,l:2.6,spread:1.6}),i*160)}
