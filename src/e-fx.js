@@ -3,7 +3,7 @@
 let t=0,B=null,HPM=1000,hp=1000,combo=0,maxCombo=0,hits=0,specials=0,skills=0,weakHits=0,use={},lastHit=-9,dop=0,regen=false,regenSaid=false,pendKO=false,first=true,fever=false;
 let stunT=0,talkUntil=0,t0=0,ts=1,slowT=0,hs=0,shake=0,fovK=0,flinch=0,fv=null,wi=0,lastW=null,lastSk=null,recOn=false,finisher=null,awake=false,usedMom=false;
 let cWon=0,cLost=0,cNext=0,cMarks=[.6,.25],counter=null,koT=0,resShown=false,endPick=null,faceDirty=true,faceT=0,pickT=-9,slapSide=1,hairPull=0;
-let zd={},zl={},kickT=0,kickI=0,pokeT=0,earT=0,frozen=0,wetT=0,tapedT=0,lureT=0,lure=null,covers=[],boxT=0,healT=0,healPend=0,sameN=0,sameW=null;
+let zd={},zl={},kickT=0,kickI=0,pokeT=0,earT=0,frozen=0,wetT=0,tapedT=0,lureT=0,lure=null,covers=[],boxT=0,handsUpT=0,healT=0,healPend=0,sameN=0,sameW=null;
 const sp={bx:0,bvx:0,bz:0,bvz:0,hx:0,hvx:0,hz:0,hvz:0,hy:0,hvy:0,sq:0,svq:0,aL:0,vaL:0,aR:0,vaR:0,pz:0,vpz:0,fl:0,vfl:0};
 let spinT=0,spinC=0,twT=0,twC=0,hopY=0,hopV=0;
 const chg={down:false,on:false,t0:0,x:0,y:0,tg:null,m:null,lvl:0,pid:null,buzzT:0};

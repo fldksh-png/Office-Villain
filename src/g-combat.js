@@ -141,7 +141,7 @@ function doHit(w,tg,lvl=0){
  if([10,30,50,100,200].includes(combo)){toast({10:'손이 안 보여!',30:'분노 폭발!!',50:'전설의 직장인',100:'인사팀 출동 직전',200:'손목 괜찮으세요?'}[combo]);flash(.4);sfx('up')}
  if(first){first=false;$('#hint').style.opacity=0}
  hurt(dmg);hud()}
-function ko(){endCharge(true);shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
+function ko(){endCharge(true);handsUpT=0;shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
  state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||koLine(),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
  B.cup.visible=false;$('#combo').style.display='none';setFever(false);$('#dopB').classList.remove('on');setDark(0);stage.classList.add('hidehud');
  B.expr.mode='ko';B.expr.ko=true;faceDirty=true;npcs.forEach(n=>n.cheer=4);sfx('cheer');
@@ -241,6 +241,7 @@ function pose(dt){if(!B)return;
   if(boxT>0){x=-2.3+Math.sin(t*13+i*2.4)*.45;z=sd*.55;el=-1.1+Math.sin(t*11+i)*.4}
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
+  if(handsUpT>0&&state==='play'){x=-2.8;z=sd*.32;el=-.05}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
  if(skPose&&state==='skill')skPose(dt); B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
 
@@ -261,7 +262,7 @@ function gameUpd(dt){
  if(lureT>0){lureT-=dt;if(lureT<=0){if(lure){S.remove(lure);lure=null}B.expr.mode=null;faceDirty=true;say('어? 법카 어디 갔어?',1.4)}}
  if(tapedT>0){tapedT-=dt;if(tapedT<=0){B.expr.taped=0;faceDirty=true;say('퉤! 이제 말할 수 있다!',1.4)}}
  if(earT>0)earT-=dt;
- if(boxT>0){boxT-=dt;const h=B.boxHat;if(h){const q=h.userData.sq||0;h.userData.sq=q*Math.pow(.02,dt);h.scale.set(1.88*(1+q*.4),2.6*(1-q*.4),2.65*(1+q*.4));h.rotation.z=Math.sin(t*9)*.08}
+ if(handsUpT>0)handsUpT-=dt; if(boxT>0){boxT-=dt;const h=B.boxHat;if(h){const q=h.userData.sq||0;h.userData.sq=q*Math.pow(.02,dt);h.scale.set(1.88*(1+q*.4),2.6*(1-q*.4),2.65*(1+q*.4));h.rotation.z=Math.sin(t*9)*.08}
   if(boxT<=0&&h){B.boxHat=null;h.scale.multiplyScalar(.7);toDebris(h,new V3(pick([-1.8,1.8]),3.6,-1.2),.2,{life:2.5});sfx('box');say('푸하!! 숨 막혀 죽는 줄…',1.6);faceDirty=true}}
  if(iceT>0){iceT-=dt;if(iceT<=0)meltIce()}
  $('#frost').style.opacity=Math.min(1,frozen*1.1+(B.ice?.4:0));

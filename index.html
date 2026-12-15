@@ -421,7 +421,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 .wb.hid::after{content:'';position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:rotate(18deg);animation:hshine 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes hshine{0%,55%{left:-60%}85%,100%{left:130%}}
 .wb .lk.hidb{background:linear-gradient(90deg,#8a5a00,#d4a017);color:#fff}
-#ranks .cb[data-ad]{border-color:#9c7a1c;box-shadow:inset 0 0 0 1.5px #f0cf6e}
+
 .adbn{position:absolute;inset:0;z-index:40;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(40,0,0,.55),rgba(0,0,0,.82));animation:adbIn .35s ease-out both}
 .adbn i{position:absolute;inset:0;border:6px solid #ff2d20;animation:adbBlink .45s steps(2) 5;box-shadow:inset 0 0 40px rgba(255,40,30,.7)}
 .adbn div{text-align:center;background:#e8251a;color:#fff;border:4px solid #1b1b1b;border-radius:14px;padding:12px 22px 14px;box-shadow:0 6px 0 #1b1b1b,0 0 30px rgba(255,60,40,.8);animation:adbPop .5s cubic-bezier(.2,1.6,.4,1) .15s both;max-width:88vw}
@@ -430,12 +430,12 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 .adbn small{display:block;font:700 clamp(13px,3.4vw,16px)/1.35 var(--f);color:#ffe0dc}
 .adbn.out{animation:adbOut .45s ease-in forwards}
 @keyframes adbIn{from{opacity:0}}@keyframes adbOut{to{opacity:0}}@keyframes adbBlink{50%{opacity:0}}@keyframes adbPop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
-.est{position:absolute;z-index:31;pointer-events:none;width:min(230px,64vw);margin-bottom:34px;background:#fffdf5;border:3px solid #1b1b1b;border-radius:6px;padding:8px 12px 10px;box-shadow:4px 5px 0 #1b1b1b;font:700 13px/1.5 var(--f);color:#1b1b1b;animation:estDrop .35s cubic-bezier(.3,1.5,.5,1) both,skout .4s ease-in 2.2s forwards}
-.est b{display:block;text-align:center;font:400 20px/1.2 var(--d);border-bottom:2px solid #1b1b1b;padding-bottom:4px;margin-bottom:4px;letter-spacing:4px}
-.est p{display:flex;justify-content:space-between;gap:8px;margin:0;border-bottom:1px dashed #bbb;opacity:0;animation:estLn .2s ease-out both}
-.est p:nth-of-type(1){animation-delay:.5s}.est p:nth-of-type(2){animation-delay:.75s}.est p:nth-of-type(3){animation-delay:1s}
-.est i{font-style:normal;font-weight:900;color:#e8251a}
-.est u{position:absolute;left:50%;top:calc(100% + 6px);text-decoration:none;white-space:nowrap;font:400 22px/1 var(--d);color:#e8251a;border:4px solid #e8251a;border-radius:8px;padding:5px 9px;background:rgba(255,255,255,.88);transform:translate(-50%,0) rotate(-10deg) scale(2.4);opacity:0;animation:estStamp .25s ease-in 1.25s forwards}
+
+
+
+
+
+
 @keyframes estDrop{from{transform:translateY(-120px) rotate(-6deg);opacity:0}}@keyframes estLn{from{opacity:0;transform:translateX(-10px)}to{opacity:1}}@keyframes estStamp{to{opacity:1;transform:translate(-50%,0) rotate(-10deg) scale(1)}}
 .wb.pr[aria-pressed=true],.wb.ad[aria-pressed=true]{background:var(--y)}
 .wb .cd{position:absolute;inset:0;border-radius:11px;background:rgba(27,27,27,.55);color:#fff;display:none;place-items:center;font:400 22px var(--p)}
@@ -839,8 +839,8 @@ const AD={
  CHG:['잠, 잠깐만요…!','그거 내려놓으세요…','계약서로 얘기해요!','저 광고주예요…!'],
  CLOSE:['역시 대행사는 이래야죠^^','내일 아침 9시까지요~','오늘 다 같이 야근이네요~'],
  FUNNY:['수정… 그만…','시안 3개면 돼요…','입금 오늘 할게요…','저도… 을이었어요…']};
-const GAJIL={id:'gajil',cat:'b',n:'갑질 반사',d:7,p:1.3,z:'face',fx:['입금해!','₩₩₩','수정 안 해!','갑질 금지!','반려!','을 아님!','-₩3,000,000'],sp:'갑질 반사 · 추가 견적!!',re:['광고주야 나!','계약서에 없잖아!','돈 누가 주는데?'],
- ic:SVG('<g transform="rotate(-32 24 24)"><rect x="5" y="17" width="36" height="14" rx="7" fill="#fff8e1"/><ellipse cx="38" cy="24" rx="3" ry="7" fill="#f3e3b5"/><text x="20.5" y="27.6" font-size="8.5" font-weight="900" fill="#e8251a" stroke="none" text-anchor="middle">계약서</text></g><circle cx="37" cy="37" r="7.5" fill="#e8251a"/><text x="37" y="40.6" font-size="9.5" font-weight="900" fill="#fff" stroke="none" text-anchor="middle">갑</text>')};
+const GAJIL={id:'gajil',cat:'b',n:'갑질 반사',d:7,p:1.3,z:'face',fx:['손절!','수정 너가해!','직접 하든가!','그만 보자!','계약 해지!','갑질 금지!','입금해!','말만 하니 쉽지?','벌받아 너!'],sp:'갑질 반사 · 손 들고 반성!!',re:['광고주야 나!','계약서에 없잖아!','돈 누가 주는데?'],
+ ic:SVG('<g transform="translate(-3 -3)"><path d="M15 42c-5-4-7-11-6-17l2-10a2.5 2.5 0 0 1 5 1l-1 9 2-14a2.5 2.5 0 0 1 5 0l-1 13 2-14a2.5 2.5 0 0 1 5 0l-1 14 3-11a2.5 2.5 0 0 1 5 1l-3 16 4-4a3 3 0 0 1 4 4l-8 10c-4 4-11 5-15 2z" fill="#ffd2ad"/></g><circle cx="36" cy="35" r="10" fill="#fff" stroke="#e8251a" stroke-width="3.2"/><text x="36" y="39.6" font-size="12" font-weight="900" fill="#1b1b1b" stroke="none" text-anchor="middle">갑</text><path d="M29 28l14 14" stroke="#e8251a" stroke-width="3.2"/>')};
 const CATN={b:'기본 무기',a:'광고 무기'};
 const ADJ={gajil:'갑질 반사 장인',slap:'왕복 찰싹 장인',knuckle:'꿀밤 대장장이',hair:'머리끄댕이 헌터',kick:'쪼인트 국가대표',poke:'똥침 저격수',stapler:'철컥철컥 기관총',postit:'포스트잇 도배왕',tape:'입막음 전문가',namecard:'명함 닌자',keyboard:'키보드 샷거너',slipper:'슬리퍼 장군',cup:'카페인 폭격기',wrench:'인간 몽키스패너',board:'결재판 찰싹 장인',paper:'역반려 장인',jug:'생수통 장사',pot:'화분 저격수',box:'A4박스 포장의 달인',stamp:'결재도장 장군',copier:'복합기 저격수',water:'물대포 소방관',aircon:'18도의 지배자',chair:'바퀴의자 레이서',resign:'사직서 던지는 자',corp:'법카 낚시꾼'};
 
@@ -1630,7 +1630,7 @@ function walkPose(rig,ph,amp=.5){for(let i=0;i<2;i++){const s=i?1:-1,a=Math.sin(
 let t=0,B=null,HPM=1000,hp=1000,combo=0,maxCombo=0,hits=0,specials=0,skills=0,weakHits=0,use={},lastHit=-9,dop=0,regen=false,regenSaid=false,pendKO=false,first=true,fever=false;
 let stunT=0,talkUntil=0,t0=0,ts=1,slowT=0,hs=0,shake=0,fovK=0,flinch=0,fv=null,wi=0,lastW=null,lastSk=null,recOn=false,finisher=null,awake=false,usedMom=false;
 let cWon=0,cLost=0,cNext=0,cMarks=[.6,.25],counter=null,koT=0,resShown=false,endPick=null,faceDirty=true,faceT=0,pickT=-9,slapSide=1,hairPull=0;
-let zd={},zl={},kickT=0,kickI=0,pokeT=0,earT=0,frozen=0,wetT=0,tapedT=0,lureT=0,lure=null,covers=[],boxT=0,healT=0,healPend=0,sameN=0,sameW=null;
+let zd={},zl={},kickT=0,kickI=0,pokeT=0,earT=0,frozen=0,wetT=0,tapedT=0,lureT=0,lure=null,covers=[],boxT=0,handsUpT=0,healT=0,healPend=0,sameN=0,sameW=null;
 const sp={bx:0,bvx:0,bz:0,bvz:0,hx:0,hvx:0,hz:0,hvz:0,hy:0,hvy:0,sq:0,svq:0,aL:0,vaL:0,aR:0,vaR:0,pz:0,vpz:0,fl:0,vfl:0};
 let spinT=0,spinC=0,twT=0,twC=0,hopY=0,hopV=0;
 const chg={down:false,on:false,t0:0,x:0,y:0,tg:null,m:null,lvl:0,pid:null,buzzT:0};
@@ -1851,13 +1851,8 @@ function hand(col=SKIN,sleeve){const g=new THREE.Group();const p=part(SP(.15,18,
  return g}
 function fist(col=SKIN){const g=new THREE.Group();const f=part(SP(.17,18,14),col,{ol:.014});f.scale.set(1.1,.9,.9);g.add(f);
  for(let i=0;i<4;i++)at(part(SP(.055,10,8),col,{ol:.01}),-.12+i*.08,-.13,.07,g);at(part(CY(.15,.15,.08,16),0xffffff,{ol:.012}),0,.2,0,g);at(part(CY(.16,.17,.25,16),0x2e3650,{ol:.014}),0,.36,0,g);return g}
-const gajilTex=(()=>{const c=cvs(256,512),x=c.getContext('2d');x.fillStyle='#fff8e1';x.fillRect(0,0,256,512);x.strokeStyle='#e0cf9e';x.lineWidth=4;for(let y=30;y<512;y+=46){x.beginPath();x.moveTo(0,y);x.lineTo(256,y);x.stroke()}
- [64,192].forEach(cx=>{x.save();x.translate(cx,256);x.rotate(-Math.PI/2);x.fillStyle='#e8251a';x.font='900 120px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('계약서',0,0);x.restore()});
- const t=new THREE.CanvasTexture(c);return t})();
 const MK={
- gajil(){const g=new THREE.Group();const r=part(CY(.085,.085,.7,20),0xffffff,{ol:.012});r.material=toon(0xffffff,gajilTex);g.add(r);
-  [-1,1].forEach(s=>at(part(CY(.088,.088,.03,20),0xe9d9a8,{ol:.006}),0,s*.33,0,g));
-  const st=part(CY(.07,.07,.025,20),0xe8251a,{ol:.008});st.rotation.x=Math.PI/2;at(st,0,.22,.085,g);g.rotation.z=.2;g.scale.setScalar(1.6);return g},
+ gajil(){const h=hand();h.scale.setScalar(1.25);return h},
  slap(){const h=hand();h.scale.setScalar(1.25);return h},
  knuckle(){return fist()},
  hair(){const h=hand();h.children.slice(1,5).forEach(f=>{f.rotation.x=.9;f.position.z+=.06});return h},
@@ -1973,7 +1968,7 @@ function meltIce(){const g=B.ice;if(!g)return;B.ice=null;let a=0;addFx(g,dt=>{a+
 function attack(cx,cy,tg){
  const w=W[wi];tg=tg||target(cx,cy,w);const wp=wpOf(tg),hit=()=>doHit(w,tg);
  switch(w.id){
- case 'gajil':{slapSide=-slapSide;const h=MK.gajil();h.rotation.z=slapSide*-.5;sweep(h,wp,hit,slapSide);break}
+ case 'gajil':{slapSide=-slapSide;const h=MK.gajil();h.rotation.z=slapSide*-.3;sweep(h,wp,hit,slapSide);break}
  case 'slap':{slapSide=-slapSide;const h=MK.slap();h.rotation.z=slapSide*-.3;sweep(h,wp,hit,slapSide);break}
  case 'knuckle':{const m=MK.knuckle();m.scale.setScalar(1.15);const sd=Math.random()<.5?-1:1;m.rotation.set(.45,0,sd*.18);const hp_=v=>()=>B.headG.localToWorld(v.clone());moveHit(m,hp_(new V3(sd*.18,1.45,.42)),hp_(new V3(sd*.04,.6,.2)),.1,mm=>{hit(mm);sp.vfl+=6;shake=Math.max(shake,.18);burst(B.headG.localToWorld(new V3(0,.5,.15)),'star',6,1.4)},new V3(0,.7,.15),.09);break}
  case 'hair':{const m=MK.hair();m.rotation.z=Math.PI;const sd=tg.lp.x>=0?1:-1;moveHit(m,()=>wp().add(new V3(sd*.7,.9,.4)),()=>wp().add(new V3(0,.16,.05)),.08,hit,new V3(sd*1.1,.9,.6),.06);break}
@@ -2029,10 +2024,6 @@ function acBlow(dur,strong){if(!acUnit)return;const fl=acUnit.userData.flap,led=
 
 /* ================= per-weapon hit effects ================= */
 const WFACE={gajil:['x','shock','cry'],slap:['x','tongue','cry'],knuckle:['o','x'],hair:['cry','shock'],kick:['o','cry'],poke:['shock','o'],stapler:['o','scared'],postit:['shock','o'],tape:['shock'],namecard:['o','scared'],keyboard:['x','stun','shock'],slipper:['x','tongue'],cup:['shock','cry'],wrench:['x','stun'],board:['x','tongue'],paper:['cry','o'],jug:['x','stun','o'],pot:['shock','x','cry'],box:['shock'],stamp:['x','stun'],copier:['scared','o'],water:['shock','cry'],aircon:['scared','shock'],chair:['shock','o'],resign:['scared','shock'],corp:['happy']};
-function estSheet(){const r=stage.getBoundingClientRect(),e=document.createElement('div');e.className='est';
- e.innerHTML='<b>견 적 서</b><p><span>수정 30회</span><i>₩3,000,000</i></p><p><span>새벽 연락</span><i>₩500,000</i></p><p><span>“처음 거로”</span><i>₩∞</i></p><u>추가 견적 청구!!</u>';stage.appendChild(e);
- const [hx,hy]=scr(B.headG.localToWorld(new V3(0,B.R0*.9,0))),hb=$('#hud').getBoundingClientRect().bottom-r.top;e.style.left=clamp(hx-e.offsetWidth/2,8,r.width-e.offsetWidth-8)+'px';e.style.top=clamp(hy-e.offsetHeight*.7,hb+8,r.height-e.offsetHeight-150)+'px';
- [.5,.75,1].forEach(d=>setTimeout(()=>sfx('tap'),d*1000));setTimeout(()=>{sfx('stamp');shake=.3;buzz(60)},1250);setTimeout(()=>e.remove(),2600)}
 function headUV(tg){if(tg.obj===B.head&&tg.uv)return [tg.uv.x*FW,(1-tg.uv.y)*FH];return [256+rnd(-50,50),300+rnd(-40,40)]}
 function torsoDecal(kind,tg){const x=B.tx,px=tg.uv&&tg.obj===B.torso?tg.uv.x*1024:512+rnd(-120,120),py=tg.uv&&tg.obj===B.torso?(1-tg.uv.y)*512:200+rnd(-60,80);
  if(kind==='coffee'){x.fillStyle='rgba(90,52,24,.7)';for(let i=0;i<7;i++){x.beginPath();x.arc(px+rnd(-50,50),py+rnd(-36,36),rnd(10,36),0,7);x.fill()}x.fillRect(px-6,py,12,rnd(60,140))}
@@ -2086,7 +2077,7 @@ function puddle(){const m=new THREE.Mesh(new THREE.CircleGeometry(1,28),basic(0x
 function wonOrbit(){const n=3,ms=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.22,.22),basic(0xffffff,{map:wonTex,transparent:true,depthWrite:false}));S.add(m);ms.push(m)}let a=0;
  addFx(null,dt=>{a+=dt;const c=B.headG.localToWorld(new V3(0,.1,0));ms.forEach((m,i)=>{const an=a*4+i/n*Math.PI*2;m.position.set(c.x+Math.cos(an)*.55,c.y+.35+Math.sin(a*6+i)*.05,c.z+Math.sin(an)*.55);m.lookAt(C.position)});if(lureT>0)return true;ms.forEach(m=>S.remove(m));return false})}
 const WFX={
- gajil(tg,pt,big){const [px,py]=headUV(tg);faceDecal(B.F,'red',px,py);B.expr.blush=Math.min(1,B.expr.blush+(big?.6:.16));sp.hvy+=slapSide*(big?20:12);burst(pt,'spark',big?18:5,1.5,{mat:'gold'});sfx('slap');if(big){spinT+=Math.PI*4*slapSide;torsoDecal('paper',tg);estSheet()}},
+ gajil(tg,pt,big){const [px,py]=headUV(tg);faceDecal(B.F,'hand',px,py,slapSide);B.expr.blush=Math.min(1,B.expr.blush+(big?.6:.16));sp.hvy+=slapSide*(big?20:12);burst(pt,'spark',big?18:5,1.5,{mat:'gold'});sfx('slap');if(big){spinT+=Math.PI*4*slapSide;setTimeout(()=>{if(state!=='play')return;handsUpT=2.6;stunT=Math.max(stunT,2.6);fv='cry';flinch=2;faceDirty=true;say(pick(['잘못했습니다…','손 들고 반성할게요…','갑질 안 할게요…','수정 요청 안 할게요…']),2.2);const [x,y]=scr(B.headG.localToWorld(new V3(0,B.R0*1.9,0)));pop('반성 중…',x,y,'pow');sfx('boo')},650)}},
  slap(tg,pt,big){const [px,py]=headUV(tg);faceDecal(B.F,'hand',px,py,slapSide);B.expr.blush=Math.min(1,B.expr.blush+(big?.6:.14));sp.hvy+=slapSide*(big?20:11);burst(pt,'drop',big?14:5,1.6,{mat:'red'});if(big)spinT+=Math.PI*4*slapSide},
  knuckle(tg,pt,big){addLump(tg,big);burst(pt,'star',big?16:6,2.2);sp.svq+=big?8:3},
  hair(tg,pt,big){hairPull+=big?6:1;for(let i=0;i<(big?8:3);i++){const s=new THREE.Mesh(CY(.006,.006,.2,4),basic(B.ch.hc?new THREE.Color(B.ch.hc).getHex():0x4a4a4a));s.position.copy(pt);S.add(s);toDebris(s,new V3(rnd(-1,1),rnd(1,2),rnd(.5,1.2)),.01,{fl:1,lay:'flat'})}
@@ -2266,7 +2257,7 @@ function doHit(w,tg,lvl=0){
  if([10,30,50,100,200].includes(combo)){toast({10:'손이 안 보여!',30:'분노 폭발!!',50:'전설의 직장인',100:'인사팀 출동 직전',200:'손목 괜찮으세요?'}[combo]);flash(.4);sfx('up')}
  if(first){first=false;$('#hint').style.opacity=0}
  hurt(dmg);hud()}
-function ko(){endCharge(true);shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
+function ko(){endCharge(true);handsUpT=0;shedNotes();if(counter)endCounter(null);endRide(false);if(B.ice)shatterIce();boxT=0;if(B.boxHat){B.boxHat.scale.multiplyScalar(.7);toDebris(B.boxHat,new V3(pick([-1.8,1.8]),3.4,-1.2),.2,{life:2.5});B.boxHat=null}$('#frost').style.opacity=0;
  state='ko';koT=0;resShown=false;regen=false;stunT=0;lureT=0;shout((catches().length&&Math.random()<.45&&cqv(1,2))||koLine(),3);stopBGM();sfx('ko');flash(.7);toast('참교육 완료!',true);
  B.cup.visible=false;$('#combo').style.display='none';setFever(false);$('#dopB').classList.remove('on');setDark(0);stage.classList.add('hidehud');
  B.expr.mode='ko';B.expr.ko=true;faceDirty=true;npcs.forEach(n=>n.cheer=4);sfx('cheer');
@@ -2366,6 +2357,7 @@ function pose(dt){if(!B)return;
   if(boxT>0){x=-2.3+Math.sin(t*13+i*2.4)*.45;z=sd*.55;el=-1.1+Math.sin(t*11+i)*.4}
   if(ride){x=-2.7+Math.sin(t*16+i*3)*.2;z=sd*.6;el=-.3}
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
+  if(handsUpT>0&&state==='play'){x=-2.8;z=sd*.32;el=-.05}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
  if(skPose&&state==='skill')skPose(dt); B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
 
@@ -2386,7 +2378,7 @@ function gameUpd(dt){
  if(lureT>0){lureT-=dt;if(lureT<=0){if(lure){S.remove(lure);lure=null}B.expr.mode=null;faceDirty=true;say('어? 법카 어디 갔어?',1.4)}}
  if(tapedT>0){tapedT-=dt;if(tapedT<=0){B.expr.taped=0;faceDirty=true;say('퉤! 이제 말할 수 있다!',1.4)}}
  if(earT>0)earT-=dt;
- if(boxT>0){boxT-=dt;const h=B.boxHat;if(h){const q=h.userData.sq||0;h.userData.sq=q*Math.pow(.02,dt);h.scale.set(1.88*(1+q*.4),2.6*(1-q*.4),2.65*(1+q*.4));h.rotation.z=Math.sin(t*9)*.08}
+ if(handsUpT>0)handsUpT-=dt; if(boxT>0){boxT-=dt;const h=B.boxHat;if(h){const q=h.userData.sq||0;h.userData.sq=q*Math.pow(.02,dt);h.scale.set(1.88*(1+q*.4),2.6*(1-q*.4),2.65*(1+q*.4));h.rotation.z=Math.sin(t*9)*.08}
   if(boxT<=0&&h){B.boxHat=null;h.scale.multiplyScalar(.7);toDebris(h,new V3(pick([-1.8,1.8]),3.6,-1.2),.2,{life:2.5});sfx('box');say('푸하!! 숨 막혀 죽는 줄…',1.6);faceDirty=true}}
  if(iceT>0){iceT-=dt;if(iceT<=0)meltIce()}
  $('#frost').style.opacity=Math.min(1,frozen*1.1+(B.ice?.4:0));
@@ -3414,7 +3406,7 @@ function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').
  koSnap=null;bestSnap=null;startSnap=null;midSnap=null;midT=-9;snapT=-9;hp=HPM;phase=1;combo=0;maxCombo=0;hits=0;specials=0;skills=0;weakHits=0;use={};lastHit=-9;dop=0;regen=false;regenSaid=false;pendKO=false;first=true;
  stunT=0;flinch=0;fv=null;recOn=false;finisher=null;awake=false;usedMom=false;usedEnl=false;enlDone=false;cWon=0;cLost=0;cNext=0;koT=0;resShown=false;endPick=null;hairPull=0;stg=0;
  zd={};zl={};kickT=0;pokeT=0;earT=0;frozen=0;wetT=0;tapedT=0;lureT=0;lure=null;Object.keys(sp).forEach(k=>sp[k]=0);spinT=spinC=twT=twC=hopY=hopV=0;ts=1;slowT=0;
- if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
+ if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;handsUpT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
 function begin(){au();applyRel();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play')toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
