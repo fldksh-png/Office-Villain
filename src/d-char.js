@@ -170,9 +170,9 @@ function buildChar(ch){
   x.fillStyle='#b98f63';x.fillRect(0,0,512,9);x.fillRect(0,119,512,9);x.strokeStyle='rgba(255,255,255,.7)';x.setLineDash([7,6]);x.lineWidth=3;x.beginPath();x.moveTo(0,16);x.lineTo(512,16);x.moveTo(0,112);x.lineTo(512,112);x.stroke();x.setLineDash([]);
   x.fillStyle='#c79d70';x.fillRect(196,10,120,108);x.fillStyle='rgba(90,60,30,.25)';for(let i=0;i<120;i+=5)for(let j=0;j<108;j+=5)if((i+j)%10===0)x.fillRect(196+i,10+j,2,2);
   x.fillStyle='#5a3a20';x.font='900 30px '+FONT;x.textAlign='center';x.fillText('허리',256,58);x.fillText('조심',256,94);return ctex(c)})();
- const band=new THREE.Group();const bb=part(new THREE.CylinderGeometry(rAt(.53)*1.05,rAt(.3)*1.05,th*.24,40,1,true,Math.PI),0xffffff,{ol:.012,map:bTex});band.add(bb);
- for(const s_ of [-1,1]){const st=part(BX(.2,th*.09,.025),0xb98f63,{ol:.006});st.position.set(s_*rAt(.42)*.86,0,rAt(.42)*.62);st.rotation.y=s_*1.0;band.add(st)}
- band.scale.z=zs;at(band,0,th*.415,0,body);band.visible=false;rig.bodyBand=band;
+ const band=new THREE.Group(),bF0=.07,bF1=.3,bFm=(bF0+bF1)/2,bPts=[];for(let i=0;i<=8;i++){const fr=bF0+(bF1-bF0)*i/8;bPts.push(new V2(rAt(fr)*1.05+.012,(fr-bFm)*th))}const bb=part(new THREE.LatheGeometry(bPts,40,Math.PI,Math.PI*2),0xffffff,{ol:.012,map:bTex});band.add(bb);
+ for(const s_ of [-1,1]){const st=part(BX(.2,th*.09,.025),0xb98f63,{ol:.006});st.position.set(s_*rAt(bFm)*.86,0,rAt(bFm)*.62);st.rotation.y=s_*1.0;band.add(st)}
+ band.scale.z=zs;at(band,0,th*bFm,0,body);band.visible=false;rig.bodyBand=band;
  const chest=new THREE.Group();at(chest,0,th*.93,rAt(.93)*zs+.01,body);rig.tie=chest;
  if(!f&&(o.out==='suit'||(o.out==='shirt'&&o.tie))){const k=part(BX(.075,.06,.04),o.tie||'#e53b2f',{ol:.01});k.rotation.x=-.5;chest.add(k)}
  if(ch.card){const card=part(BX(.14,.19,.012),0xffffff,{map:cardTex(ch.label||'',o.cardCol),ol:.008});at(card,0,th*.46,rAt(.46)*zs+.02,body);card.rotation.x=-.08;

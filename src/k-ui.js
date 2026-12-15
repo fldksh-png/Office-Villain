@@ -318,10 +318,14 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  const r=stage.getBoundingClientRect();
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
-  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);
-  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
-   if(ov(x2,y2)){const top2=stage.classList.contains('hidehud')?8:122,c=[[cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp]];const f=c.find(([x,y])=>!ov(x,y)&&y+h2<r.height-60);if(f){x2=f[0];y2=f[1]}}}
+  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`;bubR={x:bx,y:by,w,h}}else bubR=null;
+ if(bub2.classList.contains('on')&&bub2P){const ng=bub2P.g,gy=ng?ng.position.y:0;if(ng){ng.position.y=0;ng.updateMatrixWorld(true)}const ap=bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0));if(ng){ng.position.y=gy;ng.updateMatrixWorld(true)}const [bx,by]=scr(ap);const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);const cands=[[x2,y2]];let ovH=()=>false;
+  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
+   const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
+  const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
+  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};
+  let sl=b2s&&b2s.n===bub2P?b2s.slot:-1;if(sl<0||sl>=cands.length||bad(sl,-12)){sl=cands.findIndex((c,i)=>!bad(i,0));if(sl<0)sl=0}
+  const[tx2,ty2]=cands[sl];if(!b2s||b2s.n!==bub2P){b2s={n:bub2P,slot:sl,x:tx2,y:ty2}}else{const kk=Math.min(1,rdt*12);b2s.slot=sl;b2s.x=lerp(b2s.x,tx2,kk);b2s.y=lerp(b2s.y,ty2,kk)}x2=b2s.x;y2=b2s.y;
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}
 function upd(dt){

@@ -1465,9 +1465,9 @@ function buildChar(ch){
   x.fillStyle='#b98f63';x.fillRect(0,0,512,9);x.fillRect(0,119,512,9);x.strokeStyle='rgba(255,255,255,.7)';x.setLineDash([7,6]);x.lineWidth=3;x.beginPath();x.moveTo(0,16);x.lineTo(512,16);x.moveTo(0,112);x.lineTo(512,112);x.stroke();x.setLineDash([]);
   x.fillStyle='#c79d70';x.fillRect(196,10,120,108);x.fillStyle='rgba(90,60,30,.25)';for(let i=0;i<120;i+=5)for(let j=0;j<108;j+=5)if((i+j)%10===0)x.fillRect(196+i,10+j,2,2);
   x.fillStyle='#5a3a20';x.font='900 30px '+FONT;x.textAlign='center';x.fillText('허리',256,58);x.fillText('조심',256,94);return ctex(c)})();
- const band=new THREE.Group();const bb=part(new THREE.CylinderGeometry(rAt(.53)*1.05,rAt(.3)*1.05,th*.24,40,1,true,Math.PI),0xffffff,{ol:.012,map:bTex});band.add(bb);
- for(const s_ of [-1,1]){const st=part(BX(.2,th*.09,.025),0xb98f63,{ol:.006});st.position.set(s_*rAt(.42)*.86,0,rAt(.42)*.62);st.rotation.y=s_*1.0;band.add(st)}
- band.scale.z=zs;at(band,0,th*.415,0,body);band.visible=false;rig.bodyBand=band;
+ const band=new THREE.Group(),bF0=.07,bF1=.3,bFm=(bF0+bF1)/2,bPts=[];for(let i=0;i<=8;i++){const fr=bF0+(bF1-bF0)*i/8;bPts.push(new V2(rAt(fr)*1.05+.012,(fr-bFm)*th))}const bb=part(new THREE.LatheGeometry(bPts,40,Math.PI,Math.PI*2),0xffffff,{ol:.012,map:bTex});band.add(bb);
+ for(const s_ of [-1,1]){const st=part(BX(.2,th*.09,.025),0xb98f63,{ol:.006});st.position.set(s_*rAt(bFm)*.86,0,rAt(bFm)*.62);st.rotation.y=s_*1.0;band.add(st)}
+ band.scale.z=zs;at(band,0,th*bFm,0,body);band.visible=false;rig.bodyBand=band;
  const chest=new THREE.Group();at(chest,0,th*.93,rAt(.93)*zs+.01,body);rig.tie=chest;
  if(!f&&(o.out==='suit'||(o.out==='shirt'&&o.tie))){const k=part(BX(.075,.06,.04),o.tie||'#e53b2f',{ol:.01});k.rotation.x=-.5;chest.add(k)}
  if(ch.card){const card=part(BX(.14,.19,.012),0xffffff,{map:cardTex(ch.label||'',o.cardCol),ol:.008});at(card,0,th*.46,rAt(.46)*zs+.02,body);card.rotation.x=-.08;
@@ -1738,7 +1738,7 @@ function jingle(kind){if(!AC||!opt.bgm)return;const s=AC.currentTime+.05;
 
 /* ================= ui helpers ================= */
 const bub=$('#bub'),bub2=$('#bub2'),fxl=$('#fxl');
-let bub2T=0,bub2P=null;
+let bub2T=0,bub2P=null,b2s=null,bubR=null;
 function say(s,d){if(tapedT>0&&state==='play')s=pick(['음음음!!','으읍! 읍!','(웅얼웅얼)','음음 음음음!!']);else if(boxT>0&&state==='play'&&!/박스/.test(s))s=pick(['(박스 안에서) 웅웅!!','(박스) 누구야!!','(박스) 여기 어디야?!']);bub.textContent=s;bub.className='tlb on';talkUntil=t+d}
 function shout(s,d){say(s,d);bub.classList.add('shout')}
 let quipT=0,quipLast='';const QUIPS=['쌤통','빌런 야호','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
@@ -1750,7 +1750,8 @@ function npcQuip(big){if(counter||t<quipT||!big||Math.random()>.8||!npcs.length)
 function tailTo(el,bx,by,w,h,tx,ty,m=26){const sd=ty>by+h*.5?'b':'t',o=clamp(tx-bx,Math.min(m,w/2),Math.max(w-m,w/2)),dx=tx-(bx+o),dy=Math.max(10,sd==='b'?ty-(by+h):by-ty),k=clamp(dx/dy,-1.1,1.1);
  if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px');el.style.setProperty('--tx',`calc(50% + ${(k*.55).toFixed(2)} * var(--ts,24px))`)}
 function tailAt(el,p){const[x,y]=scr(p);tailTo(el,el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight,x,y)}
-function npcSay(i,s,d=1.6){const n=typeof i==='object'?i:npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
+function npcHidden(n){if(!B||!n||!n.h)return false;const r=stage.getBoundingClientRect(),[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.2,0))),[hx,hy]=scr(B.headG.getWorldPosition(new V3())),[ex]=scr(B.headG.localToWorld(new V3(B.R0*1.12,0,0))),rp=Math.abs(ex-hx)*1.25;return x<12||x>r.width-12||y<12||y>r.height-12||(Math.abs(x-hx)<rp*1.35&&y>hy-rp)}
+function npcSay(i,s,d=1.6){let n=typeof i==='object'?i:npcs[i];if(!n)return;if(npcHidden(n)){const v=npcs.filter(o=>!npcHidden(o));if(v.length)n=v.includes(npcs[i])?npcs[i]:pick(v)}bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n;b2s=null}
 function scr(v){const p=v.clone().project(C),r=stage.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height]}
 function pop(txt,x,y,cls){const d=document.createElement('div');d.className=cls;d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--r',rnd(-16,16)+'deg');fxl.appendChild(d);setTimeout(()=>d.remove(),1100)}
 let toastT=0;function toast(s,big){const e=$('#toast');e.textContent=s;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?1800:1300)}
@@ -3327,10 +3328,14 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
  const r=stage.getBoundingClientRect();
  if(bub.classList.contains('on')&&B){const hc=B.headG.localToWorld(new V3(0,.1,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.12,0,0)));const rp=Math.abs(ex-hx),w=bub.offsetWidth,h=bub.offsetHeight;
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
-  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`}
- if(bub2.classList.contains('on')&&bub2P){const [bx,by]=scr(bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0)));const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);
-  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14,ov=(x,y)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp;
-   if(ov(x2,y2)){const top2=stage.classList.contains('hidehud')?8:122,c=[[cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp]];const f=c.find(([x,y])=>!ov(x,y)&&y+h2<r.height-60);if(f){x2=f[0];y2=f[1]}}}
+  const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`;bubR={x:bx,y:by,w,h}}else bubR=null;
+ if(bub2.classList.contains('on')&&bub2P){const ng=bub2P.g,gy=ng?ng.position.y:0;if(ng){ng.position.y=0;ng.updateMatrixWorld(true)}const ap=bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0));if(ng){ng.position.y=gy;ng.updateMatrixWorld(true)}const [bx,by]=scr(ap);const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);const cands=[[x2,y2]];let ovH=()=>false;
+  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
+   const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
+  const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
+  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};
+  let sl=b2s&&b2s.n===bub2P?b2s.slot:-1;if(sl<0||sl>=cands.length||bad(sl,-12)){sl=cands.findIndex((c,i)=>!bad(i,0));if(sl<0)sl=0}
+  const[tx2,ty2]=cands[sl];if(!b2s||b2s.n!==bub2P){b2s={n:bub2P,slot:sl,x:tx2,y:ty2}}else{const kk=Math.min(1,rdt*12);b2s.slot=sl;b2s.x=lerp(b2s.x,tx2,kk);b2s.y=lerp(b2s.y,ty2,kk)}x2=b2s.x;y2=b2s.y;
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
  R.render(S,C)}
 function upd(dt){

@@ -177,7 +177,7 @@ function jingle(kind){if(!AC||!opt.bgm)return;const s=AC.currentTime+.05;
 
 /* ================= ui helpers ================= */
 const bub=$('#bub'),bub2=$('#bub2'),fxl=$('#fxl');
-let bub2T=0,bub2P=null;
+let bub2T=0,bub2P=null,b2s=null,bubR=null;
 function say(s,d){if(tapedT>0&&state==='play')s=pick(['음음음!!','으읍! 읍!','(웅얼웅얼)','음음 음음음!!']);else if(boxT>0&&state==='play'&&!/박스/.test(s))s=pick(['(박스 안에서) 웅웅!!','(박스) 누구야!!','(박스) 여기 어디야?!']);bub.textContent=s;bub.className='tlb on';talkUntil=t+d}
 function shout(s,d){say(s,d);bub.classList.add('shout')}
 let quipT=0,quipLast='';const QUIPS=['쌤통','빌런 야호','벌받네','잘한다','오이쉬','마떼루요','ㅋㅋㅋ','나이스~','속 시원','한 번 더!','캬~','사이다','오예'];
@@ -189,7 +189,8 @@ function npcQuip(big){if(counter||t<quipT||!big||Math.random()>.8||!npcs.length)
 function tailTo(el,bx,by,w,h,tx,ty,m=26){const sd=ty>by+h*.5?'b':'t',o=clamp(tx-bx,Math.min(m,w/2),Math.max(w-m,w/2)),dx=tx-(bx+o),dy=Math.max(10,sd==='b'?ty-(by+h):by-ty),k=clamp(dx/dy,-1.1,1.1);
  if(el.dataset.t!==sd)el.dataset.t=sd;el.style.setProperty('--to',Math.round(o)+'px');el.style.setProperty('--tx',`calc(50% + ${(k*.55).toFixed(2)} * var(--ts,24px))`)}
 function tailAt(el,p){const[x,y]=scr(p);tailTo(el,el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight,x,y)}
-function npcSay(i,s,d=1.6){const n=typeof i==='object'?i:npcs[i];if(!n)return;bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n}
+function npcHidden(n){if(!B||!n||!n.h)return false;const r=stage.getBoundingClientRect(),[x,y]=scr(n.h.getWorldPosition(new V3()).add(new V3(0,.2,0))),[hx,hy]=scr(B.headG.getWorldPosition(new V3())),[ex]=scr(B.headG.localToWorld(new V3(B.R0*1.12,0,0))),rp=Math.abs(ex-hx)*1.25;return x<12||x>r.width-12||y<12||y>r.height-12||(Math.abs(x-hx)<rp*1.35&&y>hy-rp)}
+function npcSay(i,s,d=1.6){let n=typeof i==='object'?i:npcs[i];if(!n)return;if(npcHidden(n)){const v=npcs.filter(o=>!npcHidden(o));if(v.length)n=v.includes(npcs[i])?npcs[i]:pick(v)}bub2.textContent=s;bub2.classList.add('on');bub2T=t+d;bub2P=n;b2s=null}
 function scr(v){const p=v.clone().project(C),r=stage.getBoundingClientRect();return [(p.x+1)/2*r.width,(1-p.y)/2*r.height]}
 function pop(txt,x,y,cls){const d=document.createElement('div');d.className=cls;d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--r',rnd(-16,16)+'deg');fxl.appendChild(d);setTimeout(()=>d.remove(),1100)}
 let toastT=0;function toast(s,big){const e=$('#toast');e.textContent=s;e.classList.toggle('big',!!big);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),big?1800:1300)}
