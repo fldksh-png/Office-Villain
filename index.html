@@ -239,7 +239,7 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 .skstamp{position:absolute;left:50%;top:40%;z-index:15;pointer-events:none;width:min(300px,78vw);margin-left:calc(min(300px,78vw)/-2);padding:14px 8px;border:7px solid var(--red);border-radius:16px;background:rgba(255,255,255,.88);color:var(--red);text-align:center;display:grid;gap:4px;font:400 clamp(26px,7.4vw,38px)/1.1 var(--p);animation:stmp 1.5s both}
 .skcard{position:absolute;left:50%;top:36%;z-index:15;pointer-events:none;width:min(250px,72vw);margin-left:calc(min(250px,72vw)/-2);background:#fff;border:3px solid #1b1b1b;border-radius:10px;box-shadow:4px 5px 0 rgba(0,0,0,.3);padding:10px 14px 14px;font-family:var(--f);color:#1b1b1b;animation:skin .25s ease-out both}
 .skcard small{display:block;font-size:11px;color:#7a8290;letter-spacing:.1em}.skcard b{display:block;font-size:20px;margin:2px 0 6px}
-.skcard p{position:relative;margin:0;font-size:16px;font-weight:700;height:30px}.skcard s{text-decoration-color:#e8251a;text-decoration-thickness:3px;animation:skstr .1s .7s both}
+.skcard p{position:relative;margin:0;font-size:16px;font-weight:700;height:42px}.skcard s{display:inline-block;margin-left:6px;font:400 34px/1.15 var(--p);text-decoration-color:#e8251a;text-decoration-thickness:5px;animation:skstr .1s .7s both}
 @keyframes skstr{from{text-decoration-color:transparent}}
 .skcard u{position:absolute;left:58%;top:-12px;text-decoration:none;color:#e8251a;border:4px solid #e8251a;border-radius:8px;padding:0 8px;font:400 26px/1.2 var(--p);background:rgba(255,255,255,.85);animation:stmp 2.3s .6s both}
 .skal{position:absolute;left:50%;z-index:30;pointer-events:none;width:min(300px,86vw);margin-left:calc(min(300px,86vw)/-2);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);border:2px solid #1b1b1b;border-radius:14px;padding:7px 12px;font:700 14px/1.3 var(--f);color:#1b1b1b;box-shadow:2px 3px 0 rgba(0,0,0,.25);animation:alin .22s both}
@@ -844,7 +844,7 @@ const AD={
  CHG:['잠, 잠깐만요…!','그거 내려놓으세요…','계약서로 얘기해요!','저 광고주예요…!'],
  CLOSE:['역시 대행사는 이래야죠^^','내일 아침 9시까지요~','오늘 다 같이 야근이네요~'],
  FUNNY:['수정… 그만…','시안 3개면 돼요…','입금 오늘 할게요…','저도… 을이었어요…']};
-const GAJIL={id:'gajil',cat:'b',n:'갑질 반사',d:7,p:1.3,z:'face',fx:['손절!','수정 너가해!','직접 하든가!','그만 보자!','계약 해지!','갑질 금지!','입금해!','말만 하니 쉽지?','벌받아 너!','대머리 된다!','길 가다 넘어져라!','주식 망해라!','바지에 똥 싸라!','발가락 찧어라!','오이쉬!','야동 보다 들켜라!','칼퇴 보장!','혼나 볼래?'],sp:'갑질 반사 · 손 들고 반성!!',re:['광고주야 나!','계약서에 없잖아!','돈 누가 주는데?'],
+const GAJIL={id:'gajil',cat:'b',n:'갑질 반사',d:7,p:1.3,z:'face',fx:['손절!','수정 너가해!','직접 하든가!','그만 보자!','계약 해지!','갑질 금지!','입금해!','말만 하니 쉽지?','벌받아 너!','대머리 된다!','넘어져라!','주식 망해라!','바지에 똥 싸라!','발가락 찧어라!','오이쉬!','칼퇴 보장!','혼나 볼래?','망해라!','인성 챙겨라!','가정교육 문제야!','친구 없지?','혼자로 살아라!','인간 말종!','분리수거 필요!','나쁘다 너!'],sp:'갑질 반사 · 손 들고 반성!!',re:['광고주야 나!','계약서에 없잖아!','돈 누가 주는데?'],
  ic:SVG('<g transform="translate(-3 -3)"><path d="M15 42c-5-4-7-11-6-17l2-10a2.5 2.5 0 0 1 5 1l-1 9 2-14a2.5 2.5 0 0 1 5 0l-1 13 2-14a2.5 2.5 0 0 1 5 0l-1 14 3-11a2.5 2.5 0 0 1 5 1l-3 16 4-4a3 3 0 0 1 4 4l-8 10c-4 4-11 5-15 2z" fill="#ffd2ad"/></g><circle cx="36" cy="35" r="10" fill="#fff" stroke="#e8251a" stroke-width="3.2"/><text x="36" y="39.6" font-size="12" font-weight="900" fill="#1b1b1b" stroke="none" text-anchor="middle">갑</text><path d="M29 28l14 14" stroke="#e8251a" stroke-width="3.2"/>')};
 const CATN={b:'기본 무기',a:'광고 무기'};
 const ADJ={gajil:'갑질 반사 장인',slap:'왕복 찰싹 장인',knuckle:'꿀밤 대장장이',hair:'머리끄댕이 헌터',kick:'쪼인트 국가대표',poke:'똥침 저격수',stapler:'철컥철컥 기관총',postit:'포스트잇 도배왕',tape:'입막음 전문가',namecard:'명함 닌자',keyboard:'키보드 샷거너',slipper:'슬리퍼 장군',cup:'카페인 폭격기',wrench:'인간 몽키스패너',board:'결재판 찰싹 장인',paper:'역반려 장인',jug:'생수통 장사',pot:'화분 저격수',box:'A4박스 포장의 달인',stamp:'결재도장 장군',copier:'복합기 저격수',water:'물대포 소방관',aircon:'18도의 지배자',chair:'바퀴의자 레이서',resign:'사직서 던지는 자',corp:'법카 낚시꾼'};
@@ -3062,7 +3062,7 @@ const SKF={
    if(mt){const k=Math.min(1,(a-mtA)/.6),u=mt.userData;u.bg.material.opacity=k;u.gd.material.opacity=k*.95}
    if(mok>=0&&a<15.2&&Math.floor((a-mok)*2.2)!==Math.floor((a-mok-dt)*2.2)){sfx('tick');const [x,y]=scr(B.headG.localToWorld(new V3(B.R0*1.4,-B.R0*.6,0)));pop('똑',x,y,'pow mok')}
    if(a>9.9&&a<11.8&&Math.floor(a*7)!==Math.floor((a-dt)*7))for(const sx of [-1,1])burst(B.headG.localToWorld(new V3(sx*B.R0*.35,B.R0*.05,B.R0*.9)),'drop',2,.9,{g:3});if(a>9.9&&a<11.8){fv='cry';flinch=Math.max(flinch,.5)}
-   if(a<20.1)return true;cleanup();return false});
+   if(a<22.1)return true;cleanup();return false});
   const monkOff=()=>{if(beads){beads.parent&&beads.parent.remove(beads);beads=null}if(shine){B.head.remove(shine);shine=null}if(robe){B.g.remove(robe);robe=null}if(mt){S.remove(mt);mt=null}if(room)room.visible=true;pray=0;if(armCol){B.armM.forEach((m,i)=>m.material.color.setHex(armCol[i]));armCol=null}(B.cuff||[]).forEach(c=>c.visible=true);B.hd.forEach(h=>h.visible=true);if(palms){B.g.remove(palms);palms=null}if(B.tag&&tSave)B.tag.visible=true;if(tSave){const tm=B.torso.material;tm.map=tSave.map;tm.color.setHex(tSave.col);tm.needsUpdate=true;B.legM.forEach((m,i)=>m.material.color.setHex(tSave.leg[i]));B.tie.visible=tSave.tie;if(B.card)B.card.visible=tSave.card;tSave=null}mok=-1};
   const cleanup=()=>{monkOff();hg.visible=true;if(sage)S.remove(sage);if(sun)B.head.remove(sun);if(B.glasses)B.glasses.visible=true;if(B.phone&&B.phone.userData.enl){B.phone.visible=B.phone.userData.enl0;delete B.phone.userData.enl}B.g.position.x=0;slump=0;caps.forEach(e=>e.remove())};
   const sgSay=(html,life)=>{const p=sage.getWorldPosition(new V3());return skSay('<b class="who">⛰️ 산신령</b>'+html,p.clone().add(new V3(0,1.95,0)),life,'say sage',p.clone().add(new V3(0,1.65,0)))};
@@ -3090,7 +3090,8 @@ const SKF={
    [15.4,()=>{setDark(1);cap('📅 3일 후, 다시 회사…',2000);sfx('tick')}],
    [15.8,()=>{monkOff();hg.visible=true;sun=sunGlasses();if(B.glasses)B.glasses.visible=false;if(B.phone){B.phone.userData.enl=1;B.phone.userData.enl0=B.phone.visible;B.phone.visible=true}B.expr.mode='smug';fv=null;faceDirty=true}],
    [17.4,()=>{setDark(0);sfx('notif');shout('여보세요~ 시안 30개 되죠?^^',1.9)}],
-   [19.0,()=>{cap('…역시 제 버릇 개 못 준다',1150,'top');skHit(d*.35,'역시나…',1,1)}]],20.2]}
+   [19.0,()=>{cap('…역시 제 버릇 개 못 준다',1300,'top');skHit(d*.35,'역시나…',1,1)}],
+   [20.4,()=>{tint('#2a2340',.35);sfx('boo');shake=.3;cap('큰 화가 닥칠 테니<br><em>기다려라</em>',1600,'karma')}],[21.9,()=>tint()]],22.2]}
 };
 function skEnd(sk){twT=Math.round(twT/(Math.PI*2))*Math.PI*2;spinT=Math.round(spinT/(Math.PI*2))*Math.PI*2;const r=stage.getBoundingClientRect();pop('도파민 대폭발!!',r.width*.5,r.height*.3,'pow huge');pop('총 -'+Math.round(skDmg/HPM*100)+'%',r.width*.5,r.height*.42,'pow dmg');fanfare();sfx('cheer');flash(.6,'#ffe9f5');
  for(let i=0;i<4;i++)setTimeout(()=>burst(new V3(rnd(-1.8,1.8),3.6,rnd(-.5,1)),'conf',40,0,{v:new V3(0,-.4,0),g:1.2,l:2.6,spread:1.6}),i*160)}
