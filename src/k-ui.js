@@ -116,7 +116,7 @@ function showRes(){
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
- $('#kakao').querySelector('span').textContent='카톡으로 동료 소환하기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
+ $('#kakao').querySelector('span').textContent='카톡으로 참교육 소식 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'',url:'',img:''};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
 let shareData=null,invI=-1,invV=null;

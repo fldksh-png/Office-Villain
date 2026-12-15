@@ -330,7 +330,7 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 .stats b{display:block;font:400 clamp(20px,3vw,25px)/1.15 var(--d);color:var(--red)}
 .bye{margin:10px 0 0;font-size:14.5px;font-weight:700}
 .bye small{display:block;font-size:12px;font-weight:500;color:#777;margin-top:2px}
-#kakao{background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(19px,5.4vw,25px);padding:14px 10px;white-space:nowrap;margin-top:10px}#kakao span{overflow:hidden;text-overflow:ellipsis}#kakao svg{width:30px;height:30px;flex:none}
+#kakao{background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(15px,4.6vw,25px);padding:14px 8px;white-space:nowrap;margin-top:10px}#kakao span{overflow:hidden;text-overflow:ellipsis}#kakao svg{width:30px;height:30px;flex:none}@media(max-width:340px){#kakao{font-size:14px;gap:6px}#kakao svg{width:26px;height:26px}}
 #speed{position:absolute;inset:-30%;pointer-events:none;z-index:3;opacity:0;transition:opacity .2s;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.0) 0deg 4deg,rgba(255,255,255,.55) 4deg 5deg,rgba(255,255,255,0) 5deg 9deg);-webkit-mask:radial-gradient(circle at 50% 45%,transparent 22%,#000 48%);mask:radial-gradient(circle at 50% 45%,transparent 22%,#000 48%)}
 .skilling #speed{opacity:1;animation:spd .35s linear infinite}@keyframes spd{to{transform:rotate(9deg)}}
 #impact{position:absolute;inset:0;pointer-events:none;z-index:13;opacity:0;background:#fff;mix-blend-mode:difference}
@@ -503,7 +503,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 <div class="endc"><div class="eh"><b id="enN"></b><span class="rr" id="enR"></span><span class="nw" id="enNew">NEW</span></div><p id="enD"></p><small id="enP"></small></div>
 <div class="badge" id="ttl"></div>
 <div id="inv"><div class="invh"><div id="invTab" role="tablist"><button type="button" role="tab" data-m="res" aria-selected="true">🎉 내 결과</button><button type="button" role="tab" data-m="base" aria-selected="false">📢 기본 초대</button></div><button id="invR" type="button">🎲 다른 멘트</button></div><div class="kbub" id="invT"></div></div>
-<button class="big" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3.5 12 3.5z" fill="#191919"/></svg><span>카톡으로 동료 소환하기</span></button><p class="invs">단톡방·친구에게 바로 보내져요. 이름과 말버릇은 안 보내요.</p>
+<button class="big" id="kakao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3.5 12 3.5z" fill="#191919"/></svg><span>카톡으로 참교육 소식 알리기</span></button><p class="invs">단톡방·친구에게 바로 보내져요. 이름과 말버릇은 안 보내요.</p>
 <textarea id="shareTxt" rows="4" readonly></textarea>
 <div class="adslot" data-slot="res1">배너 광고 자리</div>
 <div class="stats" id="stats"></div>
@@ -3124,7 +3124,7 @@ function showRes(){
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
  invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
- $('#kakao').querySelector('span').textContent='카톡으로 동료 소환하기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
+ $('#kakao').querySelector('span').textContent='카톡으로 참교육 소식 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'fa7a3e5d8167277ad99e1dfc56f7dd65',url:'https://office-villain.cocoranggames.com/',img:'https://office-villain.cocoranggames.com/og.png'};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
 let shareData=null,invI=-1,invV=null;
