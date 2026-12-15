@@ -115,10 +115,10 @@ function afterGame(next){const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(
 function showRes(){
  const e=endPick||EN[0],fav=Object.entries(use).sort((a,b)=>b[1]-a[1])[0]||['slap',0],fw=W.find(w=>w.id===fav[0])||W[0];
  const title=`${cfg.area}의 ${ADJ[fw.id]||'참교육 장인'}`,sec=Math.max(1,Math.round(t-t0)),mm=Math.floor(sec/60),ss=sec%60;
- $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';{const n=dexE.length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
+ $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';if(e.ad){const n=EN_AD.filter(x=>dexE.includes(x.id)).length;$('#enP').innerHTML=(e.isNew?'📖 광고주 전용 히든 엔딩 등록 ':'📖 광고주 전용 히든 엔딩 ')+`<b>${n}</b> / ${EN_AD.length}`}else{const n=dexE.filter(id=>EN.some(x=>x.id===id)).length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
- invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
+ invV={ad:isAd(),R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
  $('#kakao').querySelector('span').textContent='카톡으로 참교육 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'',url:'',img:''};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
@@ -131,6 +131,10 @@ const INV=[
  v=>`🏆 [오늘의 참교육 기록]\n${v.R} 그분 · ${v.W} · 최대 ${v.C}연타\n도전자 모집 중 ⚔️`,
  v=>`🎬 [참교육 엔딩 공개]\n${v.R} 그분 → ‘${v.E}’ (${v.Rr})\n숨은 엔딩 총 ${EN.length}종 · 같이 모아요`,
  v=>`☕ [오늘의 스트레스 처방]\n${v.V}에서 ${v.R} 그분 참교육 1회 완료\n같이 할 사람 손! 🙋`];
+const INV_AD=[
+ v=>`🫡 [광고주 참교육 완료]\n시안 0개 제출 🫡\n같이 참교육할 분 손! 🙋`,
+ v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n시안 0개 제출 🫡`,
+ v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 시안 0개 제출 🫡`];
 /* share card image (800x800): 3D snapshot + ending + record. Real name tag is hidden while capturing. */
 let cardURL='',cardBlob=null,baseURL='',baseBlob=null,koSnap=null,bestSnap=null,startSnap=null,midSnap=null,snapT=-9,invMode='res';
 /* snapshots: canvas frame + where the villain's head is (0..1), name tag hidden */
@@ -184,9 +188,9 @@ const INVB=[
  ()=>`📢 [직장 빌런 퇴치소]\n우리 회사 그분, 여기서 참교육해 드립니다.\n직장인이라면 지금 바로 입장 🙋`,
  ()=>`📢 [직장 빌런 퇴치소 오픈]\n쌓인 스트레스, 그분께 돌려드립니다.\n무료 · 설치 없이 바로 참교육 가능`,
  ()=>`📢 [직장인 스트레스 해소 안내]\n라떼·월급루팡·회의중독 그분들 참교육 중\n같이 하실 분 입장해 주세요 🙋`];
-function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
+function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:invV.ad?INV_AD:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
  const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base',
-  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
+  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 시안 0개 제출 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
  $$('#invTab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===invMode));
  $('#invT').innerHTML=(u?`<img src="${u}" alt="공유 이미지">`:'')+esc(t)+'<i>▶ 나도 참교육하러 가기</i>'}
 $('#invR').onclick=()=>{sfx('pop');renderInv(true)};
@@ -205,13 +209,14 @@ $('#other').onclick=()=>{$('#res').classList.remove('on');toSetup()};
 
 /* ================= dex ================= */
 let dexTab='sk';
+const adSec=(items,any)=>`<div class="dsec">${any?'🕶️ 광고주 참교육 전용':'🔒 숨겨진 칸 · ???'}</div>`+items.join('');
 function renderDex(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dexTab));
- if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
-  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')}
+ if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.filter(id=>EN.some(x=>x.id===id)).length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
+  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')+adSec(EN_AD.map(e=>{const on=dexE.includes(e.id);return `<div class="${on?'':'no'} hidden">${on?esc(e.n):'???'}<small>히든</small></div>`}),EN_AD.some(e=>dexE.includes(e.id)))}
  else{$('#dexc').textContent=`모은 스킬 ${dexS.filter(id=>SK.some(s=>s.id===id)).length} / ${SK.length} · 도파민 게이지를 채우면 랜덤으로 터져요. 전설은 아주 가끔!`;
-  $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('');
+  $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('')+adSec(SK_AD.map(s=>{const on=dexS.includes(s.id),c=s.r==='전설'?'hidden':'rare';return `<div class="${on?'':'no'} ${c}">${on?s.ic+esc(s.n):'???'}<small>${s.r}</small>${on?`<button class="skp" data-sk="${s.id}">▶ 다시보기</button>`:''}</div>`}),SK_AD.some(s=>dexS.includes(s.id)));
   $$('#dexg .skp').forEach(b=>b.onclick=()=>prevSk(b.dataset.sk))}}
-function prevSk(id){const s=SK.find(x=>x.id===id);const run=()=>{$('#dexo').classList.remove('on');const go=()=>{if(state!=='play'||counter){toast('반격 중엔 미리보기를 못 해요');return}useDop(id,true)};
+function prevSk(id){const s=SK.concat(SK_AD).find(x=>x.id===id);const run=()=>{$('#dexo').classList.remove('on');const go=()=>{if(state!=='play'||counter){toast('반격 중엔 미리보기를 못 해요');return}useDop(id,true)};
   if(state==='pause'){resume();setTimeout(go,250)}else if(state==='play')go();else{$('#res').classList.remove('on');begin();setTimeout(go,1600)}};
  if(dexS.includes(id)||adU.ids.includes('sk:'+id))run();else{$('#dexo').classList.remove('on');openAd({id:'sk:'+id,n:dexS.includes(id)?s.n:'??? ('+s.r+')'},run)}}
 $$('.tabs button').forEach(b=>b.onclick=()=>{dexTab=b.dataset.t;renderDex()});
@@ -324,7 +329,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`;bubR={x:bx,y:by,w,h}}else bubR=null;
  if(bub2.classList.contains('on')&&bub2P){const ng=bub2P.g,gy=ng?ng.position.y:0;if(ng){ng.position.y=0;ng.updateMatrixWorld(true)}const ap=bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0));if(ng){ng.position.y=gy;ng.updateMatrixWorld(true)}const [bx,by]=scr(ap);const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);const cands=[[x2,y2]];let ovH=()=>false;
-  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
+  if(B&&(state==='play'||state==='end')){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
    const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
   const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
   const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};

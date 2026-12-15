@@ -496,10 +496,10 @@ const SKF={
    [4.2,()=>throwFb('느낌 아시죠?',E[2])],[5.65,()=>throwFb('처음 거로 갈게요',E[3])],
    [7.35,()=>{mOut=a;B.expr.mode=null;const e=skDom('<b>수정 요청이</b><b>반려되었습니다</b>','skstamp');setTimeout(()=>e.remove(),1500);sfx('stamp');skHit(d*.26,'반려!!',1,1);flash(.4)}],
    [8.1,()=>{fv='cry';flinch=1.6;faceDirty=true;shout('…반사는 계약서에 없잖아요…',1.2)}]],8.9]},
- adexec(d){const u=mkElev();const EX=.85,Z=-1.75,VX=-.42;u.scale.setScalar(.8);u.position.set(EX,-3.4,Z);u.userData.setDisp('▲ 임원 전용');S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,bow=0,look=0,sink=-1,bowS=0,lookS=0,vx=0;
+ adexec(d){const u=mkElev();const EX=.85,Z=-1.75,VX=-.52;u.scale.setScalar(.8);u.position.set(EX,-3.4,Z);u.userData.setDisp('▲ 임원 전용');S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,bow=0,look=0,sink=-1,bowS=0,lookS=0,vx=0;
   skCam=()=>{const k=clamp((1.3-C.aspect)/.8,0,1);return {p:new V3(.1*k,.3*k,1.9*k),l:new V3(.1*k,.15*k,0)}};
   const ex=actor('exec');ex.g.scale.setScalar(.95);ex.g.visible=false;S.add(ex.g);face(ex,{mode:'smug'});
-  const st=mob(1,1.0,1);st.position.set(1.2,0,.15);st.rotation.y=-.6;S.add(st);
+  const st=mob(1,1.0,1);st.position.set(1.3,0,-.25);st.rotation.y=-.9;S.add(st);
   addFx(u,dt=>{a+=dt;u.position.y=sink>=0?-3.4*ease(Math.min(1,(a-sink)/.5)):a<.5?-3.4*(1-ease(Math.min(1,a/.5))):0;doorK=lerp(doorK,doorT,Math.min(1,dt*7));L.forEach(l=>{l.position.x=l.userData.s*(.41+doorK*.8)});
    bowS=lerp(bowS,bow,Math.min(1,dt*8));lookS=lerp(lookS,look,Math.min(1,dt*7));vx=lerp(vx,a<10.6?VX:0,Math.min(1,dt*5));B.g.position.x=vx;
    st.userData.arm.rotation.x=a>3.4&&a<4.6?-2.2+Math.sin(a*14)*.3:0;
@@ -508,9 +508,9 @@ const SKF={
   const exSay=(html,life)=>{const p=ex.g.getWorldPosition(new V3());return skSay('<b class="who">👔 상무님</b>'+html,p.clone().add(new V3(0,2.05,0)),life,'say exec',p.clone().add(new V3(0,1.75,0)))};
   const card=()=>{const e=skDom('<small>명함</small><b>광고주 님</b><p><s>마케팅 팀장</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
   return [[[0,()=>{sfx('ding');toast('띵~ 임원 엘리베이터 도착',true)}],[.55,()=>{doorT=1;sfx('door')}],
-   [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.3,0,-.15),.75,()=>{ex.g.rotation.y=-.5})}],
-   [1.3,()=>{look=.7;bow=.45;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
-   [2.6,()=>{bow=0;walkIn(ex,ex.g.position.clone(),new V3(.68,0,.2),.6,()=>{ex.g.rotation.y=1.2})}],[2.75,()=>{look=.9}],
+   [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.6,0,.05),.75,()=>{ex.g.rotation.y=-.6})}],
+   [1.3,()=>{look=.35;bow=.32;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
+   [2.6,()=>{bow=0;walkIn(ex,ex.g.position.clone(),new V3(.62,0,.5),.45,()=>{ex.g.rotation.y=1.5})}],[2.75,()=>{look=.6}],
    [3.55,()=>{exSay('삼촌 왔다~ 밥은 먹었니?',1700);sfx('heal')}],
    [4.6,()=>{look=0;B.expr.mode='scared';fv='o';faceDirty=true;burst(headPt(),'drop',10,1.4);shout('…조카분이세요…?',1.3);skHit(d*.2,'뜨끔!',0,1)}],
    [5.9,()=>{ex.g.rotation.y=-.7;exSay('다 들었어. 시안 30개?',1500);sfx('board')}],
@@ -518,7 +518,7 @@ const SKF={
    [8.2,()=>{exSay('정신 차려.<br>그건 일이 아니라 <em>갑질</em>이야.',1900);skHit(d*.3,'팩폭!!',1,1)}],
    [9.3,()=>{card()}],[10.0,()=>{skHit(d*.3,'인턴 강등!',1,1)}],
    [10.4,()=>{doorT=0;sink=a;fv='x';faceDirty=true;shout('…인턴…이요…?',1.2)}]],11.1]},
- enlight(d){usedEnl=true;enlDone=true;let a=0,slump=0,sage=null,sgA=-1,cloud=null,beads=null,shine=null,sun=null,vx=0;const hg=B.hairG;
+ enlight(d){if(!skPrev){usedEnl=true;enlDone=true}let a=0,slump=0,sage=null,sgA=-1,cloud=null,beads=null,shine=null,sun=null,vx=0;const hg=B.hairG;
   skCam=()=>{const k=clamp((1.3-C.aspect)/.8,0,1);return {p:new V3(-.3*k,.2*k,1.6*k),l:new V3(-.3*k,.1*k,0)}};
   const notif=(ic,tx,i)=>{const e=skDom('<i>'+ic+'</i><span>'+tx+'</span>','skal');const r=stage.getBoundingClientRect(),hb=$('#hud').getBoundingClientRect().bottom-r.top;e.style.top=(hb+8+i*50)+'px';sfx('notif');buzz(40);slump=Math.min(1,slump+.2);skHit(d*.05,pick(['헉','아놔','왜!','하…','으악']),0,1);return e};
   const caps=[];const cap=(s,life)=>{const e=skDom(s,'skcap');caps.push(e);setTimeout(()=>e.remove(),life);return e};

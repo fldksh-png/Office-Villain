@@ -5,6 +5,7 @@ const keep=o=>{endObjs.push(o);return o};
 function eAdd(o){S.add(o);return keep(o)}
 function eActor(kind){const a=actor(kind);keep(a.g);return a}
 function chooseEnding(){if(forceEnd)return forceEnd;const d=new Date(),day=d.getDay(),h=d.getHours(),R=Math.random;
+ if(isAd()){if(enlDone)return 'adgood';if(cWon>=cMarks.length)return 'adcut';if(R()<.6)return 'adrebel'}
  /* hidden endings: likely when their condition is met, never guaranteed, so the pool stays varied */
  const rec=LS.get('vp-rec',[]),ok=id=>!rec.includes(id);
  if(finisher==='resign'&&ok('boss')&&R()<.45)return 'boss';
@@ -35,6 +36,20 @@ function banner(txt,col,w=2.4){const g=new THREE.Group();const p=new THREE.Mesh(
 function coupons(n){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.26,.14),basic(0xffffff,{map:pick(CPT),side:THREE.DoubleSide}));m.position.set(rnd(-1.8,1.8),rnd(3,4.5),rnd(-.5,1));m.rotation.set(rnd(6),rnd(6),rnd(6));eAdd(m);toDebris(m,new V3(rnd(-.3,.3),-.3,rnd(-.2,.2)),.004,{fl:1,lay:'flat'})}}
 const CPT=['아메리카노 1잔','커피 쿠폰','라떼 무료'].map(s=>textTex([s],200,108,'#ffe066','#6b3f2a','800 30px '+FONT));
 const EF={
+ adrebel(){const bn=banner('환영! 신입 막내','#2f6fd6',2.4);bn.position.set(0,5,-.3);eAdd(bn);let a=0;addFx(bn,dt=>{a+=dt;bn.position.y=Math.max(2.75,5-a*5);return a<1});
+  const stack=new THREE.Group();eAdd(stack);stack.position.set(.85,0,.35);B.expr.mode='shock';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[0,()=>{sfx('bell');toast('광고주가 대행사에 입사했습니다',true)}],[1.0,()=>{npcs.forEach(n=>n.cheer=3);sfx('cheer');npcSay(NS(0),'막내 왔다~ 환영해요!',1.4)}],
+   [2.5,()=>{npcSay(NS(1),'시안 30개 오늘까지요~',1.9);sfx('notif')}],
+   [2.7,()=>{let b=0;addFx(stack,dt=>{b+=dt;if(stack.children.length<14&&Math.random()<.5){const p=part(BX(.5,.06,.36),pick([0xffffff,0xfff1b8]),{ol:.006});p.position.y=.04+stack.children.length*.07;p.rotation.y=rnd(-.25,.25);stack.add(p);sfx('paper')}return b<3})}],
+   [3.6,()=>{B.expr.mode='cry';faceDirty=true;shout('…바로 가능합니다…',2)}],[4.8,()=>{const r=stage.getBoundingClientRect();pop('을의 반란!',r.width*.5,r.height*.25,'pow')}]],6.2]},
+ adcut(){B.expr.mode='smug';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[.1,()=>{shout('저희… 다시 생각해 볼게요^^',1.9)}],[1.9,()=>{npcSay(NS(1),'네, 저희가 먼저 거절합니다 🙂',2.2);sfx('notif')}],
+   [3.1,()=>{const e=document.createElement('div');e.className='skstamp stwin';e.innerHTML='<b>계약 해지</b><b>통보 완료</b>';stage.appendChild(e);setTimeout(()=>e.remove(),1500);sfx('stamp');shake=.35;B.expr.mode='shock';B.expr.pale=true;faceDirty=true}],
+   [4.4,()=>{shout('네…? 저희가 갑인데요…?',1.8);npcs.forEach(n=>n.cheer=3);sfx('cheer')}]],6.4]},
+ adgood(){B.expr.mode='happy';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[0,()=>{toast('광고주가 입을 열었다…',true)}],[.9,()=>{shout('…수고하셨습니다',2);const l=new THREE.SpotLight(0xfff1b8,1.4,8,.45,.5);l.position.set(0,4,1);l.target=B.g;eAdd(l);jingle('hero')}],
+   [2.2,()=>{npcs.forEach(n=>n.gasp=3);sfx('boo');npcSay(NS(0),'사람이 됐구나!',1.1)}],[3.3,()=>{npcSay(NS(1),'수고했다는 말을 하다니!',1.1);npcs.forEach(n=>n.cheer=3);sfx('cheer')}],
+   [4.4,()=>npcSay(NS(2),'…잘못 들었나?',1.1)],[5.5,()=>npcSay(NS(0),'당신 누구야? 그런 말 처음 들어',1.5)]],7.3]},
  audit(){const a1=eActor('agent'),a2=eActor('agent');B.expr.mode='scared';faceDirty=true;
   walkIn(a1,new V3(-4,0,.3),new V3(-.98,0,0),1.1,()=>{a1.g.rotation.y=Math.PI/2;setArm(a1,1,-1.2,-.3,-.4)});walkIn(a2,new V3(4,0,.3),new V3(.98,0,0),1.1,()=>{a2.g.rotation.y=-Math.PI/2;setArm(a2,0,-1.2,.3,-.4)});
   return [[[.2,()=>sfx('step')],[1.3,()=>{npcSay(0,'감사팀이다…',1.6);shout('저, 저는 아무것도 몰라요!',1.8);setArm(B,0,-.5,-.6,-.2);setArm(B,1,-.5,.6,-.2)}],[1.6,()=>{toast('“감사팀입니다. 같이 가시죠…”',true)}],
@@ -114,7 +129,7 @@ const EF={
   return [[[0,()=>{sfx('notif');toast('▶ 직원들이 모은 녹음 파일 재생 중…',true)}],[1.6,()=>{toast('임원: “자네 이게 무슨 소리야!!”',true);sfx('stamp')}],[2.4,()=>{shout('흑… 저도 위에서 시켜서…',2.2);B.expr.mode='cry';faceDirty=true}],[3.8,()=>npcSay(2,'빌런도 사람이었구나…',1.8)]],5.6]},
  dream(){const d=$('#dream');return [[[.2,()=>{d.innerHTML='따르르릉!!';d.classList.add('on');sfx('alarm');setTimeout(()=>sfx('alarm'),600)}],[1.6,()=>{d.innerHTML='…꿈이었다.'}],[3,()=>{d.innerHTML='<span>내일… 월요일이네.<br><small style="font:600 15px var(--f);opacity:.75">(일요일 밤의 꿈은 원래 이렇다)</small></span>';jingle('dream')}]],5]}
 };
-function startEnding(){state='end';const id=chooseEnding(),e=EN.find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);LS.set('vp-rec',[id,...LS.get('vp-rec',[]).filter(x=>x!==id)].slice(0,3));const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
+function startEnding(){state='end';const id=chooseEnding(),e=EN.concat(EN_AD).find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);LS.set('vp-rec',[id,...LS.get('vp-rec',[]).filter(x=>x!==id)].slice(0,3));const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
  vStand();stage.classList.add('ending');$('#letter').classList.add('on');$('#skipB').classList.add('on');$('#bub').classList.remove('on');
  const [ev,dur]=EF[id]();ev.push([.25,()=>cap(e)]);endT=0;endTL=timeline(ev,dur,()=>{endTL=null;finishEnding()})}
 function finishEnding(){if(state!=='end')return;state='done';$('#skipB').classList.remove('on');afterGame(showRes)}

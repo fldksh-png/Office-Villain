@@ -398,6 +398,7 @@ select{width:100%;appearance:none;-webkit-appearance:none;border:3px solid var(-
 .dex .skp{display:block;width:100%;margin-top:6px;border:2px solid var(--ink);border-radius:10px;background:var(--y);color:var(--ink);font:800 11.5px var(--b,inherit);padding:6px 2px;min-height:34px;cursor:pointer}
 .dex .skp.ad{background:#fff;color:#c2185b;border-color:#c2185b}
 .dex .no svg{opacity:.15}
+.dex div.dsec{grid-column:1/-1;border:0;padding:10px 2px 0;text-align:left;font-size:13px;font-weight:800;color:#6b5a1c;border-top:2px dashed #d8c58a;border-radius:0;margin-top:4px}
 .dex .rare{box-shadow:inset 0 -6px 0 #6cc8ff}.dex .hidden{box-shadow:inset 0 -6px 0 var(--pink)}
 /* pause */
 #pause .card{width:min(380px,100%);text-align:center}
@@ -887,6 +888,10 @@ const EN=[
  {id:'victim',n:'빌런도 피해자',r:'히든',d:'직원들이 모은 녹음 파일이 재생되자 더 높은 임원이 등장했다. 빌런이 혼나며 울었다.',sh:'윗선에게 혼나며 울었습니다',hint:'반격을 모두 당하고도 참교육 완료'},
  {id:'dream',n:'사실 꿈이었다',r:'히든',d:'알람 소리에 눈을 떴다… 꿈이었구나. 내일 월요일이네.',sh:'…꿈이었습니다. 내일 월요일',hint:'일요일 밤에 가끔'}
 ];
+const EN_AD=[
+ {id:'adrebel',n:'을의 반란',r:'히든',ad:1,d:'광고주가 대행사 막내로 입사했다. 첫 업무: "시안 30개 오늘까지요~"',sh:'대행사 막내로 입사했습니다'},
+ {id:'adcut',n:'계약 해지 통보',r:'히든',ad:1,d:'"저희… 다시 생각해 볼게요" → "네, 저희가 먼저 거절합니다 🙂"',sh:'계약 해지 통보를 받았습니다'},
+ {id:'adgood',n:'개과천선',r:'히든',ad:1,d:'광고주가 "…수고하셨습니다"라고 말했다. 사무실이 술렁였다. "사람이 됐구나!"',sh:'“수고하셨습니다”라고 말했습니다'}];
 
 /* ================= appearance ================= */
 const GLS=[['none','없음'],['horn','뿔테'],['gold','금테'],['sun','선글라스']];
@@ -2989,10 +2994,10 @@ const SKF={
    [4.2,()=>throwFb('느낌 아시죠?',E[2])],[5.65,()=>throwFb('처음 거로 갈게요',E[3])],
    [7.35,()=>{mOut=a;B.expr.mode=null;const e=skDom('<b>수정 요청이</b><b>반려되었습니다</b>','skstamp');setTimeout(()=>e.remove(),1500);sfx('stamp');skHit(d*.26,'반려!!',1,1);flash(.4)}],
    [8.1,()=>{fv='cry';flinch=1.6;faceDirty=true;shout('…반사는 계약서에 없잖아요…',1.2)}]],8.9]},
- adexec(d){const u=mkElev();const EX=.85,Z=-1.75,VX=-.42;u.scale.setScalar(.8);u.position.set(EX,-3.4,Z);u.userData.setDisp('▲ 임원 전용');S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,bow=0,look=0,sink=-1,bowS=0,lookS=0,vx=0;
+ adexec(d){const u=mkElev();const EX=.85,Z=-1.75,VX=-.52;u.scale.setScalar(.8);u.position.set(EX,-3.4,Z);u.userData.setDisp('▲ 임원 전용');S.add(u);const L=u.userData.L;let a=0,doorK=0,doorT=0,bow=0,look=0,sink=-1,bowS=0,lookS=0,vx=0;
   skCam=()=>{const k=clamp((1.3-C.aspect)/.8,0,1);return {p:new V3(.1*k,.3*k,1.9*k),l:new V3(.1*k,.15*k,0)}};
   const ex=actor('exec');ex.g.scale.setScalar(.95);ex.g.visible=false;S.add(ex.g);face(ex,{mode:'smug'});
-  const st=mob(1,1.0,1);st.position.set(1.2,0,.15);st.rotation.y=-.6;S.add(st);
+  const st=mob(1,1.0,1);st.position.set(1.3,0,-.25);st.rotation.y=-.9;S.add(st);
   addFx(u,dt=>{a+=dt;u.position.y=sink>=0?-3.4*ease(Math.min(1,(a-sink)/.5)):a<.5?-3.4*(1-ease(Math.min(1,a/.5))):0;doorK=lerp(doorK,doorT,Math.min(1,dt*7));L.forEach(l=>{l.position.x=l.userData.s*(.41+doorK*.8)});
    bowS=lerp(bowS,bow,Math.min(1,dt*8));lookS=lerp(lookS,look,Math.min(1,dt*7));vx=lerp(vx,a<10.6?VX:0,Math.min(1,dt*5));B.g.position.x=vx;
    st.userData.arm.rotation.x=a>3.4&&a<4.6?-2.2+Math.sin(a*14)*.3:0;
@@ -3001,9 +3006,9 @@ const SKF={
   const exSay=(html,life)=>{const p=ex.g.getWorldPosition(new V3());return skSay('<b class="who">👔 상무님</b>'+html,p.clone().add(new V3(0,2.05,0)),life,'say exec',p.clone().add(new V3(0,1.75,0)))};
   const card=()=>{const e=skDom('<small>명함</small><b>광고주 님</b><p><s>마케팅 팀장</s><u>인턴</u></p>','skcard');setTimeout(()=>e.remove(),2300);setTimeout(()=>{sfx('stamp');shake=.4;buzz(80)},700)};
   return [[[0,()=>{sfx('ding');toast('띵~ 임원 엘리베이터 도착',true)}],[.55,()=>{doorT=1;sfx('door')}],
-   [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.3,0,-.15),.75,()=>{ex.g.rotation.y=-.5})}],
-   [1.3,()=>{look=.7;bow=.45;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
-   [2.6,()=>{bow=0;walkIn(ex,ex.g.position.clone(),new V3(.68,0,.2),.6,()=>{ex.g.rotation.y=1.2})}],[2.75,()=>{look=.9}],
+   [.75,()=>{ex.g.visible=true;walkIn(ex,new V3(EX,0,Z),new V3(.6,0,.05),.75,()=>{ex.g.rotation.y=-.6})}],
+   [1.3,()=>{look=.35;bow=.32;B.expr.mode='happy';faceDirty=true;shout('상무님~! 여긴 어쩐 일로…',1.5);sfx('pop')}],
+   [2.6,()=>{bow=0;walkIn(ex,ex.g.position.clone(),new V3(.62,0,.5),.45,()=>{ex.g.rotation.y=1.5})}],[2.75,()=>{look=.6}],
    [3.55,()=>{exSay('삼촌 왔다~ 밥은 먹었니?',1700);sfx('heal')}],
    [4.6,()=>{look=0;B.expr.mode='scared';fv='o';faceDirty=true;burst(headPt(),'drop',10,1.4);shout('…조카분이세요…?',1.3);skHit(d*.2,'뜨끔!',0,1)}],
    [5.9,()=>{ex.g.rotation.y=-.7;exSay('다 들었어. 시안 30개?',1500);sfx('board')}],
@@ -3011,7 +3016,7 @@ const SKF={
    [8.2,()=>{exSay('정신 차려.<br>그건 일이 아니라 <em>갑질</em>이야.',1900);skHit(d*.3,'팩폭!!',1,1)}],
    [9.3,()=>{card()}],[10.0,()=>{skHit(d*.3,'인턴 강등!',1,1)}],
    [10.4,()=>{doorT=0;sink=a;fv='x';faceDirty=true;shout('…인턴…이요…?',1.2)}]],11.1]},
- enlight(d){usedEnl=true;enlDone=true;let a=0,slump=0,sage=null,sgA=-1,cloud=null,beads=null,shine=null,sun=null,vx=0;const hg=B.hairG;
+ enlight(d){if(!skPrev){usedEnl=true;enlDone=true}let a=0,slump=0,sage=null,sgA=-1,cloud=null,beads=null,shine=null,sun=null,vx=0;const hg=B.hairG;
   skCam=()=>{const k=clamp((1.3-C.aspect)/.8,0,1);return {p:new V3(-.3*k,.2*k,1.6*k),l:new V3(-.3*k,.1*k,0)}};
   const notif=(ic,tx,i)=>{const e=skDom('<i>'+ic+'</i><span>'+tx+'</span>','skal');const r=stage.getBoundingClientRect(),hb=$('#hud').getBoundingClientRect().bottom-r.top;e.style.top=(hb+8+i*50)+'px';sfx('notif');buzz(40);slump=Math.min(1,slump+.2);skHit(d*.05,pick(['헉','아놔','왜!','하…','으악']),0,1);return e};
   const caps=[];const cap=(s,life)=>{const e=skDom(s,'skcap');caps.push(e);setTimeout(()=>e.remove(),life);return e};
@@ -3056,6 +3061,7 @@ const keep=o=>{endObjs.push(o);return o};
 function eAdd(o){S.add(o);return keep(o)}
 function eActor(kind){const a=actor(kind);keep(a.g);return a}
 function chooseEnding(){if(forceEnd)return forceEnd;const d=new Date(),day=d.getDay(),h=d.getHours(),R=Math.random;
+ if(isAd()){if(enlDone)return 'adgood';if(cWon>=cMarks.length)return 'adcut';if(R()<.6)return 'adrebel'}
  /* hidden endings: likely when their condition is met, never guaranteed, so the pool stays varied */
  const rec=LS.get('vp-rec',[]),ok=id=>!rec.includes(id);
  if(finisher==='resign'&&ok('boss')&&R()<.45)return 'boss';
@@ -3086,6 +3092,20 @@ function banner(txt,col,w=2.4){const g=new THREE.Group();const p=new THREE.Mesh(
 function coupons(n){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.26,.14),basic(0xffffff,{map:pick(CPT),side:THREE.DoubleSide}));m.position.set(rnd(-1.8,1.8),rnd(3,4.5),rnd(-.5,1));m.rotation.set(rnd(6),rnd(6),rnd(6));eAdd(m);toDebris(m,new V3(rnd(-.3,.3),-.3,rnd(-.2,.2)),.004,{fl:1,lay:'flat'})}}
 const CPT=['아메리카노 1잔','커피 쿠폰','라떼 무료'].map(s=>textTex([s],200,108,'#ffe066','#6b3f2a','800 30px '+FONT));
 const EF={
+ adrebel(){const bn=banner('환영! 신입 막내','#2f6fd6',2.4);bn.position.set(0,5,-.3);eAdd(bn);let a=0;addFx(bn,dt=>{a+=dt;bn.position.y=Math.max(2.75,5-a*5);return a<1});
+  const stack=new THREE.Group();eAdd(stack);stack.position.set(.85,0,.35);B.expr.mode='shock';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[0,()=>{sfx('bell');toast('광고주가 대행사에 입사했습니다',true)}],[1.0,()=>{npcs.forEach(n=>n.cheer=3);sfx('cheer');npcSay(NS(0),'막내 왔다~ 환영해요!',1.4)}],
+   [2.5,()=>{npcSay(NS(1),'시안 30개 오늘까지요~',1.9);sfx('notif')}],
+   [2.7,()=>{let b=0;addFx(stack,dt=>{b+=dt;if(stack.children.length<14&&Math.random()<.5){const p=part(BX(.5,.06,.36),pick([0xffffff,0xfff1b8]),{ol:.006});p.position.y=.04+stack.children.length*.07;p.rotation.y=rnd(-.25,.25);stack.add(p);sfx('paper')}return b<3})}],
+   [3.6,()=>{B.expr.mode='cry';faceDirty=true;shout('…바로 가능합니다…',2)}],[4.8,()=>{const r=stage.getBoundingClientRect();pop('을의 반란!',r.width*.5,r.height*.25,'pow')}]],6.2]},
+ adcut(){B.expr.mode='smug';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[.1,()=>{shout('저희… 다시 생각해 볼게요^^',1.9)}],[1.9,()=>{npcSay(NS(1),'네, 저희가 먼저 거절합니다 🙂',2.2);sfx('notif')}],
+   [3.1,()=>{const e=document.createElement('div');e.className='skstamp stwin';e.innerHTML='<b>계약 해지</b><b>통보 완료</b>';stage.appendChild(e);setTimeout(()=>e.remove(),1500);sfx('stamp');shake=.35;B.expr.mode='shock';B.expr.pale=true;faceDirty=true}],
+   [4.4,()=>{shout('네…? 저희가 갑인데요…?',1.8);npcs.forEach(n=>n.cheer=3);sfx('cheer')}]],6.4]},
+ adgood(){B.expr.mode='happy';faceDirty=true;const NS=i=>Math.min(i,npcs.length-1);
+  return [[[0,()=>{toast('광고주가 입을 열었다…',true)}],[.9,()=>{shout('…수고하셨습니다',2);const l=new THREE.SpotLight(0xfff1b8,1.4,8,.45,.5);l.position.set(0,4,1);l.target=B.g;eAdd(l);jingle('hero')}],
+   [2.2,()=>{npcs.forEach(n=>n.gasp=3);sfx('boo');npcSay(NS(0),'사람이 됐구나!',1.1)}],[3.3,()=>{npcSay(NS(1),'수고했다는 말을 하다니!',1.1);npcs.forEach(n=>n.cheer=3);sfx('cheer')}],
+   [4.4,()=>npcSay(NS(2),'…잘못 들었나?',1.1)],[5.5,()=>npcSay(NS(0),'당신 누구야? 그런 말 처음 들어',1.5)]],7.3]},
  audit(){const a1=eActor('agent'),a2=eActor('agent');B.expr.mode='scared';faceDirty=true;
   walkIn(a1,new V3(-4,0,.3),new V3(-.98,0,0),1.1,()=>{a1.g.rotation.y=Math.PI/2;setArm(a1,1,-1.2,-.3,-.4)});walkIn(a2,new V3(4,0,.3),new V3(.98,0,0),1.1,()=>{a2.g.rotation.y=-Math.PI/2;setArm(a2,0,-1.2,.3,-.4)});
   return [[[.2,()=>sfx('step')],[1.3,()=>{npcSay(0,'감사팀이다…',1.6);shout('저, 저는 아무것도 몰라요!',1.8);setArm(B,0,-.5,-.6,-.2);setArm(B,1,-.5,.6,-.2)}],[1.6,()=>{toast('“감사팀입니다. 같이 가시죠…”',true)}],
@@ -3165,7 +3185,7 @@ const EF={
   return [[[0,()=>{sfx('notif');toast('▶ 직원들이 모은 녹음 파일 재생 중…',true)}],[1.6,()=>{toast('임원: “자네 이게 무슨 소리야!!”',true);sfx('stamp')}],[2.4,()=>{shout('흑… 저도 위에서 시켜서…',2.2);B.expr.mode='cry';faceDirty=true}],[3.8,()=>npcSay(2,'빌런도 사람이었구나…',1.8)]],5.6]},
  dream(){const d=$('#dream');return [[[.2,()=>{d.innerHTML='따르르릉!!';d.classList.add('on');sfx('alarm');setTimeout(()=>sfx('alarm'),600)}],[1.6,()=>{d.innerHTML='…꿈이었다.'}],[3,()=>{d.innerHTML='<span>내일… 월요일이네.<br><small style="font:600 15px var(--f);opacity:.75">(일요일 밤의 꿈은 원래 이렇다)</small></span>';jingle('dream')}]],5]}
 };
-function startEnding(){state='end';const id=chooseEnding(),e=EN.find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);LS.set('vp-rec',[id,...LS.get('vp-rec',[]).filter(x=>x!==id)].slice(0,3));const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
+function startEnding(){state='end';const id=chooseEnding(),e=EN.concat(EN_AD).find(x=>x.id===id);endPick=e;lastEnd=id;LS.set('vp-last',id);LS.set('vp-rec',[id,...LS.get('vp-rec',[]).filter(x=>x!==id)].slice(0,3));const isNew=!dexE.includes(id);if(isNew){dexE.push(id);LS.set('vp-end',dexE)}e.isNew=isNew;
  vStand();stage.classList.add('ending');$('#letter').classList.add('on');$('#skipB').classList.add('on');$('#bub').classList.remove('on');
  const [ev,dur]=EF[id]();ev.push([.25,()=>cap(e)]);endT=0;endTL=timeline(ev,dur,()=>{endTL=null;finishEnding()})}
 function finishEnding(){if(state!=='end')return;state='done';$('#skipB').classList.remove('on');afterGame(showRes)}
@@ -3288,10 +3308,10 @@ function afterGame(next){const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(
 function showRes(){
  const e=endPick||EN[0],fav=Object.entries(use).sort((a,b)=>b[1]-a[1])[0]||['slap',0],fw=W.find(w=>w.id===fav[0])||W[0];
  const title=`${cfg.area}의 ${ADJ[fw.id]||'참교육 장인'}`,sec=Math.max(1,Math.round(t-t0)),mm=Math.floor(sec/60),ss=sec%60;
- $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';{const n=dexE.length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
+ $('#enN').textContent=e.n;const rr=$('#enR');rr.textContent=e.r;rr.className='rr'+(e.r==='희귀'?' rare':e.r==='히든'?' hidden':'');$('#enNew').style.display=e.isNew?'inline':'none';if(e.ad){const n=EN_AD.filter(x=>dexE.includes(x.id)).length;$('#enP').innerHTML=(e.isNew?'📖 광고주 전용 히든 엔딩 등록 ':'📖 광고주 전용 히든 엔딩 ')+`<b>${n}</b> / ${EN_AD.length}`}else{const n=dexE.filter(id=>EN.some(x=>x.id===id)).length,T=EN.length,left=T-n;$('#enP').innerHTML=(e.isNew?'📖 엔딩 도감 등록 ':'📖 엔딩 도감 ')+`<b>${n}</b> / ${T}`+(left>0?` · 아직 못 본 엔딩 ${left}개`:' · 전부 모았어요! 🏆')}
  $('#enD').textContent=withName(e.d);$('#ttl').textContent=title;
  $('#stats').innerHTML=[['총 타격',hits+'번'],['최대 연타',maxCombo+'연타'],['약점 공략',weakHits+'번'],['반격 막기',cWon+' / '+cMarks.length],['필살기 · 도파민',specials+' · '+skills+'회'],['참교육 시간',(mm?mm+'분 ':'')+ss+'초']].map(([a,b])=>`<div>${a}<b>${esc(b)}</b></div>`).join('');
- invV={R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
+ invV={ad:isAd(),R:B.rk.n,W:fw.n,C:maxCombo,E:e.sh,N:e.n,Rr:e.r+' 엔딩',A:cfg.area,V:VIB[cfg.vibe].n};invI=-1;invMode='res';cardURL='';cardBlob=null;baseURL='';baseBlob=null;renderInv();makeCard(e,title).then(()=>{renderInv();makeBase().then(()=>{if(invMode==='base')renderInv()})});
  $('#kakao').querySelector('span').textContent='카톡으로 참교육 알리기';$('#res').classList.add('on');$('#res .card').scrollTop=0;$('#cap').classList.remove('on');$('#letter').classList.remove('on')}
 /* ---- share: Kakao SDK when a key is configured, otherwise the phone's share sheet (KakaoTalk is in it), otherwise copy ---- */
 const SHARE_CFG={kakaoKey:'fa7a3e5d8167277ad99e1dfc56f7dd65',url:'https://office-villain.cocoranggames.com/',img:'https://office-villain.cocoranggames.com/og.png'};/* 배포할 때 카카오 JavaScript 키 · 정식 주소 · 썸네일 넣기 */
@@ -3304,6 +3324,10 @@ const INV=[
  v=>`🏆 [오늘의 참교육 기록]\n${v.R} 그분 · ${v.W} · 최대 ${v.C}연타\n도전자 모집 중 ⚔️`,
  v=>`🎬 [참교육 엔딩 공개]\n${v.R} 그분 → ‘${v.E}’ (${v.Rr})\n숨은 엔딩 총 ${EN.length}종 · 같이 모아요`,
  v=>`☕ [오늘의 스트레스 처방]\n${v.V}에서 ${v.R} 그분 참교육 1회 완료\n같이 할 사람 손! 🙋`];
+const INV_AD=[
+ v=>`🫡 [광고주 참교육 완료]\n시안 0개 제출 🫡\n같이 참교육할 분 손! 🙋`,
+ v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n시안 0개 제출 🫡`,
+ v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 시안 0개 제출 🫡`];
 /* share card image (800x800): 3D snapshot + ending + record. Real name tag is hidden while capturing. */
 let cardURL='',cardBlob=null,baseURL='',baseBlob=null,koSnap=null,bestSnap=null,startSnap=null,midSnap=null,snapT=-9,invMode='res';
 /* snapshots: canvas frame + where the villain's head is (0..1), name tag hidden */
@@ -3357,9 +3381,9 @@ const INVB=[
  ()=>`📢 [직장 빌런 퇴치소]\n우리 회사 그분, 여기서 참교육해 드립니다.\n직장인이라면 지금 바로 입장 🙋`,
  ()=>`📢 [직장 빌런 퇴치소 오픈]\n쌓인 스트레스, 그분께 돌려드립니다.\n무료 · 설치 없이 바로 참교육 가능`,
  ()=>`📢 [직장인 스트레스 해소 안내]\n라떼·월급루팡·회의중독 그분들 참교육 중\n같이 하실 분 입장해 주세요 🙋`];
-function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
+function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:invV.ad?INV_AD:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
  const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base',
-  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
+  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 시안 0개 제출 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
  $$('#invTab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===invMode));
  $('#invT').innerHTML=(u?`<img src="${u}" alt="공유 이미지">`:'')+esc(t)+'<i>▶ 나도 참교육하러 가기</i>'}
 $('#invR').onclick=()=>{sfx('pop');renderInv(true)};
@@ -3378,13 +3402,14 @@ $('#other').onclick=()=>{$('#res').classList.remove('on');toSetup()};
 
 /* ================= dex ================= */
 let dexTab='sk';
+const adSec=(items,any)=>`<div class="dsec">${any?'🕶️ 광고주 참교육 전용':'🔒 숨겨진 칸 · ???'}</div>`+items.join('');
 function renderDex(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dexTab));
- if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
-  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')}
+ if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.filter(id=>EN.some(x=>x.id===id)).length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
+  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')+adSec(EN_AD.map(e=>{const on=dexE.includes(e.id);return `<div class="${on?'':'no'} hidden">${on?esc(e.n):'???'}<small>히든</small></div>`}),EN_AD.some(e=>dexE.includes(e.id)))}
  else{$('#dexc').textContent=`모은 스킬 ${dexS.filter(id=>SK.some(s=>s.id===id)).length} / ${SK.length} · 도파민 게이지를 채우면 랜덤으로 터져요. 전설은 아주 가끔!`;
-  $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('');
+  $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('')+adSec(SK_AD.map(s=>{const on=dexS.includes(s.id),c=s.r==='전설'?'hidden':'rare';return `<div class="${on?'':'no'} ${c}">${on?s.ic+esc(s.n):'???'}<small>${s.r}</small>${on?`<button class="skp" data-sk="${s.id}">▶ 다시보기</button>`:''}</div>`}),SK_AD.some(s=>dexS.includes(s.id)));
   $$('#dexg .skp').forEach(b=>b.onclick=()=>prevSk(b.dataset.sk))}}
-function prevSk(id){const s=SK.find(x=>x.id===id);const run=()=>{$('#dexo').classList.remove('on');const go=()=>{if(state!=='play'||counter){toast('반격 중엔 미리보기를 못 해요');return}useDop(id,true)};
+function prevSk(id){const s=SK.concat(SK_AD).find(x=>x.id===id);const run=()=>{$('#dexo').classList.remove('on');const go=()=>{if(state!=='play'||counter){toast('반격 중엔 미리보기를 못 해요');return}useDop(id,true)};
   if(state==='pause'){resume();setTimeout(go,250)}else if(state==='play')go();else{$('#res').classList.remove('on');begin();setTimeout(go,1600)}};
  if(dexS.includes(id)||adU.ids.includes('sk:'+id))run();else{$('#dexo').classList.remove('on');openAd({id:'sk:'+id,n:dexS.includes(id)?s.n:'??? ('+s.r+')'},run)}}
 $$('.tabs button').forEach(b=>b.onclick=()=>{dexTab=b.dataset.t;renderDex()});
@@ -3497,7 +3522,7 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   let bx=hx+rp*.7,by=hy-rp*1.15-h;const top=state==='end'?r.height*.1+6:stage.classList.contains('hidehud')?8:122;if(by<top){by=top;bx=hx+rp*1.05}if(bx+w>r.width-8)bx=Math.max(8,hx-rp*1.05-w);
   const lx=(state==='end'||stage.classList.contains('hidehud'))?8:54;bx=clamp(bx,Math.min(lx,r.width-w-8),r.width-w-8);by=clamp(by,8,r.height-80);tailTo(bub,bx,by,w,h,hx,hy+rp*.25);bub.style.transform=`translate(${bx}px,${by}px)`;bubR={x:bx,y:by,w,h}}else bubR=null;
  if(bub2.classList.contains('on')&&bub2P){const ng=bub2P.g,gy=ng?ng.position.y:0;if(ng){ng.position.y=0;ng.updateMatrixWorld(true)}const ap=bub2P.h.getWorldPosition(new V3()).add(new V3(0,.35,0));if(ng){ng.position.y=gy;ng.updateMatrixWorld(true)}const [bx,by]=scr(ap);const w=bub2.offsetWidth,h2=bub2.offsetHeight;const lx2=(state==='end'||stage.classList.contains('hidehud'))?8:54;const cx2=v=>clamp(v,Math.min(lx2,r.width-w-8),r.width-w-8);let x2=cx2(bx-w/2),y2=Math.max(8,by-h2-8);const cands=[[x2,y2]];let ovH=()=>false;
-  if(B&&state==='play'){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
+  if(B&&(state==='play'||state==='end')){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
    const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
   const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
   const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};
