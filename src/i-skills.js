@@ -580,7 +580,7 @@ const SKF={
    [8.8,()=>{sgSay('남에게 상처 주면서<br><em>행복하길</em> 바라느냐?',1900);skHit(d*.2,'깨달음…',1,1)}],
    [10.0,()=>{hg.visible=false;hairFly();sfx('pop');sfx('whoosh');shine=new THREE.Mesh(new THREE.CircleGeometry(B.R0*.16,20),basic(0xffffff,{transparent:true,opacity:.7,depthWrite:false}));shine.position.set(-B.R0*.25,B.R0*.78,B.R0*.55).normalize().multiplyScalar(B.R0*1.02);shine.quaternion.setFromUnitVectors(new V3(0,0,1),shine.position.clone().normalize());shine.scale.set(1.5,.6,1);B.head.add(shine);
      beads=mkBeads(B.R0);B.headG.add(beads);fv='cry';flinch=2.4;B.expr.mode=null;faceDirty=true;burst(headPt(),'star',18,2.4);skHit(d*.25,'득도!!',1,1);slump=.3}],
-   [10.15,()=>{cap('너가 한 짓에<br><em>몇 배로</em> 돌려받는다',1700,'big');sfx('bell');shake=.35}],
+   [10.15,()=>{cap('너가 한 짓에 <em>몇 배로</em> 돌려받는다',1700,'karma')}],
    [10.6,()=>{shout('제가… 잘못했습니다',1.05)}],
    [11.9,()=>{toMonk();cap('깊은 산속에서 도를 닦았다…',1800,'top')}],
    [13.8,()=>{cap('그렇게 광고주는 새사람이 되었다…',1500,'top')}],
