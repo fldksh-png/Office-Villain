@@ -42,7 +42,7 @@ function mood(){drawSky();const ko=state==='ko'||state==='end';
  hemi.intensity=ko?.6:phase===3?.36:phase===2?.44:(tod()==='night'?.42:.5);sun.intensity=ko?.66:phase===3?.42:.62;
  S.background.set(ko?0xbfe8dc:phase===3?0x5a4a63:phase===2?0x8fb9b0:0x9ed8c9);
  if(lamp)lamp.material.color.setHex(phase===3&&!ko?0xff2020:0x992222)}
-function bcastHR(n,ok){if(n>60||hp<=0||state==='ko'||state==='end')return;const free=state==='play'&&!counter&&!$('#toast').classList.contains('on')&&!(cNext<cMarks.length&&hp/HPM-cMarks[cNext]<.1);ok=free?ok+1:0;if(ok>=2){toast(`📢 사내 방송: ${displayName()}님, 지금 바로 인사팀으로 와주세요`,true);return}setTimeout(()=>bcastHR(n+1,ok),800)}
+function bcastHR(n,ok){if(n>60||hp<=0||state==='ko'||state==='end')return;const free=state==='play'&&!counter&&!$('#toast').classList.contains('on')&&!(cNext<cMarks.length&&hp/HPM-cMarks[cNext]<.1);ok=free?ok+1:0;if(ok>=2){toast(`📢 사내 방송: ${displayName()}님, 지금 바로 감사팀으로 와주세요`,true);return}setTimeout(()=>bcastHR(n+1,ok),800)}
 function updPhase(){const r=hp/HPM,n=r>.66?1:r>.33?2:3;if(n<=phase||state==='skill')return;phase=n;
  toast(n===2?'빌런 분노 모드!':'최후의 발악!',true);sfx('up');flash(.4);
  shout(cqv(.85)||(n===2?pick(PH2):pick(PH3)),2.2);if(n===3)setTimeout(()=>bcastHR(0,0),2600);sp.vaR+=6;mood();setMus(n);npcs.forEach(n_=>n_.gasp=1.2);
@@ -245,7 +245,7 @@ function pose(dt){if(!B)return;
   if(B.ch.hold){x=-1.15;z=sd*-.15;el=-.9}
   if(handsUpT>0&&state==='play'){x=-2.8;z=sd*.32;el=-.05}
   const sh=B.sh[i];sh.rotation.x=L(sh.rotation.x,x,14);sh.rotation.z=L(sh.rotation.z,z,14);sh.rotation.y=L(sh.rotation.y,y,14);B.el[i].rotation.x=L(B.el[i].rotation.x,el,14)}
- if(skPose&&state==='skill')skPose(dt); B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible;}
+ if(skPose&&state==='skill')skPose(dt); B.cup.visible=regen&&!scared&&!cast[0];if(B.cup.visible){const hp=B.hd[0].getWorldPosition(_cv);_cv.y+=.05;_cv.z+=.1;_cv.x+=.03;B.cup.position.copy(B.hd[0].worldToLocal(_cv));B.cup.parent.getWorldQuaternion(_cq);B.cup.quaternion.copy(_cq.invert())}if(B.cuff)B.cuff[0].visible=!B.cup.visible&&!B.noCuff;}
 
 /* ================= per-frame game logic ================= */
 let thunderT=0,dripT=0;
