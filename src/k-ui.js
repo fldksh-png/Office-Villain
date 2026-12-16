@@ -347,7 +347,7 @@ function upd(dt){
   if(d.m.position.z<-2.35&&d.m.position.y<1.1){d.m.position.z=-2.35;d.v.z*=-.4}
   if(d.m.position.y<=d.h){d.m.position.y=d.h;if(!d.fl&&Math.abs(d.v.y)>1.6){d.v.y*=-.35;d.v.x*=.6;d.v.z*=.6;d.av.multiplyScalar(.5)}
    else{d.rest=true;if(d.lay==='flat')d.m.rotation.set(-Math.PI/2,0,rnd(6));else if(d.lay==='side'){d.m.rotation.set(0,rnd(6),Math.PI/2)}}}}}
-function fit(){trayFit();const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
+function fit(){trayFit();{const vw=innerWidth,vh=innerHeight,k=vw>=1280&&vh>=760?Math.min(2.1,Math.max(1,Math.min(vw/1100,vh/655))):1,ds=document.documentElement.style;ds.setProperty('--k',k.toFixed(3));ds.setProperty('--k2',(1+(k-1)*.6).toFixed(3));ds.setProperty('--k3',(1+(k-1)*.7).toFixed(3))}const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
  const pk=Math.max(0,1.2-C.aspect);camBase.z=4.75+pk*2.55;camBase.y=1.74+pk*.62;look.y=1.64+pk*.42;C.updateProjectionMatrix()}
 new ResizeObserver(fit).observe(stage);
 
