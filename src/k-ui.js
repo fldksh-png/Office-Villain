@@ -132,9 +132,9 @@ const INV=[
  v=>`🎬 [참교육 엔딩 공개]\n${v.R} 그분 → ‘${v.E}’ (${v.Rr})\n숨은 엔딩 총 ${EN.length}종 · 같이 모아요`,
  v=>`☕ [오늘의 스트레스 처방]\n${v.V}에서 ${v.R} 그분 참교육 1회 완료\n같이 할 사람 손! 🙋`];
 const INV_AD=[
- v=>`🫡 [광고주 참교육 완료]\n시안 0개 제출 🫡\n같이 참교육할 분 손! 🙋`,
- v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n시안 0개 제출 🫡`,
- v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 시안 0개 제출 🫡`];
+ v=>`🫡 [광고주 참교육 완료]\n갑질 면역 완료 🛡️\n같이 참교육할 분 손! 🙋`,
+ v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n오늘부로 갑을 관계 리셋 🫡`,
+ v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 갑질 반사 성공 🫡`];
 /* share card image (800x800): 3D snapshot + ending + record. Real name tag is hidden while capturing. */
 let cardURL='',cardBlob=null,baseURL='',baseBlob=null,koSnap=null,bestSnap=null,startSnap=null,midSnap=null,snapT=-9,invMode='res';
 /* snapshots: canvas frame + where the villain's head is (0..1), name tag hidden */
@@ -190,7 +190,7 @@ const INVB=[
  ()=>`📢 [직장인 스트레스 해소 안내]\n라떼·월급루팡·회의중독 그분들 참교육 중\n같이 하실 분 입장해 주세요 🙋`];
 function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:invV.ad?INV_AD:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
  const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base',
-  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 시안 0개 제출 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
+  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 갑질 반사 성공 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
  $$('#invTab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===invMode));
  $('#invT').innerHTML=(u?`<img src="${u}" alt="공유 이미지">`:'')+esc(t)+'<i>▶ 나도 참교육하러 가기</i>'}
 $('#invR').onclick=()=>{sfx('pop');renderInv(true)};
@@ -332,7 +332,8 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   if(B&&(state==='play'||state==='end')){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
    const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
   const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
-  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};
+  const skE=$('#skipB');let ovS=()=>false;if(skE.classList.contains('on')){const q=skE.getBoundingClientRect(),sx=q.left-r.left,sy=q.top-r.top;ovS=(x,y,m)=>x<sx+q.width+m&&x+w>sx-m&&y<sy+q.height+m&&y+h2>sy-m;cands.push([x2,sy+q.height+10],[cx2(sx-w-10),y2])}
+  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||ovS(x,y,m+4)||(i>0&&y+h2>=r.height-60)};
   let sl=b2s&&b2s.n===bub2P?b2s.slot:-1;if(sl<0||sl>=cands.length||bad(sl,-12)){sl=cands.findIndex((c,i)=>!bad(i,0));if(sl<0)sl=0}
   const[tx2,ty2]=cands[sl];if(!b2s||b2s.n!==bub2P){b2s={n:bub2P,slot:sl,x:tx2,y:ty2}}else{const kk=Math.min(1,rdt*12);b2s.slot=sl;b2s.x=lerp(b2s.x,tx2,kk);b2s.y=lerp(b2s.y,ty2,kk)}x2=b2s.x;y2=b2s.y;
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}

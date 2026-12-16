@@ -833,7 +833,7 @@ const W=[
 ];
 const AD={
  HITS:['광고주야 나!','내가 갑이야!!','돈 누가 주는데?','내가 누군지 알아?','당신 을이야 을!','갑을병정 중에 정이야?!','계약서에 없잖아!','이거 정산 안 해!','대표님한테 이를 거야!','억!','아니 지금 뭐 하세요?!'],
- LOW:['수정… 한 번만 할게요…','시안… 3개면 돼요…','입금… 오늘 할게요…','제가… 을이었네요…','피드백… 한 줄만 드릴게요…','새벽엔… 연락 안 할게요…','처음 거로… 안 갈게요…'],
+ LOW:['수정… 한 번만 할게요…','제가… 직접 해볼게요…','입금… 오늘 할게요…','제가… 을이었네요…','피드백… 한 줄만 드릴게요…','새벽엔… 연락 안 할게요…','처음 거로… 안 갈게요…'],
  INTRO:['바로 가능하죠?','시안 30개 되죠?','제가 갑인 거 아시죠?^^'],
  CALLS:['(새벽 1시) 미팅 자료 좀 준비해 주세요','(새벽 2시) 내일 보고 PPT 대신 써주세요','(일요일) 잠깐 통화 가능하세요?','(22:47) 대표님이 별로래요','(새벽 3시) 로고만 살짝 바꿔주세요'],
  AL:['광고주: 확인하셨어요?','광고주: 시안 언제 와요?','광고주: 로고 더 크게요','광고주: 처음 거로 갈게요','광고주: (새벽 2시) 자요?','광고주: 대표님이 별로래요'],
@@ -843,7 +843,7 @@ const AD={
  REGEN:['(아아 한 모금) 다시 수정하죠','쉬셨어요? 이제 시작하죠','점심 드셨으면 시안 30개~'],
  CHG:['잠, 잠깐만요…!','그거 내려놓으세요…','계약서로 얘기해요!','저 광고주예요…!'],
  CLOSE:['역시 대행사는 이래야죠^^','내일 아침 9시까지요~','오늘 다 같이 야근이네요~'],
- FUNNY:['수정… 그만…','시안 3개면 돼요…','입금 오늘 할게요…','저도… 을이었어요…']};
+ FUNNY:['수정… 그만…','제가… 직접 할게요…','입금 오늘 할게요…','저도… 을이었어요…']};
 const GAJIL={id:'gajil',cat:'b',n:'갑질 반사',d:7,p:1.3,z:'face',fx:['손절!','수정 너가해!','직접 하든가!','그만 보자!','계약 해지!','갑질 금지!','입금해!','말만 하니 쉽지?','벌받아 너!','대머리 된다!','넘어져라!','주식 망해라!','바지에 똥 싸라!','발가락 찧어라!','오이쉬!','칼퇴 보장!','혼나 볼래?','망해라!','인성 챙겨라!','가정교육 문제야!','친구 없지?','혼자로 살아라!','인간 말종!','분리수거 필요!','나쁘다 너!'],sp:'갑질 반사 · 손 들고 반성!!',re:['광고주야 나!','계약서에 없잖아!','돈 누가 주는데?'],
  ic:SVG('<g transform="translate(-3 -3)"><path d="M15 42c-5-4-7-11-6-17l2-10a2.5 2.5 0 0 1 5 1l-1 9 2-14a2.5 2.5 0 0 1 5 0l-1 13 2-14a2.5 2.5 0 0 1 5 0l-1 14 3-11a2.5 2.5 0 0 1 5 1l-3 16 4-4a3 3 0 0 1 4 4l-8 10c-4 4-11 5-15 2z" fill="#ffd2ad"/></g><circle cx="36" cy="35" r="10" fill="#fff" stroke="#e8251a" stroke-width="3.2"/><text x="36" y="39.6" font-size="12" font-weight="900" fill="#1b1b1b" stroke="none" text-anchor="middle">갑</text><path d="M29 28l14 14" stroke="#e8251a" stroke-width="3.2"/>')};
 const CATN={b:'기본 무기',a:'광고 무기'};
@@ -895,7 +895,7 @@ const EN=[
 const EN_AD=[
  {id:'adrebel',n:'을의 반란',r:'히든',ad:1,d:'빌런이 대행사 막내로 입사했다. 첫 업무: "시안 30개 오늘까지요~"',sh:'대행사 막내로 입사했습니다'},
  {id:'adcut',n:'계약 해지 통보',r:'히든',ad:1,d:'"저희… 다시 생각해 볼게요" → "네, 저희가 먼저 거절합니다 🙂"',sh:'계약 해지 통보 (그만 보자)'},
- {id:'adgood',n:'개과천선',r:'히든',ad:1,d:'빌런이 "…수고하셨습니다"라고 말했다. 사무실이 술렁였다. "사람이 됐구나!"',sh:'“수고하셨습니다”라고 말했습니다'}];
+ {id:'adgood',n:'개과천선',r:'히든',ad:1,d:'빌런이 "…수고하셨습니다"라고 말했다. 사무실이 술렁였다. "사람이 됐구나!"',sh:'“수고하셨습니다”라고 말했다 (사람됨)'}];
 
 /* ================= appearance ================= */
 const GLS=[['none','없음'],['horn','뿔테'],['gold','금테'],['sun','선글라스']];
@@ -3375,9 +3375,9 @@ const INV=[
  v=>`🎬 [참교육 엔딩 공개]\n${v.R} 그분 → ‘${v.E}’ (${v.Rr})\n숨은 엔딩 총 ${EN.length}종 · 같이 모아요`,
  v=>`☕ [오늘의 스트레스 처방]\n${v.V}에서 ${v.R} 그분 참교육 1회 완료\n같이 할 사람 손! 🙋`];
 const INV_AD=[
- v=>`🫡 [광고주 참교육 완료]\n시안 0개 제출 🫡\n같이 참교육할 분 손! 🙋`,
- v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n시안 0개 제출 🫡`,
- v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 시안 0개 제출 🫡`];
+ v=>`🫡 [광고주 참교육 완료]\n갑질 면역 완료 🛡️\n같이 참교육할 분 손! 🙋`,
+ v=>`📢 [갑을 관계 긴급 공지]\n광고주 그분 참교육 완료 ✅\n오늘부로 갑을 관계 리셋 🫡`,
+ v=>`🎬 [히든 엔딩 공개]\n광고주 그분 → ‘${v.E}’\n광고주 참교육 완료 · 갑질 반사 성공 🫡`];
 /* share card image (800x800): 3D snapshot + ending + record. Real name tag is hidden while capturing. */
 let cardURL='',cardBlob=null,baseURL='',baseBlob=null,koSnap=null,bestSnap=null,startSnap=null,midSnap=null,snapT=-9,invMode='res';
 /* snapshots: canvas frame + where the villain's head is (0..1), name tag hidden */
@@ -3433,7 +3433,7 @@ const INVB=[
  ()=>`📢 [직장인 스트레스 해소 안내]\n라떼·월급루팡·회의중독 그분들 참교육 중\n같이 하실 분 입장해 주세요 🙋`];
 function renderInv(next){if(!invV)return;const L=invMode==='base'?INVB:invV.ad?INV_AD:INV;if(next||invI<0||invI>=L.length){let k;do{k=Math.floor(Math.random()*L.length)}while(L.length>1&&k===invI);invI=k}
  const t=L[invI](invV),u=invMode==='base'?baseURL:cardURL;shareData={title:invMode==='base'?'직장 빌런 퇴치소 · 우리 회사 그분 참교육':'같이 직장 빌런 참교육 할래?',text:t,url:shareUrl(),base:invMode==='base',
-  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 시안 0개 제출 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
+  kt:invMode==='base'?'직장 빌런 퇴치소 🔥':invV.ad?'광고주 참교육 완료 · 갑질 반사 성공 🫡':`${invV.R} 그분 참교육 완료! 같이 할 사람 손 🙋`,kd:invMode==='base'?'우리 회사 그분, 여기서 참교육해 드립니다':`‘${invV.N.replace(/\s*엔딩$/,'')}’ 엔딩 · ${invV.C}연타 기록`};
  $$('#invTab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===invMode));
  $('#invT').innerHTML=(u?`<img src="${u}" alt="공유 이미지">`:'')+esc(t)+'<i>▶ 나도 참교육하러 가기</i>'}
 $('#invR').onclick=()=>{sfx('pop');renderInv(true)};
@@ -3575,7 +3575,8 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(
   if(B&&(state==='play'||state==='end')){const hc=B.headG.localToWorld(new V3(0,.05,0)),[hx,hy]=scr(hc),[ex]=scr(hc.clone().add(new V3(B.R0*1.3,0,0))),rp=Math.abs(ex-hx)+14;ovH=(x,y,m)=>Math.hypot(clamp(hx,x,x+w)-hx,clamp(hy,y,y+h2)-hy)<rp+m;
    const top2=stage.classList.contains('hidehud')?8:122;cands.push([cx2(bx<hx?hx-rp-w:hx+rp),y2],[cx2(bx<hx?hx+rp:hx-rp-w),y2],[x2,Math.max(top2,hy-rp-h2)],[x2,hy+rp])}
   const ovB=(x,y,m)=>bubR&&x<bubR.x+bubR.w+m&&x+w>bubR.x-m&&y<bubR.y+bubR.h+m&&y+h2>bubR.y-m;
-  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||(i>0&&y+h2>=r.height-60)};
+  const skE=$('#skipB');let ovS=()=>false;if(skE.classList.contains('on')){const q=skE.getBoundingClientRect(),sx=q.left-r.left,sy=q.top-r.top;ovS=(x,y,m)=>x<sx+q.width+m&&x+w>sx-m&&y<sy+q.height+m&&y+h2>sy-m;cands.push([x2,sy+q.height+10],[cx2(sx-w-10),y2])}
+  const bad=(i,m)=>{const[x,y]=cands[i];return ovH(x,y,m)||ovB(x,y,m)||ovS(x,y,m+4)||(i>0&&y+h2>=r.height-60)};
   let sl=b2s&&b2s.n===bub2P?b2s.slot:-1;if(sl<0||sl>=cands.length||bad(sl,-12)){sl=cands.findIndex((c,i)=>!bad(i,0));if(sl<0)sl=0}
   const[tx2,ty2]=cands[sl];if(!b2s||b2s.n!==bub2P){b2s={n:bub2P,slot:sl,x:tx2,y:ty2}}else{const kk=Math.min(1,rdt*12);b2s.slot=sl;b2s.x=lerp(b2s.x,tx2,kk);b2s.y=lerp(b2s.y,ty2,kk)}x2=b2s.x;y2=b2s.y;
   tailTo(bub2,x2,y2,w,h2,bx,by+14,24);bub2.style.transform=`translate(${x2}px,${y2}px)`}
