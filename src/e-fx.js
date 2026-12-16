@@ -13,6 +13,7 @@ const PG={drop:SP(.035,6,4),star:new THREE.OctahedronGeometry(.05),staple:BX(.06
 const PM={drop:basic(0x6a3d1c),star:toon(0xffd23f),staple:toon(0x9aa5b1),red:basic(0xff3b30),smoke:basic(0x8a8a8a,{transparent:true,opacity:.55}),fire:basic(0xff8a1c),btn:basic(0xffffff),
  water:basic(0x7cc4ff,{transparent:true,opacity:.85}),ice:basic(0xdff4ff,{transparent:true,opacity:.8}),key:toon(0xf0f0f0),flake:basic(0xffffff),gold:basic(0xffd23f),pink:basic(0xff6fa8),soot:basic(0x2a2a2a,{transparent:true,opacity:.6}),coffee:basic(0x5a3418),soil:basic(0x5c3e26),dust:basic(0xb9a58a,{transparent:true,opacity:.5}),breath:basic(0xffffff,{transparent:true,opacity:.6})};
 const CONF=[0xff3b30,0xffd23f,0x2f9e5b,0x2f6fd6,0xff4fa3].map(c=>basic(c,{side:THREE.DoubleSide}));
+gpuKeep(...Object.values(PG),...Object.values(PM),...CONF);
 let parts=[],debris=[],fx=[];
 function burst(p,kind,n,spd,o={}){if(opt.low&&n>8)n=Math.ceil(n*.6);for(let i=0;i<n;i++){const geo=PG[o.geo||kind]||PG.drop,mat=kind==='conf'?pick(CONF):PM[o.mat||kind]||PM.drop;const m=new THREE.Mesh(geo,mat);m.position.copy(p);if(o.spread)m.position.add(new V3(rnd(-o.spread,o.spread),rnd(-o.spread*.3,o.spread*.3),rnd(-o.spread*.5,o.spread*.5)));S.add(m);
  const v=o.v?o.v.clone().add(new V3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(o.vr===undefined?.4:o.vr)):new V3(rnd(-1,1),rnd(.2,1.4),rnd(.2,1)).normalize().multiplyScalar(spd*rnd(.5,1.2));

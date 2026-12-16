@@ -306,7 +306,8 @@ function koPose(dt){koT+=dt;const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),e=Math.min
  B.headG.rotation.x=L(B.headG.rotation.x,.35,5);B.headG.rotation.y=L(B.headG.rotation.y,0,5);B.headG.rotation.z=L(B.headG.rotation.z,.15,5);B.head.scale.set(1,1,1);
  B.flag.visible=true;setArm(B,1,L(B.sh[1].rotation.x,-2.8,5),.15,-.1);B.flag.rotation.z=Math.sin(t*12)*.25*e;setArm(B,0,L(B.sh[0].rotation.x,-.4,5),-.5,-.3);B.g.rotation.y=L(B.g.rotation.y,0,4);
  if(koT>.9&&!koSnap&&(faceOK()||koT>2.15)){const g=grabSnap();if(g){g.ok=koT<=2.15;koSnap=g}}if(koT>2.3&&!resShown){resShown=true;B.flag.visible=false;startEnding()}}
-function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.033,Math.max(0,(now-prev)/1000));prev=now;
+let pfN=0,pfS=0,pfPR=Math.min(devicePixelRatio||1,2);function perfTick(ms){if(document.hidden||!(ms>0)||ms>250)return;pfN++;pfS+=ms;if(pfN>=150){const avg=pfS/pfN;pfN=0;pfS=0;if(avg>30&&pfPR>1){pfPR=Math.max(1,pfPR-.25);R.setPixelRatio(pfPR)}}}
+function loop(now){requestAnimationFrame(loop);perfTick(now-prev);const rdt=Math.min(.033,Math.max(0,(now-prev)/1000));prev=now;
  if(state==='pause'){R.render(S,C);return}
  if(slowT>0){slowT-=rdt;if(slowT<=0)ts=1}
  midTick();

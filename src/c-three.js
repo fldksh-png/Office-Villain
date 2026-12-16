@@ -12,7 +12,7 @@ if(!window.THREE){$('#tick').textContent='3D 엔진을 불러오지 못했어요
 const V3=THREE.Vector3,V2=THREE.Vector2;
 const stage=$('#stage'),cv=$('#cv');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));cv.addEventListener('webglcontextlost',e=>e.preventDefault(),false);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const S=new THREE.Scene();S.background=new THREE.Color(0x9ed8c9);
 const C=new THREE.PerspectiveCamera(40,1,.1,80);
@@ -24,6 +24,11 @@ const alarm=new THREE.PointLight(0xff2a2a,0,7);alarm.position.set(0,2.6,1.6);S.a
 const GR=new THREE.DataTexture(new Uint8Array([150,150,150,255,255,255,255,255]),2,1,THREE.RGBAFormat);
 GR.minFilter=GR.magFilter=THREE.NearestFilter;GR.needsUpdate=true;
 const OUT=new THREE.MeshBasicMaterial({color:0x1b1b1b,side:THREE.BackSide});
+/* GPU memory: free resources of objects removed from the scene (shared ones are kept) */
+const KEEP=new WeakSet();function gpuKeep(...a){a.forEach(x=>x&&KEEP.add(x))}
+function freeObj(o){o.traverse(m=>{if(m.geometry&&!KEEP.has(m.geometry))m.geometry.dispose();const ms=Array.isArray(m.material)?m.material:m.material?[m.material]:[];ms.forEach(mt=>{if(KEEP.has(mt))return;['map','alphaMap','gradientMap'].forEach(k=>{const t=mt[k];if(t&&!KEEP.has(t))t.dispose()});mt.dispose()})})}
+{const _rm=S.remove.bind(S);S.remove=function(...os){_rm(...os);os.forEach(x=>{if(x&&x.isObject3D)setTimeout(()=>{if(!x.parent)freeObj(x)},50)});return S}}
+gpuKeep(GR,OUT);
 const GR2=new THREE.DataTexture(new Uint8Array([215,215,215,255,255,255,255,255]),2,1,THREE.RGBAFormat);GR2.minFilter=GR2.magFilter=THREE.NearestFilter;GR2.needsUpdate=true;
 const toon=(c,map,o)=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GR,map:map||null},o||{}));
 const basic=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o||{}));
