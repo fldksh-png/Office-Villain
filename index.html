@@ -1332,12 +1332,14 @@ SETS.cafe=(v,R_)=>{purifier=null;steamers=[];
 SETS.meet=(v,R_)=>{purifier=null;steamers=[];
  // big screen with slide
  R_(part(BX(2.1,1.22,.07),0x1b1b1b,{ol:.014,sh:false}),1.45,2.25,-3.13);
- R_(plane(2.0,1.12,cTex(512,288,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#2f6fd6';x.fillRect(0,0,w,46);x.fillStyle='#fff';x.font='800 24px '+FONT;x.fillText('3분기 전략 회의 (14차)',16,32);
-  x.fillStyle='#1b1b1b';x.font='700 18px '+FONT;['· 지난 회의 내용 다시 보기','· 각자 의견 한 번씩 (또)','· 결론: 다음 회의에서'].forEach((l,i)=>x.fillText(l,18,84+i*30));
-  [[300,180,40,'#ff6a5e'],[350,150,70,'#ffb000'],[400,120,100,'#3fcf7c'],[450,90,130,'#2f6fd6']].forEach(([bx,by,bh,c])=>{x.fillStyle=c;x.fillRect(bx,by+70-bh+90,34,bh)});x.fillStyle='#e8251a';x.font='800 20px '+FONT;x.fillText('질문 있으신 분? (없죠?)',18,262)})),1.45,2.25,-3.085);
+ R_(plane(2.0,1.12,cTex(640,360,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#2f6fd6';x.fillRect(0,0,w,66);x.fillStyle='#fff';x.font='900 40px '+FONT;x.textAlign='right';x.fillText('전략 회의 (14차)',w-22,48);
+  x.fillStyle='#1b1b1b';x.font='800 38px '+FONT;x.fillText('오늘 안건:',w-22,126);x.fillStyle='#e8251a';x.font='900 44px '+FONT;x.fillText('회의를 줄이는 회의',w-22,182);
+  x.fillStyle='#555';x.font='800 30px '+FONT;x.fillText('(예상 소요: 3시간)',w-22,232);x.fillStyle='#e8251a';x.font='900 34px '+FONT;x.fillText('질문 있으신 분? (없죠?)',w-22,328)})),1.45,2.25,-3.085);
  // "회의 중" sign + whiteboard wall strip
  R_(part(BX(.62,.22,.04),0xe8251a,{ol:.01,sh:false}),-.55,2.95,-3.15);R_(plane(.56,.18,textTex(['회의 중'],224,72,'#e8251a','#ffffff','800 40px '+FONT)),-.55,2.95,-3.125);
- R_(plane(.5,.66,noteTex(['회의 규칙','1. 결론 먼저','2. 1시간 이내','3. 지켜진 적 없음'],'#fffbe8','#333',260,344)),-.55,2.05,-3.15);
+ {const rn=R_(plane(.92,1.1,cTex(300,360,(x,w,h)=>{x.fillStyle='#fffbe8';x.fillRect(0,0,w,h);x.fillStyle='#e8251a';x.fillRect(0,0,w,76);x.fillStyle='#fff';x.font='900 46px '+FONT;x.textAlign='center';x.fillText('회의 규칙',w/2,55);
+  x.fillStyle='#1b1b1b';x.font='900 40px '+FONT;['결론 먼저!','1시간 이내!'].forEach((l,i)=>x.fillText(l,w/2,140+i*58));x.strokeStyle='#e8251a';x.lineWidth=6;[[128,108],[186,120]].forEach(([y,hw])=>{x.beginPath();x.moveTo(w/2-hw,y);x.lineTo(w/2+hw,y);x.stroke()});
+  x.fillStyle='#e8251a';x.font='900 36px '+FONT;x.fillText('지켜진 적 없음',w/2,282);x.fillStyle='#777';x.font='800 24px '+FONT;x.fillText('- 경영지원팀 -',w/2,334)})),3.12,2.2,-3.14);rn.rotation.z=-.03}
  // long table + chairs + attendees
  const tg=new THREE.Group();R_(tg,.75,0,-2.05);const tl=at(part(BX(3.7,.06,1.0),0xf4f2ee,{ol:.014}),0,.75,0,tg);tl.receiveShadow=true;
  at(part(BX(3.5,.62,.06),0x8a6a4a,{ol:.01}),0,.42,.38,tg);[-1.7,1.7].forEach(lx=>at(part(BX(.06,.72,.9),0x8a6a4a,{ol:.008}),lx,.37,0,tg));
@@ -1352,7 +1354,7 @@ SETS.meet=(v,R_)=>{purifier=null;steamers=[];
  const fc=new THREE.Group();R_(fc,-2.2,0,-1.0);fc.rotation.y=.4;[-1,1].forEach(s_=>{const l=part(CY(.02,.02,1.8,6),0x6b4a33,{ol:0});l.rotation.z=s_*.08;l.rotation.x=-.12;at(l,s_*.32,.9,0,fc)});
  at(part(BX(.72,.9,.02),0xffffff,{ol:.008}),0,1.25,.06,fc);at(plane(.68,.86,cTex(340,430,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.textAlign='left';x.fillStyle='#e8251a';x.font='900 40px '+FONT;x.fillText('회의 결론',18,52);x.fillRect(18,64,200,5);
   x.fillStyle='#1d4fb0';x.font='800 31px '+FONT;['✔ 결론: 없음','✔ 다음 회의 잡음','✔ 회의 준비 회의'].forEach((l,i)=>x.fillText(l,18,118+i*50));
-  x.fillStyle='#1b1b1b';x.font='800 29px '+FONT;x.fillText('이거… 메일로',18,300);x.fillText('됐잖아? 😇',18,340);x.strokeStyle='#e8251a';x.lineWidth=4;x.beginPath();x.ellipse(118,318,112,52,-.04,0,7);x.stroke();
+  x.fillStyle='#1b1b1b';x.font='800 29px '+FONT;x.fillText('회의하느라',22,300);x.fillText('일할 시간 없음 😇',22,340);x.strokeStyle='#e8251a';x.lineWidth=4;x.beginPath();x.ellipse(160,318,150,54,-.04,0,7);x.stroke();
   x.fillStyle='#8a8a8a';x.font='700 22px '+FONT;x.fillText('(회의 2시간째)',18,404)})),0,1.25,.072,fc);
  const pg=new THREE.Group();R_(pg,3.3,0,-.9);plantBig(pg,1.1);
 };
