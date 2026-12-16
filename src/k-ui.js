@@ -347,7 +347,10 @@ function upd(dt){
   if(d.m.position.z<-2.35&&d.m.position.y<1.1){d.m.position.z=-2.35;d.v.z*=-.4}
   if(d.m.position.y<=d.h){d.m.position.y=d.h;if(!d.fl&&Math.abs(d.v.y)>1.6){d.v.y*=-.35;d.v.x*=.6;d.v.z*=.6;d.av.multiplyScalar(.5)}
    else{d.rest=true;if(d.lay==='flat')d.m.rotation.set(-Math.PI/2,0,rnd(6));else if(d.lay==='side'){d.m.rotation.set(0,rnd(6),Math.PI/2)}}}}}
-function fit(){trayFit();{const vw=innerWidth,vh=innerHeight,k=vw>=1280&&vh>=760?Math.min(2.1,Math.max(1,Math.min(vw/1100,vh/655))):1,ds=document.documentElement.style;ds.setProperty('--k',k.toFixed(3));ds.setProperty('--k2',(1+(k-1)*.6).toFixed(3));ds.setProperty('--k3',(1+(k-1)*.7).toFixed(3))}const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;
+function dopPlace(r){const d=$('#dopB'),cb=$('#combo'),vw=innerWidth,vh=innerHeight;if(!(vw>=1000&&vh>=560&&r.width/r.height>1.3)){d.style.zoom=d.style.right=d.style.bottom='';cb.style.zoom=cb.style.right=cb.style.top='';return}
+ const k=vw>=1280&&vh>=760?Math.min(2.1,Math.max(1,Math.min(vw/1100,vh/655))):1,k2=1+(k-1)*.6,z=1.55*k2,sz=92*z,hw=$('#hint').getBoundingClientRect().width,cx=Math.min(Math.max(r.width/2+r.height*.5,r.width/2+hw/2+sz/2+14),r.width-16-sz/2),rs=r.width-cx-sz/2;
+ d.style.zoom=z;d.style.right=(rs/z)+'px';d.style.bottom=(Math.max(14,r.height*.05)/z)+'px';const zc=1.3*k2;cb.style.zoom=zc;cb.style.right=(Math.max(16,rs-20)/zc)+'px';cb.style.top=(r.height*.3/zc)+'px'}
+function fit(){trayFit();{const vw=innerWidth,vh=innerHeight,k=vw>=1280&&vh>=760?Math.min(2.1,Math.max(1,Math.min(vw/1100,vh/655))):1,ds=document.documentElement.style;ds.setProperty('--k',k.toFixed(3));ds.setProperty('--k2',(1+(k-1)*.6).toFixed(3));ds.setProperty('--k3',(1+(k-1)*.7).toFixed(3))}const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);C.aspect=r.width/r.height;dopPlace(r);
  const pk=Math.max(0,1.2-C.aspect);camBase.z=4.75+pk*2.55;camBase.y=1.74+pk*.62;look.y=1.64+pk*.42;C.updateProjectionMatrix()}
 new ResizeObserver(fit).observe(stage);
 

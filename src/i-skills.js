@@ -588,7 +588,7 @@ const SKF={
    [15.8,()=>{monkOff();hg.visible=true;sun=sunGlasses();if(B.glasses)B.glasses.visible=false;if(B.phone){B.phone.userData.enl=1;B.phone.userData.enl0=B.phone.visible;B.phone.visible=true}B.expr.mode='smug';fv=null;faceDirty=true}],
    [17.4,()=>{setDark(0);sfx('notif');shout('여보세요~ 시안 30개 되죠?^^',1.9)}],
    [19.0,()=>{cap('…역시 제 버릇 개 못 준다',1300,'top');skHit(d*.35,'역시나…',1,1)}],
-   [20.4,()=>{tint('#2a2340',.35);sfx('boo');shake=.3;cap('큰 화로 돌아올 테니<br><em>긴장해라</em>',1600,'karma')}],[21.9,()=>tint()]],22.2]}
+   [20.4,()=>{tint('#2a2340',.35);sfx('boo');shake=.3;cap('큰 화로 돌아올 테니 <br><em>긴장해라</em>',1600,'karma')}],[21.9,()=>tint()]],22.2]}
 };
 function skEnd(sk){twT=Math.round(twT/(Math.PI*2))*Math.PI*2;spinT=Math.round(spinT/(Math.PI*2))*Math.PI*2;const r=stage.getBoundingClientRect();pop('도파민 대폭발!!',r.width*.5,r.height*.3,'pow huge');pop('총 -'+Math.round(skDmg/HPM*100)+'%',r.width*.5,r.height*.42,'pow dmg');fanfare();sfx('cheer');flash(.6,'#ffe9f5');
  for(let i=0;i<4;i++)setTimeout(()=>burst(new V3(rnd(-1.8,1.8),3.6,rnd(-.5,1)),'conf',40,0,{v:new V3(0,-.4,0),g:1.2,l:2.6,spread:1.6}),i*160)}
