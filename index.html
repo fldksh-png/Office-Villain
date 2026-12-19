@@ -100,12 +100,12 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 .fever #fvw .bulb{background:radial-gradient(circle at 35% 35%,#ffd0ea,#ff4fa3 60%);animation:fvbp .2s infinite alternate;box-shadow:2px 2px 0 var(--ink),0 0 14px #ff4fa3}
 .fever #fvl{color:#fff;background:#ff4fa3;font-size:11px}
 @keyframes rb{to{background-position:200% 0}}
-.fever #fev{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,80,200,.28) 0 5deg,rgba(255,220,60,.22) 5deg 10deg,transparent 10deg 15deg,rgba(80,200,255,.25) 15deg 20deg,transparent 20deg 26deg);animation:fevspin 1.4s linear infinite,fevhue .36s steps(2) infinite}
+.fever #fev{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,80,200,.28) 0 5deg,rgba(255,220,60,.22) 5deg 10deg,transparent 10deg 15deg,rgba(80,200,255,.25) 15deg 20deg,transparent 20deg 26deg);animation:fevspin 1.4s linear infinite;will-change:transform}
 @keyframes fevspin{from{transform:rotate(0) scale(1.6);opacity:.55}to{transform:rotate(360deg) scale(1.6);opacity:.55}}
 @keyframes fevhue{to{filter:hue-rotate(160deg)}}
-#fevL{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 20% 30%,rgba(255,60,200,.35),transparent 26%),radial-gradient(circle at 80% 25%,rgba(60,200,255,.35),transparent 26%),radial-gradient(circle at 50% 85%,rgba(255,230,60,.3),transparent 30%)}
+#fevL{position:absolute;inset:-25%;pointer-events:none;z-index:3;opacity:0;will-change:transform,opacity;background:radial-gradient(circle at 20% 30%,rgba(255,60,200,.35),transparent 26%),radial-gradient(circle at 80% 25%,rgba(60,200,255,.35),transparent 26%),radial-gradient(circle at 50% 85%,rgba(255,230,60,.3),transparent 30%)}
 .fever #fevL{opacity:1;animation:disco .72s ease-in-out infinite alternate}
-@keyframes disco{0%{background-position:0 0,0 0,0 0;filter:hue-rotate(0)}50%{background-position:30vw 10vh,-30vw 15vh,10vw -20vh}100%{background-position:-20vw 20vh,20vw -10vh,-15vw -10vh;filter:hue-rotate(200deg)}}
+@keyframes disco{0%{transform:translate(0,0);opacity:.75}50%{transform:translate(8%,4%);opacity:1}100%{transform:translate(-6%,6%);opacity:.8}}
 .fever #combo b{color:#ff4fa3;animation:fevb .18s steps(2) infinite}@keyframes fevb{50%{color:#ffd23f;transform:scale(1.12)}}
 .fever #hud #vp{box-shadow:3px 3px 0 var(--ink),0 0 18px #ff4fa3}
 .pow.fev{color:#ff4fa3;font-size:clamp(44px,6.6vw,70px);-webkit-text-stroke:3px #1b1b1b;text-shadow:4px 4px 0 #ffd23f,8px 8px 0 #1b1b1b}
@@ -1716,11 +1716,12 @@ const PM={drop:basic(0x6a3d1c),star:toon(0xffd23f),staple:toon(0x9aa5b1),red:bas
 const CONF=[0xff3b30,0xffd23f,0x2f9e5b,0x2f6fd6,0xff4fa3].map(c=>basic(c,{side:THREE.DoubleSide}));
 gpuKeep(...Object.values(PG),...Object.values(PM),...CONF);
 let parts=[],debris=[],fx=[];
-function burst(p,kind,n,spd,o={}){if(opt.low&&n>8)n=Math.ceil(n*.6);for(let i=0;i<n;i++){const geo=PG[o.geo||kind]||PG.drop,mat=kind==='conf'?pick(CONF):PM[o.mat||kind]||PM.drop;const m=new THREE.Mesh(geo,mat);m.position.copy(p);if(o.spread)m.position.add(new V3(rnd(-o.spread,o.spread),rnd(-o.spread*.3,o.spread*.3),rnd(-o.spread*.5,o.spread*.5)));S.add(m);
+const PMAX=()=>opt.low?90:170;
+function burst(p,kind,n,spd,o={}){if(opt.low&&n>8)n=Math.ceil(n*.6);if(parts.length>PMAX()*.6&&n>3)n=Math.ceil(n*.5);const over=parts.length+n-PMAX();if(over>0){const old=parts.splice(0,Math.min(over,parts.length));for(const q of old)S.remove(q.m)}for(let i=0;i<n;i++){const geo=PG[o.geo||kind]||PG.drop,mat=kind==='conf'?pick(CONF):PM[o.mat||kind]||PM.drop;const m=new THREE.Mesh(geo,mat);m.position.copy(p);if(o.spread)m.position.add(new V3(rnd(-o.spread,o.spread),rnd(-o.spread*.3,o.spread*.3),rnd(-o.spread*.5,o.spread*.5)));S.add(m);
  const v=o.v?o.v.clone().add(new V3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(o.vr===undefined?.4:o.vr)):new V3(rnd(-1,1),rnd(.2,1.4),rnd(.2,1)).normalize().multiplyScalar(spd*rnd(.5,1.2));
  const l=o.l||rnd(.4,.8);parts.push({m,v,l,l0:l,av:rnd(-10,10),g:o.g===undefined?7:o.g,grow:o.grow||0,sc:o.sc||1});m.scale.setScalar(o.sc||1)}}
 function toDebris(m,v,h,o={}){if(m.parent!==S)S.attach(m);m.traverse(c=>{if(c.isMesh)c.raycast=noRay});debris.push({m,v,h,av:o.av||new V3(rnd(-8,8),rnd(-8,8),rnd(-8,8)),fl:!!o.fl,lay:o.lay,s:rnd(6),rest:false,life:o.life||0});
- if(debris.length>110){const i=debris.findIndex(d=>d.rest);const d=debris.splice(i<0?0:i,1)[0];S.remove(d.m)}}
+ if(debris.length>(opt.low?32:48)){const i=debris.findIndex(d=>d.rest);const d=debris.splice(i<0?0:i,1)[0];S.remove(d.m)}}
 function clearDebris(){for(const d of debris)S.remove(d.m);for(const p of parts)S.remove(p.m);for(const f of fx)if(f.m)S.remove(f.m);debris=[];parts=[];fx=[]}
 function addFx(m,f){f.m=m;fx.push(f)}
 function timeline(ev,dur,onEnd){let T=0,i=0;ev.sort((a,b)=>a[0]-b[0]);const f=dt=>{T+=dt;while(i<ev.length&&ev[i][0]<=T){try{ev[i][1]()}catch(e){console.error(e)}i++}if(T<dur)return true;if(onEnd)onEnd();return false};fx.push(f);return f}
@@ -2273,7 +2274,7 @@ function hudInit(){$('#vn').textContent=displayName();$('#vr').textContent=B.rk.
 let fevG=0,fevT=0,fevB=-1;const FEV0=4,FEVMAX=6,FEVX=1.2;
 function fevHud(){const g=$('#fvg');if(g)g.style.height=Math.max(0,Math.min(100,fevG))+'%';const w=$('#fvw');if(w)w.classList.toggle('hot',!fever&&fevG>75);const l=$('#fvl');if(l)l.textContent=fever?`×${FEVX}\n${Math.ceil(fevT)}초`:fevG>75?'거의!':'피버'}
 function setFever(on){if(fever===on)return;fever=on;stage.classList.toggle('fever',on);
- if(on){snapCand(1,350);fevT=FEV0;fevG=100;const r=stage.getBoundingClientRect();pop('FEVER TIME!!',r.width*.5,r.height*.34,'pow huge fev');toast(`데미지 ×${FEVX} · 적응 무시 · 연타하면 조금 연장`,true);sfx('fever');buzz([40,30,40,30,120]);flash(.7,'#ffe3fb');ts=.35;slowT=.3;fovK=8;shake=.5;
+ if(on){snapCand(1,350);fevT=FEV0;fevG=100;const r=stage.getBoundingClientRect();pop('FEVER TIME!!',r.width*.5,r.height*.34,'pow huge fev');toast(`데미지 ×${FEVX} · 적응 무시 · 연타하면 조금 연장`,true);sfx('fever');buzz([40,30,40,30,120]);flash(.7,'#ffe3fb');fovK=8;shake=.5;
   npcs.forEach(n=>n.cheer=FEV0);if(mTimer&&!counter)setMus(6);if(tapedT<=0)shout(pick(['뭐, 뭐야 이 음악은?!','으아아 정신없어!!','살려줘~ 디스코다!!']),1.8)}
  else{fevT=0;fevG=0;if(mTimer&&state==='play')setMus(counter?4:phase);if(state==='play'){sfx('fevEnd');toast('피버 끝! 다시 연타로 채워봐')}hemi.color.setHex(0xffffff)}
  fevHud()}
@@ -3617,7 +3618,7 @@ function koPose(dt){koT+=dt;const L=(a,b,k)=>a+(b-a)*Math.min(1,dt*k),e=Math.min
  B.flag.visible=true;setArm(B,1,L(B.sh[1].rotation.x,-2.8,5),.15,-.1);B.flag.rotation.z=Math.sin(t*12)*.25*e;setArm(B,0,L(B.sh[0].rotation.x,-.4,5),-.5,-.3);B.g.rotation.y=L(B.g.rotation.y,0,4);
  if(koT>.9&&!koSnap&&(faceOK()||koT>2.15)){const g=grabSnap();if(g){g.ok=koT<=2.15;koSnap=g}}if(koT>2.3&&!resShown){resShown=true;B.flag.visible=false;startEnding()}}
 let pfN=0,pfS=0,pfPR=Math.min(devicePixelRatio||1,2);function perfTick(ms){if(document.hidden||!(ms>0)||ms>250)return;pfN++;pfS+=ms;if(pfN>=150){const avg=pfS/pfN;pfN=0;pfS=0;if(avg>30&&pfPR>1){pfPR=Math.max(1,pfPR-.25);R.setPixelRatio(pfPR)}}}
-function loop(now){requestAnimationFrame(loop);perfTick(now-prev);const rdt=Math.min(.033,Math.max(0,(now-prev)/1000));prev=now;
+function loop(now){requestAnimationFrame(loop);perfTick(now-prev);const rdt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;
  if(state==='pause'){R.render(S,C);return}
  if(slowT>0){slowT-=rdt;if(slowT<=0)ts=1}
  midTick();

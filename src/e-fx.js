@@ -15,11 +15,12 @@ const PM={drop:basic(0x6a3d1c),star:toon(0xffd23f),staple:toon(0x9aa5b1),red:bas
 const CONF=[0xff3b30,0xffd23f,0x2f9e5b,0x2f6fd6,0xff4fa3].map(c=>basic(c,{side:THREE.DoubleSide}));
 gpuKeep(...Object.values(PG),...Object.values(PM),...CONF);
 let parts=[],debris=[],fx=[];
-function burst(p,kind,n,spd,o={}){if(opt.low&&n>8)n=Math.ceil(n*.6);for(let i=0;i<n;i++){const geo=PG[o.geo||kind]||PG.drop,mat=kind==='conf'?pick(CONF):PM[o.mat||kind]||PM.drop;const m=new THREE.Mesh(geo,mat);m.position.copy(p);if(o.spread)m.position.add(new V3(rnd(-o.spread,o.spread),rnd(-o.spread*.3,o.spread*.3),rnd(-o.spread*.5,o.spread*.5)));S.add(m);
+const PMAX=()=>opt.low?90:170;
+function burst(p,kind,n,spd,o={}){if(opt.low&&n>8)n=Math.ceil(n*.6);if(parts.length>PMAX()*.6&&n>3)n=Math.ceil(n*.5);const over=parts.length+n-PMAX();if(over>0){const old=parts.splice(0,Math.min(over,parts.length));for(const q of old)S.remove(q.m)}for(let i=0;i<n;i++){const geo=PG[o.geo||kind]||PG.drop,mat=kind==='conf'?pick(CONF):PM[o.mat||kind]||PM.drop;const m=new THREE.Mesh(geo,mat);m.position.copy(p);if(o.spread)m.position.add(new V3(rnd(-o.spread,o.spread),rnd(-o.spread*.3,o.spread*.3),rnd(-o.spread*.5,o.spread*.5)));S.add(m);
  const v=o.v?o.v.clone().add(new V3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(o.vr===undefined?.4:o.vr)):new V3(rnd(-1,1),rnd(.2,1.4),rnd(.2,1)).normalize().multiplyScalar(spd*rnd(.5,1.2));
  const l=o.l||rnd(.4,.8);parts.push({m,v,l,l0:l,av:rnd(-10,10),g:o.g===undefined?7:o.g,grow:o.grow||0,sc:o.sc||1});m.scale.setScalar(o.sc||1)}}
 function toDebris(m,v,h,o={}){if(m.parent!==S)S.attach(m);m.traverse(c=>{if(c.isMesh)c.raycast=noRay});debris.push({m,v,h,av:o.av||new V3(rnd(-8,8),rnd(-8,8),rnd(-8,8)),fl:!!o.fl,lay:o.lay,s:rnd(6),rest:false,life:o.life||0});
- if(debris.length>110){const i=debris.findIndex(d=>d.rest);const d=debris.splice(i<0?0:i,1)[0];S.remove(d.m)}}
+ if(debris.length>(opt.low?32:48)){const i=debris.findIndex(d=>d.rest);const d=debris.splice(i<0?0:i,1)[0];S.remove(d.m)}}
 function clearDebris(){for(const d of debris)S.remove(d.m);for(const p of parts)S.remove(p.m);for(const f of fx)if(f.m)S.remove(f.m);debris=[];parts=[];fx=[]}
 function addFx(m,f){f.m=m;fx.push(f)}
 function timeline(ev,dur,onEnd){let T=0,i=0;ev.sort((a,b)=>a[0]-b[0]);const f=dt=>{T+=dt;while(i<ev.length&&ev[i][0]<=T){try{ev[i][1]()}catch(e){console.error(e)}i++}if(T<dur)return true;if(onEnd)onEnd();return false};fx.push(f);return f}
