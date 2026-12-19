@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://office-villain.cocoranggames.com/sitemap.xml
+
+#DaumWebMasterTool:c9c7ddf5d0294349332ba0decdb6b8dc2d48abd69052953bf3294df44cb753c2:arGxi2t6C59i6ialfzgqEw==
