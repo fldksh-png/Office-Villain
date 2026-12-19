@@ -76,7 +76,12 @@ function renderTray(){const wk=B?new Set(B.tr.flatMap(x=>x.wk)):new Set();let n=
  const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':'<i class="lk">광고</i>'):''}<b class="cd"></b></button>`};
  $('#tray').innerHTML=['b','a'].map(c=>`<span class="sep ${c}">${CATN[c]}</span>`+W.filter(w=>w.cat===c).sort((a,b)=>c==='a'?freeA.includes(b.id)-freeA.includes(a.id):0).map(btn).join('')).join('');
  W.forEach((w,i)=>{const b=$('#w-'+w.id);b.onclick=()=>pickW(i)});requestAnimationFrame(trayFit)}
-function pickW(i){const w=W[i];if(!w)return;pickT=t;if(!unlocked(w)){openAd(w);return}wi=i;$$('#tray .wb').forEach(b=>b.setAttribute('aria-pressed',b.id==='w-'+w.id));sfx('tap');const b=$('#w-'+w.id);if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})}
+const FINE=matchMedia('(pointer:fine)').matches;
+function curSvg(w,dn){const inner=(w.ic||'').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');const r=dn?-18:0,k=dn?.62:.7;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="${dn?'#ff4fa3':'#ffd23f'}" stroke="#1b1b1b" stroke-width="3"/><g transform="translate(24 24) rotate(${r}) scale(${k}) translate(-24 -24)" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`}
+function updCur(){if(!FINE||!cv)return;const w=W[wi];if(!w||!w.ic)return;const u=d=>`url("data:image/svg+xml,${encodeURIComponent(curSvg(w,d))}") 22 22, crosshair`;cv.style.setProperty('--cur',u(0));cv.style.setProperty('--curD',u(1))}
+if(FINE&&cv){cv.addEventListener('pointerdown',()=>cv.classList.add('down'));addEventListener('pointerup',()=>cv.classList.remove('down'));addEventListener('blur',()=>cv.classList.remove('down'))}
+function pickW(i){const w=W[i];if(!w)return;pickT=t;if(!unlocked(w)){openAd(w);return}wi=i;updCur();$$('#tray .wb').forEach(b=>b.setAttribute('aria-pressed',b.id==='w-'+w.id));sfx('tap');const b=$('#w-'+w.id);if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})}
 $('#tray').addEventListener('pointerenter',()=>{pickT=t});$('#tray').addEventListener('scroll',()=>{pickT=t;trayEnd();if(!trayAuto&&$('#tray').scrollLeft>40&&LS.get('trayHint',0)<2)LS.set('trayHint',2)},{passive:true});
 function updCool(){}
 
@@ -357,7 +362,7 @@ new ResizeObserver(fit).observe(stage);
 
 function start(d){if(d&&d.cfg)Object.assign(cfg,d.cfg);
  if(!RANKS.find(r=>r.id===cfg.rank))cfg.rank='b';if(cfg.rel!=='dn')cfg.rel='up';applyRel();if(!Array.isArray(cfg.traits)||!cfg.traits.filter(id=>trList().some(x=>x.id===id)).length)cfg.traits=[trList()[0].id];if(!VIB[cfg.vibe])cfg.vibe='big';if(!REG[cfg.sido])cfg.sido='경기';if(!HAIR[cfg.g])cfg.g='m';
- drawClock();setBtns();state='setup';resetGame();renderSetup();fit();camCur.copy(camBase);say(cq()||B.tr[0].q,3);requestAnimationFrame(loop);adsInit();
+ drawClock();setBtns();state='setup';resetGame();renderSetup();fit();updCur();camCur.copy(camBase);say(cq()||B.tr[0].q,3);requestAnimationFrame(loop);adsInit();
  if(document.fonts)document.fonts.ready.then(()=>{drawWB();drawClock();faceDirty=true;buildRoom();mood()})}
 if(/[?&]debug/.test(location.search))window.__vp={ev(s){return eval(s)},slow(v){ts=v;slowT=v<1?999:0},unlockAll(){adU.ids.push(...W.map(w=>w.id))},get s(){return {state,hp:Math.round(hp),HPM,phase,cNext,cWon,counter:counter&&counter.type+':'+counter.phase,dop:Math.round(dop),stg}},setW(id){pickW(W.findIndex(w=>w.id===id))},hp(v){hp=v*HPM;hud()},dop(){dop=99.9;addDop(1)},skill(id){dop=100;useDop(id)},end(id){forceEnd=id;hp=1;doHit(W[0],forced('face',0))},counter(){queueCounter()},cfg(c){Object.assign(cfg,c)},begin(){begin()},head(){const [x,y]=scr(B.headG.localToWorld(new V3(0,0,.3)));const r=cv.getBoundingClientRect();return [r.left+x,r.top+y]},body(){const [x,y]=scr(B.body.localToWorld(new V3(0,.4,.3)));const r=cv.getBoundingClientRect();return [r.left+x,r.top+y]},win(){if(counter){counter.phase='play';endCounter(true)}},t(){return t}};
 const HOT=window.claude&&window.claude.hot;

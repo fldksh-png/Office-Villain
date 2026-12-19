@@ -33,7 +33,7 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 .ib[aria-pressed=false]{background:#e9e9e9;opacity:.75}
 #dexB{width:auto;padding:0 10px;font-weight:800;font-size:15px;display:flex;gap:4px;align-items:center}#dexB svg{width:22px;height:22px}
 #stage{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#9ed8c9}
-#cv{display:block;width:100%;height:100%;cursor:crosshair}
+#cv{display:block;width:100%;height:100%;cursor:var(--cur,crosshair)}
 /* ---- HUD ---- */
 #hud{position:absolute;left:10px;right:10px;top:8px;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;pointer-events:none;transition:opacity .25s}
 .hidehud #hint,.hidehud #hud,.hidehud #dopB,.hidehud #combo{opacity:0;pointer-events:none!important}
@@ -486,6 +486,7 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 }
 @media(min-width:900px){#hint{font-size:16px;padding:9px 20px}.skal{width:340px;margin-left:-170px;font-size:16px;padding:9px 14px}.skal i{font-size:24px}.adbn div{padding:18px 34px 20px}.adbn b{font-size:20px}.adbn strong{font-size:54px}.adbn small{font-size:18px}}
 .credit{margin:10px 0 0;font-size:12px;color:#777;text-align:center}.credit a{color:#555;font-weight:700;text-decoration:none;border-bottom:1px solid #bbb}
+#cv.down{cursor:var(--curD,var(--cur,crosshair))}
 </style>
 </head>
 <body>
