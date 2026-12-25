@@ -206,6 +206,7 @@ function shareUrl(){if(SHARE_CFG.url)return SHARE_CFG.url;try{if(window.top===wi
 function kakaoReady(){return new Promise(res=>{if(!SHARE_CFG.kakaoKey)return res(false);if(window.Kakao){if(!Kakao.isInitialized())Kakao.init(SHARE_CFG.kakaoKey);return res(true)}
  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';sc.onload=()=>{try{Kakao.init(SHARE_CFG.kakaoKey);res(true)}catch(e){res(false)}};sc.onerror=()=>res(false);document.head.appendChild(sc)})}
 async function doShare(){const d=shareData;if(!d)return;gaEv('share',{method:'kakao_or_native',rank:cfg.rank});sfx('pop');const btn=$('#kakao').querySelector('span');
+ if(window.PLAT&&PLAT.share){try{await PLAT.share(d);return}catch(e){}}
  const blob=d.base?baseBlob:cardBlob,file=blob?new File([blob],'chamgyoyuk.jpg',{type:'image/jpeg'}):null;
  if(await kakaoReady()){try{let img=SHARE_CFG.img||'';if(file){try{const up=await Kakao.Share.uploadImage({file:[file]});img=up.infos.original.url}catch(_){}}Kakao.Share.sendDefault({objectType:'feed',content:{title:d.kt,description:d.kd,imageUrl:img,imageWidth:800,imageHeight:800,link:{mobileWebUrl:d.url,webUrl:d.url}},buttons:[{title:'나도 참교육하러 가기',link:{mobileWebUrl:d.url,webUrl:d.url}}]});return}catch(e){}}
  if(navigator.share){try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:d.title,text:d.text+'\n'+d.url});return}await navigator.share(d);return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -277,7 +278,7 @@ addEventListener('keydown',e=>{const tn=e.target.tagName;if(tn==='INPUT'||tn==='
   const [x,y]=scr(p);const r=cv.getBoundingClientRect();press(r.left+x,r.top+y)}});
 addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter'){keyDown=false;release()}});
 addEventListener('blur',()=>{keyDown=false;endCharge(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC&&AC.state==='running')AC.suspend()}else if(AC&&AC.state==='suspended')AC.resume()});
 
 /* ================= world ambience ================= */
 let bubT=0;
