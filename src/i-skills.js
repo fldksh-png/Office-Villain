@@ -229,7 +229,7 @@ function sunGlasses(){const r=buildChar(Object.assign({},B.ch,{gl:'sun'}));const
 const SKF={
  stamp(d){const g=MK.stamp();g.scale.setScalar(1.25);g.position.set(0,9,.1);S.add(g);let a=0;const top=()=>B.headG.localToWorld(new V3(0,.6,0)).y;
   addFx(g,dt=>{a+=dt;if(a<.5)g.position.y=9-(9-top())*(a/.5)**2;else if(a<1.3)g.position.y=top()-.02;else g.position.y+=dt*9;if(a<2)return true;S.remove(g);return false});
-  return [[[0,()=>{sfx('whoosh');toast('결재 요청이 하늘에서 내려옵니다',true)}],[.5,()=>{sp.vfl+=12;skHit(d,'반려!!!',1);faceDecal(B.F,'stamp',256,250);torsoDecal('stamp',{});burst(headPt(),'star',20,3);ringWave(new V3(0,.05,0),0xe8251a,12,.6);sfx('stamp');toast('초대형 반려 도장 쾅!')}]],2.1]},
+  return [[[0,()=>{sfx('whoosh');toast('결재 요청이 하늘에서 내려옵니다',true)}],[.5,()=>{sp.vfl+=12;skHit(d,'반려!!!',1);faceDecal(B.F,'stamp',256,250);torsoDecal('stamp',{});burst(headPt(),'star',20,3);ringWave(new V3(0,.05,0),0xffd23f,12,.6);sfx('stamp');toast('초대형 반려 도장 쾅!')}]],2.1]},
  manhole(d){const hole=new THREE.Mesh(new THREE.CircleGeometry(.75,40),basic(0x0d0d0d));hole.rotation.x=-Math.PI/2;hole.position.set(0,.012,0);hole.scale.setScalar(.01);S.add(hole);
   const rim=part(new THREE.TorusGeometry(.75,.06,8,40),0x555555,{ol:.01});rim.rotation.x=Math.PI/2;rim.position.y=.02;rim.scale.setScalar(.01);S.add(rim);
   const cov=part(CY(.7,.7,.06,32),0x5a5a5a,{ol:.012});cov.position.set(0,.04,0);S.add(cov);const ct=new THREE.Mesh(new THREE.CircleGeometry(.6,32),basic(0xffffff,{map:textTex(['하수구'],256,256,'#5a5a5a','#2a2a2a','900 70px '+FONT)}));ct.rotation.x=-Math.PI/2;ct.position.y=.031;cov.add(ct);
