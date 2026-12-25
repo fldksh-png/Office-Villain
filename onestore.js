@@ -11,19 +11,19 @@ const sdk = createSDK(), H = () => window.VP_HOOK || {};
 const AD = { rewarded: "", interstitial: "" };
 let ready = false;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-// 게임(k-ui.js)이 쓰는 광고 창구. rewarded() → 'ok'(지급) | 'free'(광고 없음, 대체 지급) | 'skip'(중도 종료) | 'fail'
+// 게임(k-ui.js)이 쓰는 광고 창구. rewarded() → 'ok'(지급) | 'none'(보여 줄 광고 없음, 보상 없음) | 'skip'(중도 종료) | 'fail'
 window.PLAT = Object.assign(window.PLAT || {}, { ads: {
-  rw: () => ready && !!AD.rewarded && sdk.ads.isSupported("rewarded"),
+  // 보상 확인(getRewardStatus)이 안 되는 구버전 앱(원스토어 v8.41.0 미만)에서는 보상형 광고를 아예 끔 → 게임은 광고 없는 웹판처럼 동작
+  rw: () => ready && !!AD.rewarded && sdk.ads.isSupported("rewarded") && sdk.ads.isSupported("getRewardStatus"),
   it: () => ready && !!AD.interstitial && sdk.ads.isSupported("interstitial"),
   async rewarded(onCheck) {
     const requestId = "vp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); // 광고마다 새로 발급
     const r = await sdk.ads.showRewardedAsync({ placementId: AD.rewarded, requestId });
     sdk.ads.loadRewarded({ placementId: AD.rewarded });
     if (r.status === "dismissed") return "skip";
-    if (r.status === "failed") return ["no_fill", "ad_opt_out", "platform_not_supported"].includes(r.reason) ? "free" : "fail";
+    if (r.status === "failed") return ["no_fill", "ad_opt_out", "platform_not_supported"].includes(r.reason) ? "none" : "fail"; // 광고가 안 나오면 보상 없음(원스토어 정책)
     if (r.status !== "rewarded") return "fail";
     // 게임 서버가 없어 포스트백 대신 광고 서버 보상 수신을 조회 (2초 간격, 최대 30초)
-    if (!sdk.ads.isSupported("getRewardStatus")) return "ok";
     onCheck && onCheck();
     const end = Date.now() + 30000;
     while (Date.now() < end) {

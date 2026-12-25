@@ -87,11 +87,11 @@ function updCool(){}
 
 /* ================= ad gate (demo) ================= */
 let adTimer=0,adW=null,adCb=null;
-/* 플랫폼 보상형 광고(원스토어 등): window.PLAT.ads 가 있으면 사용. rewarded() → 'ok'|'free'|'skip'|'fail' */
+/* 플랫폼 보상형 광고(원스토어 등): window.PLAT.ads 가 있으면 사용. rewarded() → 'ok'|'none'|'skip'|'fail' (보상은 'ok'일 때만) */
 function rwOn(){return !!(window.PLAT&&PLAT.ads&&PLAT.ads.rw&&PLAT.ads.rw())}
 let rwBusy=false,dopBoost=0;
 async function rwAd(){if(rwBusy)return false;rwBusy=true;endCharge(true);try{const r=await PLAT.ads.rewarded(()=>toast('보상 확인 중… 잠시만요'));
- if(r==='ok')return true;if(r==='free'){toast('지금은 보여 줄 광고가 없어서 그냥 드려요!');return true}
+ if(r==='ok')return true;if(r==='none'){toast('지금은 보여 줄 광고가 없어요. 잠시 후 다시 해 주세요');return false}
  toast(r==='skip'?'광고를 끝까지 봐야 받을 수 있어요':'보상을 확인하지 못했어요. 잠시 후 다시 해 주세요');return false}catch(e){return false}finally{rwBusy=false}}
 function adGrant(w,cb){if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(w.id))adU.ids.push(w.id);LS.set('vp-ad',adU);if(cb){cb();return}wi=W.indexOf(w);renderTray();updCur();toast(w.n+' 오늘 자정까지 무제한!');sfx('up')}
 function openAd(w,cb){if(rwOn()){rwAd().then(ok=>{if(ok)adGrant(w,cb)});return}if(!adsOn){adGrant(w,cb);return}
