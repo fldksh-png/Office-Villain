@@ -10,3 +10,4 @@ KAKAO="fa7a3e5d8167277ad99e1dfc56f7dd65"  # 카카오 JavaScript 키 (공개 키
        -e "/<title>직장 빌런 퇴치소<\/title>/r prod-head.html" \
  > index.html
 wc -c index.html
+node onestore.js

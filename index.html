@@ -3590,6 +3590,7 @@ addEventListener('keydown',e=>{const tn=e.target.tagName;if(tn==='INPUT'||tn==='
   const [x,y]=scr(p);const r=cv.getBoundingClientRect();press(r.left+x,r.top+y)}});
 addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter'){keyDown=false;release()}});
 addEventListener('blur',()=>{keyDown=false;endCharge(true)});
+window.VP_HOOK={pause(){pause();if(AC&&AC.state==='running')AC.suspend()},resume(){if(AC&&AC.state==='suspended')AC.resume()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC&&AC.state==='running')AC.suspend()}else if(AC&&AC.state==='suspended')AC.resume()});
 
 /* ================= world ambience ================= */
