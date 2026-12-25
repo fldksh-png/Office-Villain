@@ -13,6 +13,8 @@ const mock = `<meta name="robots" content="noindex,nofollow">
 #fakeAd .bar{width:min(320px,80%);height:10px;border-radius:9px;background:#333;overflow:hidden}#fakeAd .bar i{display:block;height:100%;width:0;background:#ffd23f}
 #fakeAd button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:800}
 body:not(:has(#setup.on)) #adTestBadge{display:none}
+/* 원스토어판과 같게: 카톡 공유 영역 숨김 */
+#inv,#kakao,.invs,#shareTxt{display:none!important}
 #adTestBadge{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 76px);white-space:nowrap;z-index:9999;background:#1b1b1b;color:#ffd23f;font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px;border:0;opacity:.85}
 </style>
 <script>
