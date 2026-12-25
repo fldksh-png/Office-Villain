@@ -139,7 +139,7 @@ header{display:flex;align-items:center;gap:8px 14px;padding:7px 14px;border-bott
 #bub2.on{opacity:1}
 #toast{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;text-align:center;text-wrap:balance;top:66%;z-index:12;background:var(--ink);color:var(--y);font:400 clamp(19px,3.2vw,27px)/1.2 var(--d);padding:7px 18px;border-radius:12px;opacity:0;pointer-events:none;white-space:normal;word-break:keep-all;transition:opacity .2s;max-width:92%}
 #toast.on{opacity:1}
-.ending #toast{top:13%}
+.ending #toast{top:max(13%,calc(66px * var(--k3,1) + 52px))}
 #toast.big{background:var(--red);color:#fff;border:4px solid var(--ink);font-size:clamp(23px,4.2vw,36px)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:11}
 #dark{position:absolute;inset:0;background:#05060a;opacity:0;pointer-events:none;z-index:8;transition:opacity .25s}
