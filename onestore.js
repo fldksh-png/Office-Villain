@@ -7,15 +7,51 @@ const game = html.slice(i + 8, j);
 const boot = `<script type="module">
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 const sdk = createSDK(), H = () => window.VP_HOOK || {};
+// 원스토어 광고 지면 ID (ONEconsole > 수익화 > 인앱 광고에서 발급). 비어 있으면 광고 기능이 모두 꺼진다.
+const AD = { rewarded: "", interstitial: "" };
+let ready = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// 게임(k-ui.js)이 쓰는 광고 창구. rewarded() → 'ok'(지급) | 'free'(광고 없음, 대체 지급) | 'skip'(중도 종료) | 'fail'
+window.PLAT = Object.assign(window.PLAT || {}, { ads: {
+  rw: () => ready && !!AD.rewarded && sdk.ads.isSupported("rewarded"),
+  it: () => ready && !!AD.interstitial && sdk.ads.isSupported("interstitial"),
+  async rewarded(onCheck) {
+    const requestId = "vp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); // 광고마다 새로 발급
+    const r = await sdk.ads.showRewardedAsync({ placementId: AD.rewarded, requestId });
+    sdk.ads.loadRewarded({ placementId: AD.rewarded });
+    if (r.status === "dismissed") return "skip";
+    if (r.status === "failed") return ["no_fill", "ad_opt_out", "platform_not_supported"].includes(r.reason) ? "free" : "fail";
+    if (r.status !== "rewarded") return "fail";
+    // 게임 서버가 없어 포스트백 대신 광고 서버 보상 수신을 조회 (2초 간격, 최대 30초)
+    if (!sdk.ads.isSupported("getRewardStatus")) return "ok";
+    onCheck && onCheck();
+    const end = Date.now() + 30000;
+    while (Date.now() < end) {
+      const s = await sdk.ads.getRewardStatusAsync(requestId);
+      if (s.status === "received") return "ok";
+      if (s.status === "failed") { console.warn("reward check failed", s.reason, requestId); return "fail"; }
+      await wait(2000);
+    }
+    return "fail";
+  },
+  async inter() {
+    const r = await sdk.ads.showInterstitialAsync({ placementId: AD.interstitial });
+    sdk.ads.loadInterstitial({ placementId: AD.interstitial });
+    return r;
+  }
+}});
 sdk.on("pause", () => H().pause && H().pause());
 sdk.on("resume", () => H().resume && H().resume());
 sdk.on("exit", () => {});
 sdk.initializeAsync().then(async info => {
   if (info && info.safeArea) document.documentElement.style.setProperty("--sat", (info.safeArea.top || 0) + "px");
+  ready = !!info && !info.err;
   sdk.setLoadingProgress(40);
   await window.__vpLoad();
   sdk.setLoadingProgress(100);
   await sdk.startGameAsync();
+  if (ready && AD.rewarded) sdk.ads.loadRewarded({ placementId: AD.rewarded });
+  if (ready && AD.interstitial) sdk.ads.loadInterstitial({ placementId: AD.interstitial });
 }).catch(() => window.__vpLoad());
 </script>
 <script>

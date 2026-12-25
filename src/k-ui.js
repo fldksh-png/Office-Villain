@@ -73,7 +73,7 @@ function trayHint(){const k=LS.get('trayHint',0);if(k>=2)return;setTimeout(()=>{
  trayAuto=true;n.scrollTo({left:Math.min(190,n.scrollWidth-n.clientWidth),behavior:'smooth'});toast(`무기 ${W.length}개! 옆으로 넘겨봐 👉`);
  setTimeout(()=>{n.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>trayAuto=false,700)},1000);LS.set('trayHint',k+1)},1600)}
 function renderTray(){const wk=B?new Set(B.tr.flatMap(x=>x.wk)):new Set();let n=0;
- const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':(adsOn?'<i class="lk">광고</i>':'<i class="lk">보너스</i>')):''}<b class="cd"></b></button>`};
+ const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':((adsOn||rwOn())?'<i class="lk">광고</i>':'<i class="lk">보너스</i>')):''}<b class="cd"></b></button>`};
  $('#tray').innerHTML=['b','a'].map(c=>`<span class="sep ${c}">${CATN[c]}</span>`+W.filter(w=>w.cat===c).sort((a,b)=>c==='a'?freeA.includes(b.id)-freeA.includes(a.id):0).map(btn).join('')).join('');
  W.forEach((w,i)=>{const b=$('#w-'+w.id);b.onclick=()=>pickW(i)});requestAnimationFrame(trayFit)}
 const FINE=matchMedia('(pointer:fine)').matches;
@@ -87,7 +87,14 @@ function updCool(){}
 
 /* ================= ad gate (demo) ================= */
 let adTimer=0,adW=null,adCb=null;
-function openAd(w,cb){if(!adsOn){if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(w.id))adU.ids.push(w.id);LS.set('vp-ad',adU);if(cb){cb();return}wi=W.indexOf(w);renderTray();updCur();toast(w.n+' 오늘 자정까지 무제한!');sfx('up');return}
+/* 플랫폼 보상형 광고(원스토어 등): window.PLAT.ads 가 있으면 사용. rewarded() → 'ok'|'free'|'skip'|'fail' */
+function rwOn(){return !!(window.PLAT&&PLAT.ads&&PLAT.ads.rw&&PLAT.ads.rw())}
+let rwBusy=false,dopBoost=0;
+async function rwAd(){if(rwBusy)return false;rwBusy=true;endCharge(true);try{const r=await PLAT.ads.rewarded(()=>toast('보상 확인 중… 잠시만요'));
+ if(r==='ok')return true;if(r==='free'){toast('지금은 보여 줄 광고가 없어서 그냥 드려요!');return true}
+ toast(r==='skip'?'광고를 끝까지 봐야 받을 수 있어요':'보상을 확인하지 못했어요. 잠시 후 다시 해 주세요');return false}catch(e){return false}finally{rwBusy=false}}
+function adGrant(w,cb){if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(w.id))adU.ids.push(w.id);LS.set('vp-ad',adU);if(cb){cb();return}wi=W.indexOf(w);renderTray();updCur();toast(w.n+' 오늘 자정까지 무제한!');sfx('up')}
+function openAd(w,cb){if(rwOn()){rwAd().then(ok=>{if(ok)adGrant(w,cb)});return}if(!adsOn){adGrant(w,cb);return}
  adW=w;adCb=cb||null;$('#adh').textContent=cb?w.n+' 미리보기':w.n+' 획득';$('#adp').textContent=cb?'광고 한 편을 보면 오늘 자정까지 이 도파민 기술을 몇 번이든 미리볼 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.':'광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.';$('#adgo').textContent=cb?'광고 보고 미리보기':'광고 보고 획득하기';$('#ad').classList.add('on');$('#adb').style.width='0';$('#adt').textContent='광고 재생 대기 중';$('#adgo').disabled=false;endCharge(true)}
 $('#adgo').onclick=()=>{$('#adgo').disabled=true;let s=0;clearInterval(adTimer);adTimer=setInterval(()=>{s+=.1;$('#adb').style.width=Math.min(100,s/3*100)+'%';$('#adt').textContent=`광고 재생 중… ${Math.max(0,Math.ceil(3-s))}초`;
  if(s>=3&&adCb){clearInterval(adTimer);if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(adW.id))adU.ids.push(adW.id);LS.set('vp-ad',adU);$('#ad').classList.remove('on');const f=adCb;adCb=null;f();return}
@@ -113,7 +120,10 @@ function adsInit(){if(!AD_CFG.client||adsOn)return;adsOn=true;document.body.clas
  window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});
  $$('.adslot[data-slot]').forEach(el=>{const id=AD_CFG.slots[el.dataset.slot];if(!id||el.dataset.done)return;el.dataset.done=1;el.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CFG.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;try{adsbygoogle.push({})}catch(e){}})}catch(e){}}
 let iaTimer=0;
-function afterGame(next){if(!adsOn){next();return}const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(n%AD_CFG.every!==0){next();return}
+let itN=0;
+function afterGame(next){if(window.PLAT&&PLAT.ads&&PLAT.ads.it&&PLAT.ads.it()){itN++;const lt=LS.get('vp-iat',0);if(itN%AD_CFG.every!==0||Date.now()-lt<60000){next();return}
+  LS.set('vp-iat',Date.now());stopBGM();toast('잠깐 광고가 나와요');let done=false;const go=()=>{if(done)return;done=true;next()};setTimeout(()=>PLAT.ads.inter().then(go,go),900);return}
+ if(!adsOn){next();return}const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(n%AD_CFG.every!==0){next();return}
  stopBGM();if(adsOn&&window.adBreak){let done=false;const go=()=>{if(done)return;done=true;next()};try{adBreak({type:'next',name:'game-end',afterAd:go,adBreakDone:go})}catch(e){go()}setTimeout(go,9000);return}
  const x=$('#iaX');let s=5;x.disabled=true;x.textContent=s+'초';$('#ia').classList.add('on');clearInterval(iaTimer);
  iaTimer=setInterval(()=>{s--;if(s>0){x.textContent=s+'초';return}clearInterval(iaTimer);x.disabled=false;x.textContent='닫기 ✕'},1000);
@@ -220,7 +230,7 @@ let dexTab='sk';
 const adSec=(items,any)=>`<div class="dsec">${any?'🕶️ 광고주 참교육 전용':'🔒 숨겨진 칸 · ???'}</div>`+items.join('');
 function renderDex(){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dexTab));
  if(dexTab==='end'){$('#dexc').textContent=`모은 엔딩 ${dexE.filter(id=>EN.some(x=>x.id===id)).length} / ${EN.length} · 히든 엔딩은 조건을 맞춰야 나와요`;
-  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&e.hint?' · '+esc(e.hint):''}</small></div>`}).join('')+adSec(EN_AD.map(e=>{const on=dexE.includes(e.id);return `<div class="${on?'':'no'} hidden">${on?esc(e.n):'???'}<small>히든</small></div>`}),EN_AD.some(e=>dexE.includes(e.id)))}
+  $('#dexg').innerHTML=EN.map(e=>{const on=dexE.includes(e.id),c=e.r==='희귀'?'rare':e.r==='히든'?'hidden':'';const hk=adU.ids.includes('en:'+e.id),ht=e.hint||e.sh;return `<div class="${on?'':'no'} ${c}">${on?esc(e.n):'???'}<small>${e.r}${!on&&(e.hint||hk)?' · '+esc(ht):''}</small>${!on&&!e.hint&&!hk&&rwOn()?`<button class="skp ad enh" data-en="${e.id}">💡 광고 보고 힌트</button>`:''}</div>`}).join('')+adSec(EN_AD.map(e=>{const on=dexE.includes(e.id);return `<div class="${on?'':'no'} hidden">${on?esc(e.n):'???'}<small>히든</small></div>`}),EN_AD.some(e=>dexE.includes(e.id)))}
  else{$('#dexc').textContent=`모은 스킬 ${dexS.filter(id=>SK.some(s=>s.id===id)).length} / ${SK.length} · 도파민 게이지를 채우면 랜덤으로 터져요. 전설은 아주 가끔!`;
   $('#dexg').innerHTML=SK.map(s=>{const on=dexS.includes(s.id),c=s.r==='희귀'?'rare':s.r==='전설'?'hidden':'',ok=on||adU.ids.includes('sk:'+s.id);return `<div class="${on?'':'no'} ${c}">${s.ic}${on?esc(s.n):'???'}<small>${s.r}</small><button class="skp${ok?'':' ad'}" data-sk="${s.id}">${on?'▶ 다시보기':ok?'▶ 미리보기':'▶ 광고 보고 미리보기'}</button></div>`}).join('')+adSec(SK_AD.map(s=>{const on=dexS.includes(s.id),c=s.r==='전설'?'hidden':'rare';return `<div class="${on?'':'no'} ${c}">${on?s.ic+esc(s.n):'???'}<small>${s.r}</small>${on?`<button class="skp" data-sk="${s.id}">▶ 다시보기</button>`:''}</div>`}),SK_AD.some(s=>dexS.includes(s.id)));
   $$('#dexg .skp').forEach(b=>b.onclick=()=>prevSk(b.dataset.sk))}}
@@ -228,6 +238,7 @@ function prevSk(id){const s=SK.concat(SK_AD).find(x=>x.id===id);const run=()=>{$
   if(state==='pause'){resume();setTimeout(go,250)}else if(state==='play')go();else{$('#res').classList.remove('on');begin();setTimeout(go,1600)}};
  if(dexS.includes(id)||adU.ids.includes('sk:'+id))run();else{$('#dexo').classList.remove('on');openAd({id:'sk:'+id,n:dexS.includes(id)?s.n:'??? ('+s.r+')'},run)}}
 $$('.tabs button').forEach(b=>b.onclick=()=>{dexTab=b.dataset.t;renderDex()});
+$('#dexg').addEventListener('click',e=>{const b=e.target.closest('.enh');if(!b)return;rwAd().then(ok=>{if(!ok)return;if(adU.d!==today())adU={d:today(),ids:[]};adU.ids.push('en:'+b.dataset.en);LS.set('vp-ad',adU);renderDex()})});
 $('#dexB').onclick=()=>{dexTab='sk';renderDex();$('#dexo').classList.add('on');if(state==='play')pause()};
 $('#dexx').onclick=()=>$('#dexo').classList.remove('on');
 
@@ -249,9 +260,12 @@ function resetGame(){skPose=null;skCam=null;document.querySelectorAll('.skdom').
  if(ride){S.remove(ride.c);ride=null}if(chairIn){S.remove(chairIn);chairIn=null}S.children.filter(o=>o.userData.chair).forEach(o=>S.remove(o));if(B&&B.ice){S.remove(B.ice);B.ice=null}iceT=0;boxT=0;handsUpT=0;healT=0;healPend=0;sameN=0;sameW=null;$('#frost').style.opacity=0;$('#frost').classList.remove('blow');if(B)B.g.position.x=0;
  setFever(false);fevG=0;fevT=0;fevHud();setDark(0);tint();stage.classList.remove('awake','warn','charging');$('#dopB').classList.remove('on');$('#cut').className='';$('#combo').style.display='none';
  buildVillain();buildRoom();drawWB();mood();hudInit();renderTray();updFace();tick()}
-function begin(){au();gaEv('game_start',{rank:cfg.rank,vibe:cfg.vibe});applyRel();resetGame();state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play'&&!counter)toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
+function begin(){au();gaEv('game_start',{rank:cfg.rank,vibe:cfg.vibe});applyRel();resetGame();if(dopBoost){addDop(dopBoost);dopBoost=0}state='play';trayHint();if(LS.get('vp-freeT','')!==today()){LS.set('vp-freeT',today());setTimeout(()=>{if(state==='play'&&!counter)toast('🎁 오늘 무료 무기: '+freeA.map(id=>W.find(w=>w.id===id).n).join(' · '))},4200)}t0=t;$('#setup').classList.remove('on');stage.classList.remove('hidehud');$('#hint').style.opacity=1;
  const AM=isAd(),D0=AM?2900:0;if(AM)adIntro();setTimeout(()=>{if(state==='play')shout(pick(INTRO),2.2)},D0);catchN=0;quoteT=-99;setTimeout(()=>{if(state!=='play')return;const q=cqv(1,0);if(q){shout(q,2.6);setTimeout(()=>{if(state==='play')npcSay(pick([0,1,2]),pick(['아 또 시작이다…','저 말 진짜 듣기 싫다…','(한숨)…']),1.6)},1500)}else if(t-lastHit>1)say(AM?pick(B.pool):B.tr[0].q,2.4)},2300+D0);const ss=()=>{if(state!=='play'||startSnap)return;if(faceOK())startSnap=grabSnap();else setTimeout(ss,300)};setTimeout(ss,1300);startBGM(1);sfx('up')}
-$('#go').onclick=()=>begin();
+$('#go').onclick=()=>{if(rwOn()&&isAd()&&!adU.ids.includes('mode:ad')){rwAd().then(ok=>{if(!ok)return;if(adU.d!==today())adU={d:today(),ids:[]};adU.ids.push('mode:ad');LS.set('vp-ad',adU);toast('광고주 모드 오늘 자정까지 무제한!');begin()});return}begin()};
+(function(){const f=$('#setup .foot');if(!f||!rwOn())return;const b=document.createElement('button');b.id='goAd';b.innerHTML='📺 광고 보고 <b>도파민 50%</b>로 시작';f.appendChild(b);
+ b.onclick=()=>{au();rwAd().then(ok=>{if(!ok)return;dopBoost=50;$('#go').onclick()})};
+ const upd=()=>{$('#go').textContent=isAd()&&!adU.ids.includes('mode:ad')?'📺 광고 보고 광고주 모드 시작':'참교육 시작'};upd();$('#ranks').addEventListener('click',()=>setTimeout(upd,0))})();
 function adIntro(){talkUntil=0;bub.classList.remove('on');const d=document.createElement('div');d.className='adbn';d.innerHTML='<i></i><div><b>⚠️ 히든 모드 발동</b><strong>광고주 참교육</strong><small>지금까지 받은 수정 요청,<br>오늘 다 돌려드립니다</small></div>';stage.appendChild(d);sfx('warn');buzz([80,60,80,60,120]);shake=.25;setTimeout(()=>sfx('warn'),900);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},2600)}
 function toSetup(){stopBGM();state='setup';resetGame();renderSetup();$('#setup').classList.add('on');stage.classList.add('hidehud');say(cq()||(isAd()?pick(B.pool):B.tr[0].q),2.6)}
 
