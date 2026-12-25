@@ -73,7 +73,7 @@ function trayHint(){const k=LS.get('trayHint',0);if(k>=2)return;setTimeout(()=>{
  trayAuto=true;n.scrollTo({left:Math.min(190,n.scrollWidth-n.clientWidth),behavior:'smooth'});toast(`무기 ${W.length}개! 옆으로 넘겨봐 👉`);
  setTimeout(()=>{n.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>trayAuto=false,700)},1000);LS.set('trayHint',k+1)},1600)}
 function renderTray(){const wk=B?new Set(B.tr.flatMap(x=>x.wk)):new Set();let n=0;
- const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':'<i class="lk">광고</i>'):''}<b class="cd"></b></button>`};
+ const btn=w=>{const i=W.indexOf(w);n++;return `<button class="wb${w.cat==='p'?' pr':w.cat==='a'?' ad':''}${w.id==='gajil'?' hid':''}" id="w-${w.id}" aria-pressed="${i===wi}" aria-label="${esc(w.n)}${wk.has(w.id)?' (약점)':''}"><kbd>${n<10?n:''}</kbd>${w.ic}<span>${esc(w.n)}</span><small>${w.z?ZN[w.z]+' 전용':'아무 데나'}</small>${wk.has(w.id)?'<i class="wkm">약점</i>':''}${w.id==='gajil'?'<i class="lk hidb">히든</i>':''}${w.cat==='a'?(freeA.includes(w.id)?'<i class="lk free">오늘 무료</i>':unlocked(w)?'<i class="lk ok">오늘 무제한</i>':(adsOn?'<i class="lk">광고</i>':'<i class="lk">보너스</i>')):''}<b class="cd"></b></button>`};
  $('#tray').innerHTML=['b','a'].map(c=>`<span class="sep ${c}">${CATN[c]}</span>`+W.filter(w=>w.cat===c).sort((a,b)=>c==='a'?freeA.includes(b.id)-freeA.includes(a.id):0).map(btn).join('')).join('');
  W.forEach((w,i)=>{const b=$('#w-'+w.id);b.onclick=()=>pickW(i)});requestAnimationFrame(trayFit)}
 const FINE=matchMedia('(pointer:fine)').matches;
@@ -87,7 +87,8 @@ function updCool(){}
 
 /* ================= ad gate (demo) ================= */
 let adTimer=0,adW=null,adCb=null;
-function openAd(w,cb){adW=w;adCb=cb||null;$('#adh').textContent=cb?w.n+' 미리보기':w.n+' 획득';$('#adp').textContent=cb?'광고 한 편을 보면 오늘 자정까지 이 도파민 기술을 몇 번이든 미리볼 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.':'광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.';$('#adgo').textContent=cb?'광고 보고 미리보기':'광고 보고 획득하기';$('#ad').classList.add('on');$('#adb').style.width='0';$('#adt').textContent='광고 재생 대기 중';$('#adgo').disabled=false;endCharge(true)}
+function openAd(w,cb){if(!adsOn){if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(w.id))adU.ids.push(w.id);LS.set('vp-ad',adU);if(cb){cb();return}wi=W.indexOf(w);renderTray();updCur();toast(w.n+' 오늘 자정까지 무제한!');sfx('up');return}
+ adW=w;adCb=cb||null;$('#adh').textContent=cb?w.n+' 미리보기':w.n+' 획득';$('#adp').textContent=cb?'광고 한 편을 보면 오늘 자정까지 이 도파민 기술을 몇 번이든 미리볼 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.':'광고 한 편을 보면 오늘 자정까지 이 무기를 마음껏 쓸 수 있어요. 데모라서 실제 광고 대신 3초만 기다리면 돼요.';$('#adgo').textContent=cb?'광고 보고 미리보기':'광고 보고 획득하기';$('#ad').classList.add('on');$('#adb').style.width='0';$('#adt').textContent='광고 재생 대기 중';$('#adgo').disabled=false;endCharge(true)}
 $('#adgo').onclick=()=>{$('#adgo').disabled=true;let s=0;clearInterval(adTimer);adTimer=setInterval(()=>{s+=.1;$('#adb').style.width=Math.min(100,s/3*100)+'%';$('#adt').textContent=`광고 재생 중… ${Math.max(0,Math.ceil(3-s))}초`;
  if(s>=3&&adCb){clearInterval(adTimer);if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(adW.id))adU.ids.push(adW.id);LS.set('vp-ad',adU);$('#ad').classList.remove('on');const f=adCb;adCb=null;f();return}
  if(s>=3){clearInterval(adTimer);if(adU.d!==today())adU={d:today(),ids:[]};if(!adU.ids.includes(adW.id))adU.ids.push(adW.id);LS.set('vp-ad',adU);wi=W.indexOf(adW);renderTray();$('#ad').classList.remove('on');toast(adW.n+' 오늘 자정까지 무제한!');sfx('up')}},100)};
@@ -108,11 +109,11 @@ $('#pzSel').onclick=()=>{$('#pause').classList.remove('on');if(AC)AC.resume();to
  Interstitial uses the AdSense H5 games Ad Placement API (adBreak) when a client id is set; otherwise a demo overlay. */
 const AD_CFG={client:'',every:2,slots:{setup:'',pause:'',res1:'',res2:'',dex:'',inter:''}};
 let adsOn=false;
-function adsInit(){if(!AD_CFG.client||adsOn)return;adsOn=true;try{const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+AD_CFG.client;s.setAttribute('data-ad-frequency-hint','60s');document.head.appendChild(s);
+function adsInit(){if(!AD_CFG.client||adsOn)return;adsOn=true;document.body.classList.add('ads');try{const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+AD_CFG.client;s.setAttribute('data-ad-frequency-hint','60s');document.head.appendChild(s);
  window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});
  $$('.adslot[data-slot]').forEach(el=>{const id=AD_CFG.slots[el.dataset.slot];if(!id||el.dataset.done)return;el.dataset.done=1;el.innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CFG.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;try{adsbygoogle.push({})}catch(e){}})}catch(e){}}
 let iaTimer=0;
-function afterGame(next){const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(n%AD_CFG.every!==0){next();return}
+function afterGame(next){if(!adsOn){next();return}const n=LS.get('vp-plays',0)+1;LS.set('vp-plays',n);if(n%AD_CFG.every!==0){next();return}
  stopBGM();if(adsOn&&window.adBreak){let done=false;const go=()=>{if(done)return;done=true;next()};try{adBreak({type:'next',name:'game-end',afterAd:go,adBreakDone:go})}catch(e){go()}setTimeout(go,9000);return}
  const x=$('#iaX');let s=5;x.disabled=true;x.textContent=s+'초';$('#ia').classList.add('on');clearInterval(iaTimer);
  iaTimer=setInterval(()=>{s--;if(s>0){x.textContent=s+'초';return}clearInterval(iaTimer);x.disabled=false;x.textContent='닫기 ✕'},1000);
