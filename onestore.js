@@ -3,7 +3,7 @@
 const fs = require('fs');
 let html = fs.readFileSync('index.html', 'utf8');
 const i = html.lastIndexOf('<script>'), j = html.lastIndexOf('</script>');
-const game = html.slice(i + 8, j);
+let game = html.slice(i + 8, j);
 const boot = `<script type="module">
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 const sdk = createSDK(), H = () => window.VP_HOOK || {};
@@ -61,6 +61,9 @@ setTimeout(function(){if(!window.VP_HOOK)window.__vpLoad()},5000);
 html = html.slice(0, i) + boot + html.slice(j + 9);
 html = html.replace('</style>', 'header{padding-top:calc(var(--sat,0px) + 7px)}\n/* 원스토어 앱 안에서는 카톡 공유가 열리지 않고, 외부 웹으로 유도하지 않도록 공유 영역을 숨김 */\n#inv,#kakao,.invs,#shareTxt{display:none!important}\n</style>');
 html = html.replace(/href="privacy\.html"/g, 'href="../privacy.html"').replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex">');
+// 원스토어 정책: 원스토어 인앱 광고만 사용 가능(외부 광고 SDK·스크립트 금지) → 애드센스는 원스토어판에서 항상 끔
+game = game.replace(/const AD_CFG=\{client:'[^']*'/, "const AD_CFG={client:''");
+if (/pagead2|adsbygoogle\.js/.test(html)) throw new Error('원스토어판에 애드센스 스크립트가 있음');
 fs.mkdirSync('onestore', { recursive: true });
 fs.writeFileSync('onestore/index.html', html);
 fs.writeFileSync('onestore/game.js', game);
