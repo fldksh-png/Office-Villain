@@ -23,7 +23,7 @@ window.__vpLoad=function(){if(window.__vpP)return window.__vpP;return window.__v
 setTimeout(function(){if(!window.VP_HOOK)window.__vpLoad()},5000);
 </script>`;
 html = html.slice(0, i) + boot + html.slice(j + 9);
-html = html.replace('</style>', 'header{padding-top:calc(var(--sat,0px) + 7px)}\n</style>');
+html = html.replace('</style>', 'header{padding-top:calc(var(--sat,0px) + 7px)}\n/* 원스토어 앱 안에서는 카톡 공유가 열리지 않고, 외부 웹으로 유도하지 않도록 공유 영역을 숨김 */\n#inv,#kakao,.invs,#shareTxt{display:none!important}\n</style>');
 html = html.replace(/href="privacy\.html"/g, 'href="../privacy.html"').replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex">');
 fs.mkdirSync('onestore', { recursive: true });
 fs.writeFileSync('onestore/index.html', html);

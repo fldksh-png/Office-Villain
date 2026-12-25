@@ -507,6 +507,8 @@ nav{display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,
 .credit{margin:10px 0 0;font-size:12px;color:#777;text-align:center}.credit a{color:#555;font-weight:700;text-decoration:none;border-bottom:1px solid #bbb}
 #cv.down{cursor:var(--curD,var(--cur,crosshair))}
 header{padding-top:calc(var(--sat,0px) + 7px)}
+/* 원스토어 앱 안에서는 카톡 공유가 열리지 않고, 외부 웹으로 유도하지 않도록 공유 영역을 숨김 */
+#inv,#kakao,.invs,#shareTxt{display:none!important}
 </style>
 </head>
 <body>
@@ -663,7 +665,7 @@ sdk.initializeAsync().then(async info => {
 }).catch(() => window.__vpLoad());
 </script>
 <script>
-window.__vpLoad=function(){if(window.__vpP)return window.__vpP;return window.__vpP=new Promise(function(r){var s=document.createElement('script');s.src='game.js?v=1798162740871';s.onload=r;s.onerror=r;document.body.appendChild(s)})};
+window.__vpLoad=function(){if(window.__vpP)return window.__vpP;return window.__vpP=new Promise(function(r){var s=document.createElement('script');s.src='game.js?v=1798167686677';s.onload=r;s.onerror=r;document.body.appendChild(s)})};
 setTimeout(function(){if(!window.VP_HOOK)window.__vpLoad()},5000);
 </script>
 </body>
