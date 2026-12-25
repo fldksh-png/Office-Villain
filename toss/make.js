@@ -16,6 +16,8 @@ must('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.mi
 // 크레딧: 외부 링크 빼고 글자만, 개인정보처리방침은 번들 안 페이지
 html = html.replace(/<a href="https:\/\/cocoranggames\.com\/"[^>]*>코코랑 게임즈<\/a> · <a href="https:\/\/cocoranggames\.com\/"[^>]*>다른 게임<\/a>/g, '코코랑 게임즈');
 html = html.replace(/<a href="privacy\.html" target="_blank" rel="noopener">/g, '<a href="privacy.html">');
+// 확대 막기(토스 미니앱 권장)
+must('<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">');
 // 검색엔진용 메타 제거
 html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '');
 // 토스 내비게이션 바(더보기·X)와 겹치지 않게
